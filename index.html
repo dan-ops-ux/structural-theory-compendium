@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Structural Theory — Interactive Formula & Analysis Compendium</title>
+<title>Structural Theory — Interactive Formula &amp; Analysis Compendium</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -79,6 +79,7 @@
     color: #fff;
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     box-shadow: 0 6px 24px rgba(6, 14, 31, 0.25);
+    transition: transform 0.25s ease, opacity 0.25s ease;
   }
 
   .topbar-inner {
@@ -225,6 +226,36 @@
     font-weight: 700;
   }
 
+  /* Mobile-only Dropdown Selector (hidden on desktop) */
+  .mobile-lesson-picker {
+    display: none;
+    margin-top: 4px;
+  }
+
+  .mobile-picker-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 6px;
+  }
+
+  .mobile-lesson-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: var(--navy-950);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+
   /* Main Container */
   main.app-shell {
     max-width: 1380px;
@@ -273,7 +304,7 @@
   }
 
   /* =========================================================
-     CLEAN SECTION CHOOSING HUB (NO FIGURES, NO "SECTION" WORD)
+     CLEAN SECTION CHOOSING HUB
      ========================================================= */
   .hub-container {
     background: transparent;
@@ -324,7 +355,6 @@
     box-shadow: 0 18px 38px rgba(16, 185, 129, 0.26);
   }
 
-  /* Distinct dark green / pine / teal / moss gradient hues per choosing card */
   .hub-theme-0 {
     --hub-card-bg: linear-gradient(135deg, #052e23 0%, #0b4636 100%);
     --hub-card-border: rgba(52, 211, 153, 0.35);
@@ -367,7 +397,6 @@
     line-height: 1.55;
   }
 
-  /* Dynamic Subsection Pills beneath an expanded Card */
   .subsection-drawer {
     display: none;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -758,7 +787,7 @@
     box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
   }
 
-  /* Formula Box (Sized to display full equations cleanly without horizontal scrollbars) */
+  /* Formula Box */
   .formula-box {
     background: #ffffff;
     border: 1px solid var(--slate-200);
@@ -980,11 +1009,141 @@
     line-height: 1.5;
     user-select: none;
   }
+
+  /* Mobile-only Once-per-visit Prompt Modal */
+  .mobile-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(6, 14, 31, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .mobile-modal-backdrop.open {
+    display: flex;
+  }
+
+  .mobile-modal-card {
+    background: var(--navy-950);
+    color: #ffffff;
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    border-radius: 16px;
+    padding: 22px 20px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .mobile-modal-card p {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 16px;
+  }
+
+  .mobile-modal-btn {
+    border: none;
+    background: var(--blue-500);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 24px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  /* =========================================================
+     PHONE-ONLY OVERRIDES (max-width: 680px)
+     ========================================================= */
+  @media (max-width: 680px) {
+    header.topbar.phone-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      padding: 11px 14px 10px;
+    }
+
+    .brand-row {
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+    }
+
+    nav.lesson-tabs {
+      display: none;
+    }
+
+    .mobile-lesson-picker {
+      display: block;
+    }
+
+    main.app-shell {
+      margin: 14px auto 18px;
+      padding: 0 12px;
+    }
+
+    .lesson-banner {
+      padding: 16px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .lesson-banner h1 {
+      font-size: 19px;
+    }
+
+    .lesson-banner p {
+      font-size: 13px;
+    }
+
+    section.card-block {
+      padding: 16px 14px;
+      border-radius: 14px;
+    }
+
+    .svg-stage svg {
+      max-width: 240px !important;
+      max-height: 115px !important;
+      width: auto !important;
+      height: auto !important;
+    }
+
+    .beam-type-card svg {
+      max-width: 115px !important;
+      max-height: 44px !important;
+      width: auto !important;
+      height: auto !important;
+    }
+
+    .section-hub-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .hub-card {
+      padding: 18px 18px;
+      border-radius: 14px;
+    }
+
+    .hub-card h3 {
+      font-size: 17px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="mainTopbar">
   <div class="topbar-inner">
     <div class="brand-row">
       <div class="brand-left">
@@ -1031,6 +1190,21 @@
         <span class="l-code">L6</span> Area-Moment &amp; Superposition
       </button>
     </nav>
+
+    <div class="mobile-lesson-picker" id="mobileLessonPicker">
+      <label for="mobileLessonSelect" class="mobile-picker-label">
+        <span>Choose Section / Lesson</span>
+        <span>▼ More Sections</span>
+      </label>
+      <select id="mobileLessonSelect" class="mobile-lesson-select" onchange="selectLesson(this.value)">
+        <option value="BUILDER">Interactive Beam, Load &amp; Location Formula Builder</option>
+        <option value="L2">L2 — Statically Determinate Structures &amp; Stability</option>
+        <option value="L3">L3 — Trusses &amp; Zero-Force Members</option>
+        <option value="L4">L4 — Internal Loadings</option>
+        <option value="L5">L5 — Double Integration &amp; Moment by Parts</option>
+        <option value="L6">L6 — Area-Moment &amp; Superposition</option>
+      </select>
+    </div>
   </div>
 </header>
 
@@ -1093,6 +1267,14 @@
 
 <div class="bottom-disclaimer">
   Code generated with AI assistance; all ideas, website structuring, and information organization were conceived and arranged by Dancel A. Magistrado.
+</div>
+
+<!-- Phone-only once-per-visit recommendation dialog -->
+<div class="mobile-modal-backdrop" id="mobilePromptModal" role="dialog" aria-modal="true">
+  <div class="mobile-modal-card">
+    <p>Use a desktop for best viewing.</p>
+    <button type="button" class="mobile-modal-btn" onclick="dismissMobilePrompt()">Okay</button>
+  </div>
 </div>
 
 <!-- =======================================================================
@@ -2763,6 +2945,10 @@ function updateTopNavUI() {
   document.querySelectorAll(".lesson-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lesson === state.lesson);
   });
+  const mobileSelect = document.getElementById("mobileLessonSelect");
+  if (mobileSelect) {
+    mobileSelect.value = state.lesson;
+  }
   const viewControls = document.getElementById("viewControls");
   if (viewControls) {
     viewControls.classList.toggle("hidden", state.lesson === "BUILDER");
@@ -2797,7 +2983,7 @@ function renderBanner() {
 }
 
 /* ============================================================================
-   STEP 1 & 2: CLEAN TOPIC & SUBSECTION HUB (NO FIGURES, NO "SECTION" WORD)
+   STEP 1 & 2: CLEAN TOPIC & SUBSECTION HUB
    ============================================================================ */
 function renderHub() {
   const L = LESSONS[state.lesson];
@@ -2925,6 +3111,7 @@ function setupScrollSpy() {
   });
 
   window.onscroll = () => {
+    handlePhoneHeaderScroll();
     if (state.mode !== "full") return;
     let current = anchors[0];
     for (const id of anchors) {
@@ -3187,6 +3374,46 @@ function renderBuilderOutput() {
 }
 
 /* ============================================================================
+   PHONE-ONLY BEHAVIORS (AUTO-HIDE RIBBON, ONCE-PER-VISIT PROMPT)
+   ============================================================================ */
+function isPhoneDeviceOrScreen() {
+  const isSmall = window.innerWidth <= 680;
+  const ua = navigator.userAgent || "";
+  const isPhoneUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  return isSmall || isPhoneUA;
+}
+
+function handlePhoneHeaderScroll() {
+  const header = document.getElementById("mainTopbar");
+  if (!header) return;
+  if (window.innerWidth > 680) {
+    header.classList.remove("phone-hidden");
+    return;
+  }
+  const y = window.scrollY || window.pageYOffset || 0;
+  if (y <= 4) {
+    header.classList.remove("phone-hidden");
+  } else {
+    header.classList.add("phone-hidden");
+  }
+}
+
+function initPhoneOncePerVisitPrompt() {
+  if (!isPhoneDeviceOrScreen()) return;
+  try {
+    if (sessionStorage.getItem("ce310_phone_prompt_shown") === "1") return;
+    sessionStorage.setItem("ce310_phone_prompt_shown", "1");
+  } catch (e) {}
+  const modal = document.getElementById("mobilePromptModal");
+  if (modal) modal.classList.add("open");
+}
+
+function dismissMobilePrompt() {
+  const modal = document.getElementById("mobilePromptModal");
+  if (modal) modal.classList.remove("open");
+}
+
+/* ============================================================================
    MASTER RENDER LOOP
    ============================================================================ */
 function renderAll() {
@@ -3202,6 +3429,7 @@ function renderAll() {
     hubView.classList.add("hidden");
     contentView.classList.add("hidden");
     hydrateLessonWidgets();
+    renderMathIn(builderView);
   } else if (state.mode === "hub") {
     builderView.classList.add("hidden");
     hubView.classList.remove("hidden");
@@ -3224,9 +3452,14 @@ function renderAll() {
   }
 }
 
+window.addEventListener("scroll", handlePhoneHeaderScroll, { passive: true });
+window.addEventListener("resize", handlePhoneHeaderScroll, { passive: true });
+
 document.addEventListener("DOMContentLoaded", () => {
   updateTopNavUI();
   renderAll();
+  handlePhoneHeaderScroll();
+  initPhoneOncePerVisitPrompt();
 });
 </script>
 </body>
