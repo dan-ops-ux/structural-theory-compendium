@@ -22,6 +22,7 @@
     --slate-700: #334155;
     --slate-600: #475569;
     --slate-500: #64748b;
+    --slate-400: #94a3b8;
     --slate-300: #cbd5e1;
     --slate-200: #e2e8f0;
     --slate-100: #f1f5f9;
@@ -59,6 +60,10 @@
       linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
     background-size: 28px 28px;
     line-height: 1.6;
+  }
+
+  .hidden {
+    display: none !important;
   }
 
   code, .mono {
@@ -112,6 +117,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
     font-size: 11px;
     letter-spacing: 0.06em;
     color: #93c5fd;
@@ -222,11 +228,11 @@
   /* Main Container */
   main.app-shell {
     max-width: 1380px;
-    margin: 24px auto 40px;
+    margin: 24px auto 22px;
     padding: 0 24px;
   }
 
-  /* Lesson Hero Banner (Matched to Reference Image 2 Aesthetic) */
+  /* Lesson Hero Banner */
   .lesson-banner {
     background: linear-gradient(135deg, var(--navy-900) 0%, #0d1d3b 100%);
     color: #fff;
@@ -324,10 +330,6 @@
     --hub-card-border: rgba(52, 211, 153, 0.35);
     --hub-card-hover-border: #6ee7b7;
     --hub-card-active-border: #a7f3d0;
-    --hub-accent: #6ee7b7;
-    --hub-badge-bg: rgba(16, 185, 129, 0.16);
-    --hub-badge-border: rgba(110, 231, 183, 0.38);
-    --hub-badge-color: #a7f3d0;
   }
 
   .hub-theme-1 {
@@ -335,10 +337,6 @@
     --hub-card-border: rgba(45, 212, 191, 0.35);
     --hub-card-hover-border: #5eead4;
     --hub-card-active-border: #99f6e4;
-    --hub-accent: #5eead4;
-    --hub-badge-bg: rgba(20, 184, 166, 0.16);
-    --hub-badge-border: rgba(94, 234, 212, 0.38);
-    --hub-badge-color: #99f6e4;
   }
 
   .hub-theme-2 {
@@ -346,10 +344,6 @@
     --hub-card-border: rgba(163, 230, 53, 0.32);
     --hub-card-hover-border: #bef264;
     --hub-card-active-border: #d9f99d;
-    --hub-accent: #bef264;
-    --hub-badge-bg: rgba(132, 204, 22, 0.15);
-    --hub-badge-border: rgba(190, 242, 100, 0.36);
-    --hub-badge-color: #d9f99d;
   }
 
   .hub-theme-3 {
@@ -357,10 +351,6 @@
     --hub-card-border: rgba(74, 222, 128, 0.34);
     --hub-card-hover-border: #86efac;
     --hub-card-active-border: #bbf7d0;
-    --hub-accent: #86efac;
-    --hub-badge-bg: rgba(34, 197, 94, 0.16);
-    --hub-badge-border: rgba(134, 239, 172, 0.38);
-    --hub-badge-color: #bbf7d0;
   }
 
   .hub-card h3 {
@@ -377,7 +367,7 @@
     line-height: 1.55;
   }
 
-  /* Dynamic Subsection Pills beneath an expanded Card — each with its own distinct dark hue gradient */
+  /* Dynamic Subsection Pills beneath an expanded Card */
   .subsection-drawer {
     display: none;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -665,13 +655,13 @@
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 16px;
   }
 
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
   }
 
   .grid-4 {
@@ -682,7 +672,7 @@
 
   .split-main-side {
     display: grid;
-    grid-template-columns: minmax(0, 2.35fr) minmax(240px, 0.85fr);
+    grid-template-columns: minmax(0, 2.45fr) minmax(240px, 0.85fr);
     gap: 16px;
     align-items: start;
   }
@@ -741,7 +731,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .sel-btn {
@@ -768,7 +758,7 @@
     box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
   }
 
-  /* Formula Box */
+  /* Formula Box (Sized to display full equations cleanly without horizontal scrollbars) */
   .formula-box {
     background: #ffffff;
     border: 1px solid var(--slate-200);
@@ -776,7 +766,7 @@
     border-radius: 9px;
     padding: 8px 9px;
     margin: 7px 0;
-    overflow-x: auto;
+    overflow-x: visible;
   }
 
   .formula-box .katex-display {
@@ -797,145 +787,6 @@
     line-height: 1.2;
   }
 
-  @media (max-width: 900px) {
-    .grid-2, .grid-3, .grid-4, .split-main-side {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Sub-cards & Panels */
-  .sub-panel {
-    background: var(--slate-50);
-    border: 1px solid var(--slate-200);
-    border-radius: var(--radius-md);
-    padding: 15px;
-    min-width: 0;
-  }
-
-  .sub-panel h3 {
-    font-size: 15.5px;
-    font-weight: 750;
-    color: var(--navy-900);
-    margin-bottom: 8px;
-  }
-
-  .side-callout {
-    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
-    color: #f8fafc;
-    border-radius: var(--radius-md);
-    padding: 18px;
-    border: 1px solid rgba(96, 165, 250, 0.3);
-    min-width: 0;
-  }
-
-  @media (max-width: 900px) {
-    .grid-2, .grid-3, .grid-4, .split-main-side {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Sub-cards & Panels */
-  .sub-panel {
-    background: var(--slate-50);
-    border: 1px solid var(--slate-200);
-    border-radius: var(--radius-md);
-    padding: 18px;
-  }
-
-  .sub-panel h3 {
-    font-size: 15.5px;
-    font-weight: 750;
-    color: var(--navy-900);
-    margin-bottom: 8px;
-  }
-
-  .side-callout {
-    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
-    color: #f8fafc;
-    border-radius: var(--radius-md);
-    padding: 20px;
-    border: 1px solid rgba(96, 165, 250, 0.3);
-  }
-
-  .side-callout h3 {
-    font-size: 15px;
-    font-weight: 750;
-    color: #93c5fd;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .side-callout ul, .side-callout ol {
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    font-size: 13.5px;
-    color: #e2e8f0;
-  }
-
-  /* Interactive Selector Buttons */
-  .pill-selector {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .sel-btn {
-    border: 1px solid var(--slate-300);
-    background: #fff;
-    color: var(--slate-700);
-    padding: 8px 13px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .sel-btn:hover {
-    border-color: var(--blue-500);
-    color: var(--blue-600);
-  }
-
-  .sel-btn.active {
-    background: var(--blue-500);
-    border-color: var(--blue-600);
-    color: #fff;
-    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
-  }
-
-  /* Formula Box */
-  .formula-box {
-    background: #ffffff;
-    border: 1px solid var(--slate-200);
-    border-left: 4px solid var(--blue-500);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0;
-    overflow-x: auto;
-  }
-
-  .formula-box .katex-display {
-    margin: 0.25em 0;
-  }
-
-  .formula-box .katex {
-    font-size: 0.92em;
-  }
-
-  .formula-label {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--slate-500);
-    margin-bottom: 4px;
-    line-height: 1.25;
-  }
-
   /* Status Badges */
   .status-row {
     display: flex;
@@ -945,9 +796,9 @@
   }
 
   .status-pill {
-    padding: 9px 12px;
+    padding: 8px 11px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     display: flex;
     justify-content: space-between;
@@ -1062,7 +913,7 @@
     text-align: center;
   }
 
-  /* Beam Catalog Cards (Lesson 6B) */
+  /* Beam Catalog Cards */
   .beam-type-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1111,25 +962,23 @@
   }
 
   .beam-type-card h4 {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 750;
     color: var(--navy-900);
     margin-top: 6px;
   }
 
-  .hidden {
-    display: none !important;
-  }
-
+  /* Low-Opacity Attribution Disclaimer */
   .bottom-disclaimer {
     max-width: 1380px;
-    margin: 28px auto 24px;
+    margin: 14px auto 28px;
     padding: 0 24px;
     text-align: center;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--slate-700);
+    font-size: 11.5px;
+    color: var(--slate-600);
     opacity: 0.48;
+    line-height: 1.5;
+    user-select: none;
   }
 </style>
 </head>
@@ -1140,10 +989,10 @@
     <div class="brand-row">
       <div class="brand-left">
         <div class="brand-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 3 21 19 3 19"></polygon>
-            <line x1="12" y1="3" x2="12" y2="19"></line>
-            <line x1="7.5" y1="11" x2="16.5" y2="11"></line>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 20 12 4 21 20 3 20"></polygon>
+            <line x1="7.5" y1="12" x2="16.5" y2="12"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
           </svg>
         </div>
         <div>
@@ -1156,14 +1005,17 @@
         </div>
       </div>
 
-      <div class="view-controls">
+      <div class="view-controls" id="viewControls">
         <button id="btnHubMode" class="btn-pill active" onclick="setMode('hub')">Lesson Hub</button>
         <button id="btnFullMode" class="btn-pill" onclick="setMode('full')">Full Lesson View</button>
       </div>
     </div>
 
     <nav class="lesson-tabs" id="lessonTabs" aria-label="Course Lessons">
-      <button class="lesson-tab active" data-lesson="L2" onclick="selectLesson('L2')">
+      <button class="lesson-tab active" data-lesson="BUILDER" onclick="selectLesson('BUILDER')">
+        <span class="l-code">TOOL</span> Interactive Beam, Load &amp; Location Formula Builder
+      </button>
+      <button class="lesson-tab" data-lesson="L2" onclick="selectLesson('L2')">
         <span class="l-code">L2</span> Statically Determinate Structures &amp; Stability
       </button>
       <button class="lesson-tab" data-lesson="L3" onclick="selectLesson('L3')">
@@ -1183,11 +1035,54 @@
 </header>
 
 <main class="app-shell">
-  <!-- Dynamic Lesson Banner -->
+  <!-- Dynamic Lesson / Tool Banner -->
   <div class="lesson-banner" id="lessonBanner"></div>
 
-  <!-- STEP 1 & 2: Two-Step Topic & Subsection Hub (Default Zero-Scrolling Landing) -->
-  <div id="hubView" class="hub-container"></div>
+  <!-- PRIMARY STANDALONE VIEW: Interactive Beam, Load & Location Formula Builder (No Sidebar) -->
+  <div id="builderStandaloneView" class="lesson-stream">
+    <section class="card-block">
+      <div class="split-main-side">
+        <div class="sub-panel">
+          <div style="margin-bottom:14px;">
+            <div class="formula-label">1. Select Beam Support Configuration</div>
+            <div class="pill-selector" id="builderBeamSel"></div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="formula-label">2. Select Load Type</div>
+            <div class="pill-selector" id="builderLoadSel"></div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="formula-label">3. Select Load Location / Span Extent</div>
+            <div class="pill-selector" id="builderLocSel"></div>
+          </div>
+
+          <div class="svg-stage" id="builderSvgStage"></div>
+          <div id="builderFormulasOut" class="grid-2" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="side-callout" id="builderVarGlossary"></div>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Complete Reference Table</div>
+          <h2>Beam Support Formula Catalog</h2>
+          <p>Select any beam support classification to inspect all standard deflection, slope, moment, and fixed-end moment ($FEM$) equations.</p>
+        </div>
+        <span class="chip-badge">4 Support Types</span>
+      </div>
+
+      <div class="beam-type-grid" id="catalogBeamGrid"></div>
+      <div id="catalogFormulaOutput" class="grid-2"></div>
+    </section>
+  </div>
+
+  <!-- STEP 1 & 2: Two-Step Topic & Subsection Hub for Lessons L2–L6 -->
+  <div id="hubView" class="hub-container hidden"></div>
 
   <!-- STEP 3: Focused Lesson Content View with Sticky Left Outline Sidebar -->
   <div id="contentView" class="lesson-workspace hidden">
@@ -2063,50 +1958,65 @@
     <section class="card-block" id="L6-secB">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Lesson 6 • Interactive Beam &amp; Load Formula Engine</div>
-          <h2>Superposition Method &amp; Formula Explorer</h2>
+          <div class="section-kicker">Lesson 6 • Superposition &amp; Standard Beam Formulas</div>
+          <h2>Superposition Method &amp; Formula Reference</h2>
           <p>Either loads or displacements can be added together provided the material is linear elastic and only small displacements of the structure occur.</p>
         </div>
-        <span class="chip-badge">Linear Elastic • Small Displacements</span>
+        <button class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:10px 16px; font-size:13px;">
+          Open Interactive Beam, Load &amp; Location Formula Builder →
+        </button>
       </div>
 
-      <!-- Sub 1: Complete Beam Type Catalog -->
-      <div id="L6-secB-sub1" class="subsection-anchor" style="margin-bottom:26px;">
-        <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:4px;">Part 1: Browse Complete Formula Catalog by Beam Type</h3>
-        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:14px;">Select a beam support classification to view every standard deflection, slope, moment, and fixed-end moment ($FEM$) formula.</p>
-
-        <div class="beam-type-grid" id="catalogBeamGrid"></div>
-        <div id="catalogFormulaOutput" class="grid-2"></div>
+      <!-- Sub 1: Launch Interactive Builder Callout -->
+      <div id="L6-secB-sub1" class="subsection-anchor" style="margin-bottom:22px;">
+        <div class="sub-panel" style="display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg, #062b33 0%, #0b4754 100%); color:#fff; border:1px solid rgba(45,212,191,0.4);">
+          <div style="max-width:740px;">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#5eead4; margin-bottom:4px;">Dedicated Interactive Tool</div>
+            <h3 style="color:#ffffff; font-size:17px; margin-bottom:6px;">Interactive Beam, Load &amp; Location Formula Builder</h3>
+            <p style="font-size:13.5px; color:#d1fae5; margin:0;">
+              Switch to the standalone Formula Builder tab to interactively combine beam support conditions, load shapes (point, rectangular UDL, triangular UVL), and span locations with live diagrams and variable definitions.
+            </p>
+          </div>
+          <button class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:11px 18px; font-size:13.5px; white-space:nowrap;">
+            Launch Formula Builder →
+          </button>
+        </div>
       </div>
 
-      <!-- Sub 2: Interactive Beam + Load + Location Formula Builder -->
+      <!-- Sub 2: Complete Beam Type Catalog Summary -->
       <div id="L6-secB-sub2" class="subsection-anchor">
-        <div style="border-top:1px solid var(--slate-200); padding-top:22px;">
-          <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:4px;">Part 2: Interactive Beam, Load &amp; Location Formula Builder</h3>
-          <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">Choose a beam support configuration, load shape (point load, rectangular uniform load, triangular uniformly varying load, or couple), and load placement to inspect the governing formulas and variable glossary.</p>
-
-          <div class="split-main-side">
-            <div class="sub-panel">
-              <div style="margin-bottom:14px;">
-                <div class="formula-label">1. Select Beam Support Configuration</div>
-                <div class="pill-selector" id="builderBeamSel"></div>
-              </div>
-
-              <div style="margin-bottom:14px;">
-                <div class="formula-label">2. Select Load Type</div>
-                <div class="pill-selector" id="builderLoadSel"></div>
-              </div>
-
-              <div style="margin-bottom:14px;">
-                <div class="formula-label">3. Select Load Location / Span Extent</div>
-                <div class="pill-selector" id="builderLocSel"></div>
-              </div>
-
-              <div class="svg-stage" id="builderSvgStage"></div>
-              <div id="builderFormulasOut" class="grid-2" style="margin-top:12px;"></div>
+        <div class="grid-2">
+          <div class="sub-panel">
+            <h3>Simply Supported &amp; Cantilever Standard Cases</h3>
+            <div class="formula-box">
+              <div class="formula-label">Simple Beam — Midspan Point Load $P$</div>
+              $$\delta_{\max} = \frac{PL^3}{48EI},\qquad \theta = \frac{PL^2}{16EI},\qquad M_{\max} = \frac{PL}{4}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Simple Beam — Full Uniform Load $w_0$</div>
+              $$\delta_{\max} = \frac{5w_0 L^4}{384EI},\qquad \theta = \frac{w_0 L^3}{24EI},\qquad M_{\max} = \frac{w_0 L^2}{8}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Cantilever — Tip Point Load $P$ / Full UDL $w_0$</div>
+              $$\delta_{\text{tip},P} = \frac{PL^3}{3EI},\qquad \delta_{\text{tip},w} = \frac{w_0 L^4}{8EI}$$
+            </div>
           </div>
 
-          <div class="side-callout" id="builderVarGlossary"></div>
+          <div class="sub-panel">
+            <h3>Restrained ($FEM$) &amp; Propped Cantilever ($FEM'$) Cases</h3>
+            <div class="formula-box">
+              <div class="formula-label">Fixed-End Beam — Midspan $P$ &amp; Any $(a,b)$</div>
+              $$FEM = \frac{PL}{8},\qquad FEM_A = \frac{Pab^2}{L^2},\qquad FEM_B = \frac{Pa^2 b}{L^2}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Fixed-End Beam — Full UDL $w$ &amp; Triangle $(0 \to w)$</div>
+              $$FEM = \frac{wL^2}{12},\qquad FEM_A = \frac{wL^2}{30},\qquad FEM_B = \frac{wL^2}{20}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Propped Cantilever — Midspan $P$ &amp; Full UDL $w$</div>
+              $$FEM'_{AB,P} = \frac{3PL}{16}\;\left(R_B = \frac{5P}{16}\right),\qquad FEM'_{AB,w} = \frac{wL^2}{8}\;\left(R_B = \frac{3wL}{8}\right)$$
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2119,6 +2029,12 @@
    STRUCTURAL THEORY COURSE DATA & TWO-STEP HUB ARCHITECTURE
    ============================================================================ */
 const LESSONS = {
+  BUILDER: {
+    code: "Interactive Tool",
+    title: "Interactive Beam, Load & Location Formula Builder",
+    subtitle: "Select a beam support configuration, load shape (point load, uniform load, or uniformly varying load), and load placement to inspect governing deflection, slope, moment, and fixed-end moment formulas.",
+    sections: []
+  },
   L2: {
     code: "Lesson 2",
     title: "Analysis of Statically Determinate Structures",
@@ -2210,7 +2126,7 @@ const LESSONS = {
   L6: {
     code: "Lesson 6",
     title: "Area-Moment & Superposition Method",
-    subtitle: "Semi-graphical tangent deviations on the elastic curve alongside an interactive beam, load, and location formula generator.",
+    subtitle: "Semi-graphical tangent deviations on the elastic curve alongside standard superposition beam deflection and fixed-end moment equations.",
     sections: [
       {
         id: "L6-secA",
@@ -2223,11 +2139,11 @@ const LESSONS = {
       },
       {
         id: "L6-secB",
-        title: "Superposition Method & Formula Explorer",
-        desc: "Browse formulas by beam support type or choose any beam, load shape (point, rectangle, triangle), and location.",
+        title: "Superposition Method & Formula Builder",
+        desc: "Launch the standalone Interactive Beam, Load & Location Formula Builder or review standard beam & FEM equations.",
         subsections: [
-          { id: "L6-secB-sub1", title: "Beam Support Formula Catalog" },
-          { id: "L6-secB-sub2", title: "Interactive Load & Location Builder" }
+          { id: "L6-secB-sub1", title: "Launch Interactive Formula Builder" },
+          { id: "L6-secB-sub2", title: "Standard Beam & FEM Summary" }
         ]
       }
     ]
@@ -2235,7 +2151,7 @@ const LESSONS = {
 };
 
 /* ============================================================================
-   TABLE 2.1 COPLANAR SUPPORTS DATA (LESSON 2A)
+   COPLANAR SUPPORTS DATA (LESSON 2A)
    ============================================================================ */
 const SUPPORTS_DATA = [
   {
@@ -2360,7 +2276,7 @@ const SUPPORTS_DATA = [
 ];
 
 /* ============================================================================
-   LESSON 6B: BEAM & LOAD SUPERPOSITION FORMULA DATABASE
+   BEAM & LOAD SUPERPOSITION FORMULA CATALOG
    ============================================================================ */
 const BEAM_CATALOG = {
   simple: {
@@ -2805,8 +2721,8 @@ const BUILDER_DATA = {
    APPLICATION STATE & CONTROLLERS
    ============================================================================ */
 let state = {
-  lesson: "L2",
-  mode: "hub",
+  lesson: "BUILDER",
+  mode: "builder",
   expandedSectionId: null,
   activeSupportId: "roller",
   catalogBeam: "simple",
@@ -2830,13 +2746,14 @@ function renderMathIn(el) {
 function selectLesson(lessonId) {
   state.lesson = lessonId;
   state.expandedSectionId = null;
-  state.mode = "hub";
+  state.mode = lessonId === "BUILDER" ? "builder" : "hub";
   updateTopNavUI();
   renderAll();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function setMode(mode) {
+  if (state.lesson === "BUILDER") return;
   state.mode = mode;
   updateTopNavUI();
   renderAll();
@@ -2846,19 +2763,31 @@ function updateTopNavUI() {
   document.querySelectorAll(".lesson-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lesson === state.lesson);
   });
-  document.getElementById("btnHubMode").classList.toggle("active", state.mode === "hub");
-  document.getElementById("btnFullMode").classList.toggle("active", state.mode === "full");
+  const viewControls = document.getElementById("viewControls");
+  if (viewControls) {
+    viewControls.classList.toggle("hidden", state.lesson === "BUILDER");
+  }
+  const btnHub = document.getElementById("btnHubMode");
+  const btnFull = document.getElementById("btnFullMode");
+  if (btnHub) btnHub.classList.toggle("active", state.mode === "hub");
+  if (btnFull) btnFull.classList.toggle("active", state.mode === "full");
 }
 
 function renderBanner() {
-  const L = LESSONS[state.lesson];
-  document.getElementById("lessonBanner").innerHTML = `
+  const bannerEl = document.getElementById("lessonBanner");
+  if (!bannerEl) return;
+  const L = LESSONS[state.lesson] || LESSONS.BUILDER;
+  const eyebrowText = state.lesson === "BUILDER"
+    ? "CE 310 • INTERACTIVE STRUCTURAL ANALYSIS TOOL"
+    : `${L.code.toUpperCase()} • STRUCTURAL ANALYSIS &amp; DEFLECTION COMPENDIUM`;
+
+  bannerEl.innerHTML = `
     <div>
-      <div class="eyebrow">${L.code.toUpperCase()} • STRUCTURAL ANALYSIS &amp; DEFLECTION COMPENDIUM</div>
+      <div class="eyebrow">${eyebrowText}</div>
       <h1>${L.title}</h1>
       <p>${L.subtitle}</p>
     </div>
-    ${state.mode === "full"
+    ${state.lesson !== "BUILDER" && state.mode === "full"
       ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
            <button class="btn-pill active" onclick="setMode('hub')">← Back to ${L.code} Hub</button>
          </div>`
@@ -2873,6 +2802,7 @@ function renderBanner() {
 function renderHub() {
   const L = LESSONS[state.lesson];
   const hubEl = document.getElementById("hubView");
+  if (!L || !hubEl) return;
 
   const cardsHtml = L.sections.map((sec, secIdx) => {
     const subCount = sec.subsections.length;
@@ -2906,6 +2836,7 @@ function renderHub() {
 
 function handleHubCardClick(sectionId) {
   const L = LESSONS[state.lesson];
+  if (!L) return;
   const sec = L.sections.find(s => s.id === sectionId);
   if (!sec) return;
 
@@ -2939,6 +2870,7 @@ function enterLessonContent(targetAnchorId) {
 function renderLeftOutline() {
   const L = LESSONS[state.lesson];
   const outlineEl = document.getElementById("leftOutline");
+  if (!L || !outlineEl) return;
 
   const groupsHtml = L.sections.map(sec => {
     const subsHtml = sec.subsections.map(sub => `
@@ -2985,6 +2917,7 @@ function highlightOutlineItem(activeId) {
 
 function setupScrollSpy() {
   const L = LESSONS[state.lesson];
+  if (!L) return;
   const anchors = [];
   L.sections.forEach(sec => {
     anchors.push(sec.id);
@@ -3011,14 +2944,14 @@ function setupScrollSpy() {
    INTERACTIVE WIDGET HYDRATORS (SUPPORTS, CATALOG, FORMULA BUILDER)
    ============================================================================ */
 function hydrateLessonWidgets() {
-  if (state.lesson === "L2") {
-    renderSupportSelector();
-    renderSupportDetail();
-  } else if (state.lesson === "L6") {
-    renderCatalogGrid();
-    renderCatalogFormulas();
+  if (state.lesson === "BUILDER") {
     renderBuilderControls();
     renderBuilderOutput();
+    renderCatalogGrid();
+    renderCatalogFormulas();
+  } else if (state.lesson === "L2") {
+    renderSupportSelector();
+    renderSupportDetail();
   }
 }
 
@@ -3063,7 +2996,7 @@ function renderSupportDetail() {
   renderMathIn(container);
 }
 
-/* Lesson 6B Part 1: Beam Type Catalog */
+/* Beam Type Catalog */
 function renderCatalogGrid() {
   const grid = document.getElementById("catalogBeamGrid");
   if (!grid) return;
@@ -3086,6 +3019,7 @@ function renderCatalogFormulas() {
   const out = document.getElementById("catalogFormulaOutput");
   if (!out) return;
   const beam = BEAM_CATALOG[state.catalogBeam];
+  if (!beam) return;
   out.innerHTML = beam.cases.map(c => `
     <div class="sub-panel">
       <h3>${c.title}</h3>
@@ -3100,7 +3034,7 @@ function renderCatalogFormulas() {
   renderMathIn(out);
 }
 
-/* Lesson 6B Part 2: Interactive Beam, Load & Location Builder */
+/* Interactive Beam, Load & Location Builder */
 function renderBuilderControls() {
   const beamSel = document.getElementById("builderBeamSel");
   const loadSel = document.getElementById("builderLoadSel");
@@ -3258,24 +3192,34 @@ function renderBuilderOutput() {
 function renderAll() {
   renderBanner();
 
+  const builderView = document.getElementById("builderStandaloneView");
   const hubView = document.getElementById("hubView");
   const contentView = document.getElementById("contentView");
+  if (!builderView || !hubView || !contentView) return;
 
-  if (state.mode === "hub") {
+  if (state.lesson === "BUILDER") {
+    builderView.classList.remove("hidden");
+    hubView.classList.add("hidden");
+    contentView.classList.add("hidden");
+    hydrateLessonWidgets();
+  } else if (state.mode === "hub") {
+    builderView.classList.add("hidden");
     hubView.classList.remove("hidden");
     contentView.classList.add("hidden");
     renderHub();
   } else {
+    builderView.classList.add("hidden");
     hubView.classList.add("hidden");
     contentView.classList.remove("hidden");
     renderLeftOutline();
 
     const tpl = document.querySelector(`#lessonTemplates [data-lesson-template="${state.lesson}"]`);
     const stream = document.getElementById("lessonStream");
-    stream.innerHTML = tpl ? tpl.innerHTML : "";
-
-    hydrateLessonWidgets();
-    renderMathIn(stream);
+    if (stream) {
+      stream.innerHTML = tpl ? tpl.innerHTML : "";
+      hydrateLessonWidgets();
+      renderMathIn(stream);
+    }
     setupScrollSpy();
   }
 }
