@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Structural Theory — Interactive Formula & Analysis Compendium</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy-950: #060e1f;
+    --navy-900: #09152b;
+    --navy-800: #112240;
+    --navy-700: #1d3557;
+    --blue-600: #1d4ed8;
+    --blue-500: #2563eb;
+    --blue-100: #dbeafe;
+    --blue-50: #eff6ff;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --emerald-700: #047857;
+    --emerald-50: #ecfdf5;
+    --amber-700: #b45309;
+    --amber-50: #fffbeb;
+    --rose-700: #be123c;
+    --rose-50: #fff1f2;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 14px 34px rgba(6, 14, 31, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--slate-800);
+    background-color: #f4f7fc;
+    background-image:
+      linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    line-height: 1.6;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Top Sticky Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    color: #fff;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 6px 24px rgba(6, 14, 31, 0.25);
+  }
+
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 14px 24px 12px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    flex-shrink: 0;
+  }
+
+  .brand-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #93c5fd;
+    margin-bottom: 2px;
+  }
+
+  .tag-pill {
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #bfdbfe;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .author-pill {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .view-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-pill {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .btn-pill.active {
+    background: var(--blue-500);
+    border-color: #60a5fa;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
+  }
+
+  /* Lesson Navigation Tabs */
+  nav.lesson-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .lesson-tab {
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .lesson-tab:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .lesson-tab.active {
+    background: var(--blue-500);
+    border-color: #93c5fd;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+  }
+
+  .lesson-tab .l-code {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 700;
+  }
+
+  /* Main Container */
+  main.app-shell {
+    max-width: 1380px;
+    margin: 24px auto 40px;
+    padding: 0 24px;
+  }
+
+  /* Lesson Hero Banner (Matched to Reference Image 2 Aesthetic) */
+  .lesson-banner {
+    background: linear-gradient(135deg, var(--navy-900) 0%, #0d1d3b 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 32px rgba(9, 21, 43, 0.22);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lesson-banner .eyebrow {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: #7dd3fc;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .lesson-banner h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .lesson-banner p {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    max-width: 860px;
+    line-height: 1.55;
+  }
+
+  /* =========================================================
+     CLEAN SECTION CHOOSING HUB (NO FIGURES, NO "SECTION" WORD)
+     ========================================================= */
+  .hub-container {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .section-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+    align-items: start;
+  }
+
+  .hub-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hub-card {
+    background: var(--hub-card-bg, linear-gradient(135deg, #052e23 0%, #094233 100%));
+    border: 1.5px solid var(--hub-card-border, rgba(52, 211, 153, 0.34));
+    border-radius: 18px;
+    padding: 24px 26px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: 0 14px 32px rgba(5, 46, 35, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    text-align: left;
+    position: relative;
+    color: #ffffff;
+  }
+
+  .hub-card:hover {
+    border-color: var(--hub-card-hover-border, #6ee7b7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(5, 46, 35, 0.34);
+  }
+
+  .hub-card.expanded {
+    border-color: var(--hub-card-active-border, #a7f3d0);
+    filter: brightness(1.06);
+    box-shadow: 0 18px 38px rgba(16, 185, 129, 0.26);
+  }
+
+  /* Distinct dark green / pine / teal / moss gradient hues per choosing card */
+  .hub-theme-0 {
+    --hub-card-bg: linear-gradient(135deg, #052e23 0%, #0b4636 100%);
+    --hub-card-border: rgba(52, 211, 153, 0.35);
+    --hub-card-hover-border: #6ee7b7;
+    --hub-card-active-border: #a7f3d0;
+    --hub-accent: #6ee7b7;
+    --hub-badge-bg: rgba(16, 185, 129, 0.16);
+    --hub-badge-border: rgba(110, 231, 183, 0.38);
+    --hub-badge-color: #a7f3d0;
+  }
+
+  .hub-theme-1 {
+    --hub-card-bg: linear-gradient(135deg, #062b33 0%, #0b4754 100%);
+    --hub-card-border: rgba(45, 212, 191, 0.35);
+    --hub-card-hover-border: #5eead4;
+    --hub-card-active-border: #99f6e4;
+    --hub-accent: #5eead4;
+    --hub-badge-bg: rgba(20, 184, 166, 0.16);
+    --hub-badge-border: rgba(94, 234, 212, 0.38);
+    --hub-badge-color: #99f6e4;
+  }
+
+  .hub-theme-2 {
+    --hub-card-bg: linear-gradient(135deg, #132c14 0%, #244a1e 100%);
+    --hub-card-border: rgba(163, 230, 53, 0.32);
+    --hub-card-hover-border: #bef264;
+    --hub-card-active-border: #d9f99d;
+    --hub-accent: #bef264;
+    --hub-badge-bg: rgba(132, 204, 22, 0.15);
+    --hub-badge-border: rgba(190, 242, 100, 0.36);
+    --hub-badge-color: #d9f99d;
+  }
+
+  .hub-theme-3 {
+    --hub-card-bg: linear-gradient(135deg, #072921 0%, #0e3d32 100%);
+    --hub-card-border: rgba(74, 222, 128, 0.34);
+    --hub-card-hover-border: #86efac;
+    --hub-card-active-border: #bbf7d0;
+    --hub-accent: #86efac;
+    --hub-badge-bg: rgba(34, 197, 94, 0.16);
+    --hub-badge-border: rgba(134, 239, 172, 0.38);
+    --hub-badge-color: #bbf7d0;
+  }
+
+  .hub-card h3 {
+    font-size: 19.5px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .hub-card p {
+    font-size: 14px;
+    color: #d1fae5;
+    line-height: 1.55;
+  }
+
+  /* Dynamic Subsection Pills beneath an expanded Card — each with its own distinct dark hue gradient */
+  .subsection-drawer {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    padding: 13px;
+    background: rgba(6, 24, 19, 0.94);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    box-shadow: var(--shadow-md);
+    animation: fadeSlideDown 0.2s ease-out;
+  }
+
+  .subsection-drawer.open {
+    display: grid;
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sub-pill-btn {
+    background: var(--sub-pill-bg, linear-gradient(135deg, #06372b 0%, #0b4f3d 100%));
+    border: 1px solid var(--sub-pill-border, rgba(110, 231, 183, 0.35));
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sub-pill-btn.sub-hue-0 {
+    --sub-pill-bg: linear-gradient(135deg, #053326 0%, #0b523e 100%);
+    --sub-pill-border: rgba(52, 211, 153, 0.4);
+    --sub-idx-color: #6ee7b7;
+  }
+
+  .sub-pill-btn.sub-hue-1 {
+    --sub-pill-bg: linear-gradient(135deg, #06313b 0%, #0d5261 100%);
+    --sub-pill-border: rgba(45, 212, 191, 0.4);
+    --sub-idx-color: #5eead4;
+  }
+
+  .sub-pill-btn.sub-hue-2 {
+    --sub-pill-bg: linear-gradient(135deg, #173316 0%, #2a5422 100%);
+    --sub-pill-border: rgba(163, 230, 53, 0.38);
+    --sub-idx-color: #bef264;
+  }
+
+  .sub-pill-btn.sub-hue-3 {
+    --sub-pill-bg: linear-gradient(135deg, #073024 0%, #104738 100%);
+    --sub-pill-border: rgba(74, 222, 128, 0.4);
+    --sub-idx-color: #86efac;
+  }
+
+  .sub-pill-btn:hover {
+    filter: brightness(1.18);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .sub-pill-btn .sub-idx {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--sub-idx-color, #93c5fd);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sub-pill-btn:hover .sub-idx {
+    color: #ffffff;
+  }
+
+  .sub-pill-btn .sub-label {
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  /* =========================================================
+     CONTENT VIEW WITH STICKY LEFT OUTLINE SIDEBAR
+     ========================================================= */
+  .lesson-workspace {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .lesson-workspace {
+      grid-template-columns: 1fr;
+    }
+    aside.left-outline {
+      position: static !important;
+    }
+  }
+
+  aside.left-outline {
+    position: sticky;
+    top: 118px;
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .back-hub-btn {
+    width: 100%;
+    background: var(--slate-100);
+    border: 1px solid var(--slate-300);
+    color: var(--navy-900);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+
+  .back-hub-btn:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+    color: var(--blue-600);
+  }
+
+  .outline-divider {
+    height: 1px;
+    background: var(--slate-200);
+    margin: 2px 0;
+  }
+
+  .outline-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .outline-sec-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--navy-900);
+    color: #ffffff;
+    border: 1px solid var(--navy-700);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .outline-sec-btn:hover,
+  .outline-sec-btn.active {
+    background: var(--blue-600);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+
+  .outline-sub-btn {
+    width: calc(100% - 14px);
+    margin-left: 14px;
+    text-align: left;
+    background: var(--slate-50);
+    color: var(--slate-700);
+    border: 1px solid var(--slate-200);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .outline-sub-btn::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--slate-400);
+    flex-shrink: 0;
+  }
+
+  .outline-sub-btn:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+    color: var(--navy-900);
+  }
+
+  .outline-sub-btn.active {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+    color: var(--blue-600);
+    font-weight: 700;
+  }
+
+  .outline-sub-btn.active::before {
+    background: var(--blue-600);
+  }
+
+  /* Content Stream */
+  .lesson-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  section.card-block {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
+    scroll-margin-top: 124px;
+  }
+
+  .subsection-anchor {
+    scroll-margin-top: 124px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .section-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--blue-600);
+    margin-bottom: 3px;
+  }
+
+  .section-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy-900);
+    letter-spacing: -0.015em;
+  }
+
+  .section-head p {
+    font-size: 14px;
+    color: var(--slate-600);
+    margin-top: 4px;
+  }
+
+  .chip-badge {
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    color: var(--blue-600);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Grid Helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .split-main-side {
+    display: grid;
+    grid-template-columns: minmax(0, 2.35fr) minmax(240px, 0.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4, .split-main-side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sub-cards & Panels */
+  .sub-panel {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    min-width: 0;
+  }
+
+  .sub-panel h3 {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+
+  .side-callout {
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    min-width: 0;
+  }
+
+  .side-callout h3 {
+    font-size: 14.5px;
+    font-weight: 750;
+    color: #93c5fd;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .side-callout ul, .side-callout ol {
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+
+  /* Interactive Selector Buttons */
+  .pill-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sel-btn {
+    border: 1px solid var(--slate-300);
+    background: #fff;
+    color: var(--slate-700);
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .sel-btn:hover {
+    border-color: var(--blue-500);
+    color: var(--blue-600);
+  }
+
+  .sel-btn.active {
+    background: var(--blue-500);
+    border-color: var(--blue-600);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+  }
+
+  /* Formula Box */
+  .formula-box {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-left: 3.5px solid var(--blue-500);
+    border-radius: 9px;
+    padding: 8px 9px;
+    margin: 7px 0;
+    overflow-x: auto;
+  }
+
+  .formula-box .katex-display {
+    margin: 0.15em 0;
+  }
+
+  .formula-box .katex {
+    font-size: 0.8em;
+  }
+
+  .formula-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slate-500);
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4, .split-main-side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sub-cards & Panels */
+  .sub-panel {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    min-width: 0;
+  }
+
+  .sub-panel h3 {
+    font-size: 15.5px;
+    font-weight: 750;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+
+  .side-callout {
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 18px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4, .split-main-side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sub-cards & Panels */
+  .sub-panel {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .sub-panel h3 {
+    font-size: 15.5px;
+    font-weight: 750;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+
+  .side-callout {
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+
+  .side-callout h3 {
+    font-size: 15px;
+    font-weight: 750;
+    color: #93c5fd;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .side-callout ul, .side-callout ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+
+  /* Interactive Selector Buttons */
+  .pill-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sel-btn {
+    border: 1px solid var(--slate-300);
+    background: #fff;
+    color: var(--slate-700);
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .sel-btn:hover {
+    border-color: var(--blue-500);
+    color: var(--blue-600);
+  }
+
+  .sel-btn.active {
+    background: var(--blue-500);
+    border-color: var(--blue-600);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+  }
+
+  /* Formula Box */
+  .formula-box {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-left: 4px solid var(--blue-500);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+
+  .formula-box .katex-display {
+    margin: 0.25em 0;
+  }
+
+  .formula-box .katex {
+    font-size: 0.92em;
+  }
+
+  .formula-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+
+  /* Status Badges */
+  .status-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .status-pill {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-sd { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid #a7f3d0; }
+  .status-si { background: var(--amber-50); color: var(--amber-700); border: 1px solid #fde68a; }
+  .status-un { background: var(--rose-50); color: var(--rose-700); border: 1px solid #fecdd3; }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  table.data-table th {
+    background: var(--navy-900);
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 650;
+  }
+
+  table.data-table th:first-child { border-top-left-radius: 8px; }
+  table.data-table th:last-child { border-top-right-radius: 8px; }
+
+  table.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--slate-200);
+    background: #fff;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background: var(--slate-50);
+  }
+
+  /* Worked Example Accordion / Steps */
+  .example-box {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .example-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .example-tag {
+    background: var(--navy-900);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .step-item {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--blue-600);
+    margin-bottom: 4px;
+  }
+
+  .svg-stage {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .svg-stage svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .svg-caption {
+    font-size: 12px;
+    color: var(--slate-500);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  /* Beam Catalog Cards (Lesson 6B) */
+  .beam-type-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .beam-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .beam-type-card {
+    background: #fff;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+
+  .beam-type-card:hover {
+    border-color: var(--blue-500);
+  }
+
+  .beam-type-card.active {
+    border-color: var(--blue-600);
+    background: var(--blue-50);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+  }
+
+  .beam-type-card .b-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--slate-100);
+    color: var(--slate-600);
+    margin-bottom: 8px;
+  }
+
+  .beam-type-card.active .b-pill {
+    background: var(--blue-600);
+    color: #fff;
+  }
+
+  .beam-type-card h4 {
+    font-size: 13.5px;
+    font-weight: 750;
+    color: var(--navy-900);
+    margin-top: 6px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .bottom-disclaimer {
+    max-width: 1380px;
+    margin: 28px auto 24px;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--slate-700);
+    opacity: 0.48;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 3 21 19 3 19"></polygon>
+            <line x1="12" y1="3" x2="12" y2="19"></line>
+            <line x1="7.5" y1="11" x2="16.5" y2="11"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta">
+            <span class="tag-pill">CE 310 • FINAL PROJECT</span>
+            <span class="author-pill">DANCEL A. MAGISTRADO • BSCE 3B</span>
+            <span>Hibbeler / Structural Analysis Compendium</span>
+          </div>
+          <div class="brand-title">Structural Theory — Interactive Formula &amp; Analysis Compendium</div>
+        </div>
+      </div>
+
+      <div class="view-controls">
+        <button id="btnHubMode" class="btn-pill active" onclick="setMode('hub')">Lesson Hub</button>
+        <button id="btnFullMode" class="btn-pill" onclick="setMode('full')">Full Lesson View</button>
+      </div>
+    </div>
+
+    <nav class="lesson-tabs" id="lessonTabs" aria-label="Course Lessons">
+      <button class="lesson-tab active" data-lesson="L2" onclick="selectLesson('L2')">
+        <span class="l-code">L2</span> Statically Determinate Structures &amp; Stability
+      </button>
+      <button class="lesson-tab" data-lesson="L3" onclick="selectLesson('L3')">
+        <span class="l-code">L3</span> Trusses &amp; Zero-Force Members
+      </button>
+      <button class="lesson-tab" data-lesson="L4" onclick="selectLesson('L4')">
+        <span class="l-code">L4</span> Internal Loadings
+      </button>
+      <button class="lesson-tab" data-lesson="L5" onclick="selectLesson('L5')">
+        <span class="l-code">L5</span> Double Integration &amp; Moment by Parts
+      </button>
+      <button class="lesson-tab" data-lesson="L6" onclick="selectLesson('L6')">
+        <span class="l-code">L6</span> Area-Moment &amp; Superposition
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-shell">
+  <!-- Dynamic Lesson Banner -->
+  <div class="lesson-banner" id="lessonBanner"></div>
+
+  <!-- STEP 1 & 2: Two-Step Topic & Subsection Hub (Default Zero-Scrolling Landing) -->
+  <div id="hubView" class="hub-container"></div>
+
+  <!-- STEP 3: Focused Lesson Content View with Sticky Left Outline Sidebar -->
+  <div id="contentView" class="lesson-workspace hidden">
+    <aside class="left-outline" id="leftOutline"></aside>
+    <div class="lesson-stream" id="lessonStream"></div>
+  </div>
+</main>
+
+<div class="bottom-disclaimer">
+  Code generated with AI assistance; all ideas, website structuring, and information organization were conceived and arranged by Dancel A. Magistrado.
+</div>
+
+<!-- =======================================================================
+     PRE-BUILT LESSON CONTENT TEMPLATES (ALL 5 LESSONS, ALL FORMULAS & SVGs)
+     ======================================================================= -->
+<div id="lessonTemplates" class="hidden">
+
+  <!-- ==================== LESSON 2 ==================== -->
+  <div data-lesson-template="L2">
+    <!-- Topic 2A: Supports -->
+    <section class="card-block" id="L2-secA">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 2 • Idealized Structure &amp; Reactions</div>
+          <h2>Coplanar Supports &amp; Reactions</h2>
+          <p>Select any support classification to inspect its idealized engineering symbol, reaction components, and equilibrium behavior.</p>
+        </div>
+        <span class="chip-badge">7 Coplanar Support Types</span>
+      </div>
+
+      <div id="L2-secA-sub1" class="subsection-anchor">
+        <div class="pill-selector" id="supportSelector"></div>
+        <div class="split-main-side" id="supportDisplay"></div>
+      </div>
+    </section>
+
+    <!-- Topic 2B: Stability & Determinacy -->
+    <section class="card-block" id="L2-secB">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 2 • Determinacy &amp; Stability</div>
+          <h2>Stability &amp; Degree of Indeterminacy</h2>
+          <p>Analyze external/internal stability criteria and compute the Degree of Indeterminacy ($DI$) for beams, trusses, and frames.</p>
+        </div>
+        <span class="chip-badge">Planar &amp; 3D Criteria</span>
+      </div>
+
+      <!-- Subsection 1: Rules & Internal Components -->
+      <div id="L2-secB-sub1" class="subsection-anchor" style="margin-bottom: 24px;">
+        <div class="split-main-side">
+          <div class="sub-panel">
+            <h3>Internal Components &amp; Number of Releases ($S$ or $C$)</h3>
+            <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:10px;">
+              Internal connections release specific force or moment restraints, providing additional known condition equations ($C$ or $S$).
+            </p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Internal Component</th>
+                  <th>Equations / Force State</th>
+                  <th>Known Condition / Releases ($S$)</th>
+                  <th>Internal Reactions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Internal Hinge</strong></td>
+                  <td>$\Sigma F_x \neq 0,\; \Sigma F_y \neq 0,\; \Sigma M = 0$</td>
+                  <td><strong>1 release</strong> ($\Sigma M = 0$)</td>
+                  <td>2 ($F_x, F_y$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal Roller</strong></td>
+                  <td>$\Sigma F_x = 0,\; \Sigma F_y \neq 0,\; \Sigma M = 0$</td>
+                  <td><strong>2 releases</strong> ($\Sigma F_x = 0, \Sigma M = 0$)</td>
+                  <td>1 ($F_y$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal Fixed</strong></td>
+                  <td>$\Sigma F_x \neq 0,\; \Sigma F_y \neq 0,\; \Sigma M \neq 0$</td>
+                  <td><strong>0 releases</strong> (Fully rigid)</td>
+                  <td>3 ($F_x, F_y, M$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal Slider</strong></td>
+                  <td>$\Sigma F_x \neq 0,\; \Sigma F_y = 0,\; \Sigma M \neq 0$</td>
+                  <td><strong>1 release</strong> ($\Sigma F_y = 0$)</td>
+                  <td>2 ($F_x, M$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="side-callout">
+            <h3>3 Conditions for External Stability</h3>
+            <ol>
+              <li><strong>Sufficient Unknowns:</strong> Number of unknowns (external + internal) must be greater than or equal to the number of equilibrium conditions ($r \ge 3n$).</li>
+              <li><strong>Non-Parallel Reactions:</strong> External reactions must <em>not</em> all be parallel to each other (prevents unrestrained translation).</li>
+              <li><strong>Non-Concurrent Reactions:</strong> External reactions must <em>not</em> all intersect at a common point (prevents unrestrained rotation).</li>
+            </ol>
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(148,163,184,0.25); font-size:12.5px; color:#cbd5e1;">
+              <strong>Internal Stability:</strong> A structure is internally stable if it maintains its shape and remains a rigid body when all external supports are removed.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsection 2: Planar vs 3D Formulas -->
+      <div id="L2-secB-sub2" class="subsection-anchor" style="margin-bottom: 24px;">
+        <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Degree of Indeterminacy ($DI$) Formulas: Planar vs. 3D</h3>
+        <div class="split-main-side">
+          <div class="grid-3">
+            <div class="sub-panel">
+              <h3>1. Beams</h3>
+              <div class="formula-box">
+                <div class="formula-label">Planar Case (2D)</div>
+                $$DI = R - 3 - S$$
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Space Case (3D)</div>
+                $$DI = R - 6 - C$$
+              </div>
+            </div>
+
+            <div class="sub-panel">
+              <h3>2. Trusses</h3>
+              <div class="formula-box">
+                <div class="formula-label">Planar Case (2D)</div>
+                $$DI = M + R - 2J$$
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Space Case (3D)</div>
+                $$DI = M + R - 3J$$
+              </div>
+            </div>
+
+            <div class="sub-panel">
+              <h3>3. Frames</h3>
+              <div class="formula-box">
+                <div class="formula-label">Planar Case (2D)</div>
+                $$DI = 3M + R - (3J + S)$$
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Space Case (3D)</div>
+                $$DI = 6M + R - (6J + S)$$
+              </div>
+            </div>
+          </div>
+
+          <div class="side-callout">
+            <h3>Variable Definitions &amp; $DI$ Verdict</h3>
+            <ul>
+              <li><strong>$R$:</strong> Total number of external support reaction components.</li>
+              <li><strong>$M$:</strong> Total number of structural members.</li>
+              <li><strong>$J$:</strong> Total number of joints (including support joints).</li>
+              <li><strong>$S$ (or $C$):</strong> Number of internal releases / condition equations (Hinge = 1, Roller = 2, Fixed = 0, Slider = 1).</li>
+            </ul>
+            <div class="status-row">
+              <div class="status-pill status-sd"><span>$DI = 0$</span><span>Statically Determinate (SD)</span></div>
+              <div class="status-pill status-si"><span>$DI &gt; 0$</span><span>Statically Indeterminate (SI)</span></div>
+              <div class="status-pill status-un"><span>$DI &lt; 0$</span><span>Unstable Structure (UnSt.)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsection 3: Techniques -->
+      <div id="L2-secB-sub3" class="subsection-anchor">
+        <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Alternative Classification Techniques (Beams, Frames &amp; Trusses)</h3>
+        <div class="grid-3">
+          <div class="sub-panel">
+            <h3>Beams Technique ($r$ vs. $3n$)</h3>
+            <p style="font-size:12.5px; color:var(--slate-600); margin-bottom:8px;">
+              $r = \text{external} + \text{internal reactions}$ (when cut at releases); $n = \text{number of separated members}$.
+            </p>
+            <div class="status-row">
+              <div class="status-pill status-sd"><span>$r = 3n$</span><span>Statically Determinate</span></div>
+              <div class="status-pill status-si"><span>$r &gt; 3n$</span><span>Statically Indeterminate</span></div>
+              <div class="status-pill status-un"><span>$r &lt; 3n$</span><span>Unstable</span></div>
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Frames Loop Technique ($N_{\text{loop}}$)</h3>
+            <p style="font-size:12.5px; color:var(--slate-600); margin-bottom:8px;">
+              Closed-loop cut method where $N_{\text{loop}}$ is the number of independent closed loops and $S$ is total internal releases.
+            </p>
+            <div class="formula-box">
+              <div class="formula-label">Planar Frame</div>
+              $$DI = 3N_{\text{loop}} - S$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">3D Space Frame</div>
+              $$DI = 6N_{\text{loop}} - S$$
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Trusses Technique ($m + r$ vs. $2j$)</h3>
+            <p style="font-size:12.5px; color:var(--slate-600); margin-bottom:8px;">
+              Compare total unknowns ($m$ bar forces + $r$ support reactions) against $2j$ planar joint equilibrium equations.
+            </p>
+            <div class="status-row">
+              <div class="status-pill status-sd"><span>$m + r = 2j$</span><span>Statically Determinate</span></div>
+              <div class="status-pill status-si"><span>$m + r &gt; 2j$</span><span>Statically Indeterminate</span></div>
+              <div class="status-pill status-un"><span>$m + r &lt; 2j$</span><span>Unstable</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LESSON 3 ==================== -->
+  <div data-lesson-template="L3">
+    <!-- Topic 3A: Truss Definition & Classifications -->
+    <section class="card-block" id="L3-secA">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 3 • Structural Framing Systems</div>
+          <h2>Truss Definition &amp; Classifications</h2>
+          <p>A truss is composed of slender members joined together at their end points (assumed pin-connected with loads applied only at joints) to form a rigid series of triangles carrying purely axial tension ($T$) or compression ($C$).</p>
+        </div>
+        <span class="chip-badge">3 Classifications</span>
+      </div>
+
+      <div id="L3-secA-sub1" class="subsection-anchor">
+        <div class="grid-3">
+          <div class="sub-panel">
+            <h3>1. Simple Truss</h3>
+            <div class="svg-stage">
+              <svg width="240" height="105" viewBox="0 0 240 105">
+                <polygon points="30,85 110,85 70,25" fill="rgba(37,99,235,0.12)" stroke="#1d4ed8" stroke-width="2.5"/>
+                <line x1="70" y1="25" x2="150" y2="25" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="110" y1="85" x2="150" y2="25" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="110" y1="85" x2="190" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="150" y1="25" x2="190" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="30" cy="85" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="110" cy="85" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="190" cy="85" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="70" cy="25" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="150" cy="25" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+              </svg>
+              <div class="svg-caption">Base triangle (shaded) + 2 bars &amp; 1 joint per step</div>
+            </div>
+            <p style="font-size:13.5px; color:var(--slate-600);">
+              Formed by starting with an initial rigid triangular element and successively connecting two new members and a joint to form each additional triangle.
+            </p>
+          </div>
+
+          <div class="sub-panel">
+            <h3>2. Compound Truss</h3>
+            <div class="svg-stage">
+              <svg width="240" height="105" viewBox="0 0 240 105">
+                <polygon points="20,85 105,85 120,22" fill="rgba(37,99,235,0.14)" stroke="#1d4ed8" stroke-width="2.2"/>
+                <line x1="70" y1="53" x2="105" y2="85" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="135,85 220,85 120,22" fill="rgba(16,185,129,0.14)" stroke="#047857" stroke-width="2.2"/>
+                <line x1="170" y1="53" x2="135" y2="85" stroke="#047857" stroke-width="2"/>
+                <line x1="105" y1="85" x2="135" y2="85" stroke="#e11d48" stroke-width="3"/>
+                <circle cx="120" cy="22" r="4.5" fill="#e11d48"/>
+                <circle cx="20" cy="85" r="3.5" fill="#0f172a"/>
+                <circle cx="105" cy="85" r="3.5" fill="#0f172a"/>
+                <circle cx="135" cy="85" r="3.5" fill="#0f172a"/>
+                <circle cx="220" cy="85" r="3.5" fill="#0f172a"/>
+              </svg>
+              <div class="svg-caption">Two simple trusses linked by common joint + tie bar</div>
+            </div>
+            <p style="font-size:13.5px; color:var(--slate-600);">
+              Formed by connecting two or more simple trusses together using a common joint and/or an additional interconnecting member or bar.
+            </p>
+          </div>
+
+          <div class="sub-panel">
+            <h3>3. Complex Truss</h3>
+            <div class="svg-stage">
+              <svg width="240" height="105" viewBox="0 0 240 105">
+                <polygon points="120,10 185,35 185,75 120,96 55,75 55,35" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                <line x1="120" y1="10" x2="120" y2="96" stroke="#2563eb" stroke-width="2"/>
+                <line x1="55" y1="35" x2="185" y2="75" stroke="#2563eb" stroke-width="2"/>
+                <line x1="55" y1="75" x2="185" y2="35" stroke="#2563eb" stroke-width="2"/>
+                <circle cx="120" cy="10" r="3.5" fill="#0f172a"/>
+                <circle cx="185" cy="35" r="3.5" fill="#0f172a"/>
+                <circle cx="185" cy="75" r="3.5" fill="#0f172a"/>
+                <circle cx="120" cy="96" r="3.5" fill="#0f172a"/>
+                <circle cx="55" cy="75" r="3.5" fill="#0f172a"/>
+                <circle cx="55" cy="35" r="3.5" fill="#0f172a"/>
+              </svg>
+              <div class="svg-caption">Non-triangular web pattern (Method of Substitute Members)</div>
+            </div>
+            <p style="font-size:13.5px; color:var(--slate-600);">
+              Trusses that cannot be classified as either simple or compound; often require the Method of Substitute Members for direct analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 3B: Zero-Force Members -->
+    <section class="card-block" id="L3-secB">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 3 • Joint Inspection Rules</div>
+          <h2>Zero-Force Members Checklist</h2>
+          <p>Zero-force members support no load under the given loading condition (though they maintain stability during construction or load shifts) and can be spotted immediately by joint inspection.</p>
+        </div>
+        <span class="chip-badge">Method of Joints Shortcut</span>
+      </div>
+
+      <div id="L3-secB-sub1" class="subsection-anchor">
+        <div class="split-main-side">
+          <div class="sub-panel">
+            <h3>Inspection Rules (Static Checklist)</h3>
+            <ul style="padding-left:20px; display:flex; flex-direction:column; gap:12px; font-size:14px; color:var(--slate-700);">
+              <li>
+                <strong>Case 1 — Two Non-Collinear Members at an Unloaded Joint:</strong>
+                If only <strong>two non-collinear members</strong> meet to form a truss joint, and <strong>no external load or support reaction</strong> is applied at that joint, then <strong>both members are zero-force members</strong> (valid for any angle $\theta$ between them).
+              </li>
+              <li>
+                <strong>Case 2 — Three Members with Two Collinear at an Unloaded Joint:</strong>
+                If <strong>three members</strong> form a truss joint for which <strong>two of the members are collinear</strong>, and <strong>no external force or support reaction</strong> acts at the joint, then the <strong>third (non-collinear) member is a zero-force member</strong>.
+              </li>
+              <li>
+                <strong>Cascading Elimination Step:</strong>
+                Once a zero-force member is identified and removed from consideration, re-inspect adjacent joints—removing a zero-force bar often turns a 3-member or 4-member joint into a new Case 1 or Case 2 joint.
+              </li>
+              <li>
+                <strong>Loaded Joint Verification:</strong>
+                Always verify that no concentrated external force ($P$) and no support reaction ($R_x, R_y$) acts on the inspected joint before declaring zero-force status.
+              </li>
+            </ul>
+          </div>
+
+          <div class="svg-stage">
+            <svg width="310" height="190" viewBox="0 0 310 190">
+              <text x="75" y="18" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">CASE 1: 2 Non-Collinear</text>
+              <line x1="30" y1="80" x2="115" y2="80" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
+              <line x1="115" y1="80" x2="75" y2="35" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
+              <circle cx="115" cy="80" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+              <text x="124" y="84" font-size="11" font-weight="700" fill="#0f172a">Joint (No Load)</text>
+              <text x="75" y="102" font-size="10.5" fill="#be123c" font-weight="600" text-anchor="middle">Both bars = 0 Force</text>
+
+              <line x1="15" y1="116" x2="295" y2="116" stroke="#cbd5e1" stroke-width="1"/>
+
+              <text x="155" y="134" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">CASE 2: 3 Members (2 Collinear + 1 Branch)</text>
+              <line x1="45" y1="168" x2="265" y2="168" stroke="#1d4ed8" stroke-width="3"/>
+              <line x1="155" y1="168" x2="195" y2="138" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
+              <circle cx="155" cy="168" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+              <text x="218" y="150" font-size="10.5" fill="#be123c" font-weight="700">3rd Bar = 0</text>
+            </svg>
+            <div class="svg-caption">Dashed red members carry zero internal force when joint has no external load or reaction.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LESSON 4 ==================== -->
+  <div data-lesson-template="L4">
+    <section class="card-block" id="L4-secA">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 4 • Method of Sections &amp; Differential Laws</div>
+          <h2>Internal Loadings (N, V, M) &amp; Differential Laws</h2>
+          <p>Planar structural members carry an internal normal force ($N$), shear force ($V$), and bending moment ($M$) determined via the method of sections and equilibrium equations.</p>
+        </div>
+        <span class="chip-badge">Beam Sign Convention</span>
+      </div>
+
+      <div id="L4-secA-sub1" class="subsection-anchor">
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="svg-stage">
+            <svg width="360" height="150" viewBox="0 0 360 150">
+              <rect x="25" y="55" width="110" height="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="135" y1="73" x2="170" y2="73" stroke="#0f172a" stroke-width="2.2"/>
+              <polygon points="170,73 162,69 162,77" fill="#0f172a"/>
+              <text x="166" y="65" font-size="12" font-weight="700" fill="#0f172a">+N</text>
+
+              <line x1="145" y1="73" x2="145" y2="112" stroke="#e11d48" stroke-width="2.2"/>
+              <polygon points="145,112 141,104 149,104" fill="#e11d48"/>
+              <text x="152" y="114" font-size="12" font-weight="700" fill="#e11d48">+V</text>
+
+              <path d="M 122 102 A 22 22 0 0 0 122 44" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <polygon points="122,44 127,51 118,51" fill="#2563eb"/>
+              <text x="102" y="42" font-size="12" font-weight="700" fill="#2563eb">+M</text>
+
+              <rect x="225" y="55" width="110" height="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="225" y1="73" x2="190" y2="73" stroke="#0f172a" stroke-width="2.2"/>
+              <polygon points="190,73 198,69 198,77" fill="#0f172a"/>
+              <text x="184" y="65" font-size="12" font-weight="700" fill="#0f172a">+N</text>
+
+              <line x1="215" y1="73" x2="215" y2="34" stroke="#e11d48" stroke-width="2.2"/>
+              <polygon points="215,34 211,42 219,42" fill="#e11d48"/>
+              <text x="195" y="38" font-size="12" font-weight="700" fill="#e11d48">+V</text>
+
+              <path d="M 238 102 A 22 22 0 0 1 238 44" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <polygon points="238,44 233,51 242,51" fill="#2563eb"/>
+              <text x="242" y="42" font-size="12" font-weight="700" fill="#2563eb">+M</text>
+            </svg>
+            <div class="svg-caption">Positive Sign Convention: $+N$ causes tension, $+V$ rotates segment clockwise, $+M$ bends beam concave upward (smiling).</div>
+          </div>
+
+          <div class="svg-stage">
+            <svg width="360" height="150" viewBox="0 0 360 150">
+              <rect x="35" y="55" width="290" height="10" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+              <polygon points="35,65 27,78 43,78" fill="#1e293b"/>
+              <circle cx="325" cy="71" r="6" fill="#1e293b"/>
+              <rect x="35" y="25" width="100" height="18" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="85" y="20" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">w</text>
+              <line x1="215" y1="18" x2="215" y2="53" stroke="#e11d48" stroke-width="2.5"/>
+              <polygon points="215,55 210,46 220,46" fill="#e11d48"/>
+              <text x="223" y="28" font-size="12" font-weight="700" fill="#e11d48">P</text>
+              <line x1="35" y1="88" x2="95" y2="88" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="65" y="100" font-size="11" font-weight="700" text-anchor="middle">x₁</text>
+              <line x1="35" y1="108" x2="175" y2="108" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="105" y="120" font-size="11" font-weight="700" text-anchor="middle">x₂</text>
+              <line x1="35" y1="128" x2="275" y2="128" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="155" y="140" font-size="11" font-weight="700" text-anchor="middle">x₃</text>
+            </svg>
+            <div class="svg-caption">Separate $x$-coordinate regions must extend between discontinuities (concentrated loads, couples, or load starts/ends).</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="sub-panel">
+            <h3>1. Differential Shear Law</h3>
+            <div class="formula-box">
+              $$\frac{dV}{dx} = w \quad \Longrightarrow \quad \Delta V = \int w\,dx$$
+            </div>
+            <p style="font-size:13px; color:var(--slate-600);">Slope of the shear diagram equals the distributed load intensity $w$. A downward point load $P$ causes $V$ to jump downward by $P$.</p>
+          </div>
+
+          <div class="sub-panel">
+            <h3>2. Differential Moment Law</h3>
+            <div class="formula-box">
+              $$\frac{dM}{dx} = V \quad \Longrightarrow \quad \Delta M = \int V\,dx$$
+            </div>
+            <p style="font-size:13px; color:var(--slate-600);">Slope of the moment diagram equals the shear $V$. Points where $V = 0$ locate local maximum/minimum bending moments. A CCW couple $M'$ jumps $M$ downward.</p>
+          </div>
+
+          <div class="sub-panel">
+            <h3>3. Moment Superposition</h3>
+            <div class="formula-box">
+              $$M_{\text{resultant}}(x) = \sum M_i(x)$$
+            </div>
+            <p style="font-size:13px; color:var(--slate-600);">Complex moment diagrams can be decomposed into simpler geometric shapes for each individual load and summed algebraically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LESSON 5 ==================== -->
+  <div data-lesson-template="L5">
+    <!-- Topic 5A: Double Integration Method -->
+    <section class="card-block" id="L5-secA">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 5 • Analytical Elastic Curve Method</div>
+          <h2>Double Integration Method</h2>
+          <p>The Double Integration Method relates bending moment directly to beam curvature via a second-order differential equation whose successive integrations yield exact slope and deflection functions.</p>
+        </div>
+        <span class="chip-badge">Exact Differential Equations</span>
+      </div>
+
+      <!-- Sub 1: Derivation -->
+      <div id="L5-secA-sub1" class="subsection-anchor" style="margin-bottom:22px;">
+        <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Derivation from Flexure &amp; Calculus</h3>
+        <div class="grid-3">
+          <div class="sub-panel">
+            <h3>Step 1: Flexure &amp; Exact Curvature</h3>
+            <div class="formula-box">
+              <div class="formula-label">From Flexure Formula</div>
+              $$\frac{1}{\rho} = \frac{M}{EI}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">From Calculus Curvature</div>
+              $$\frac{1}{\rho} = \frac{y''}{\left[1 + (y')^2\right]^{3/2}}$$
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Step 2: Small-Slope Approximation</h3>
+            <p style="font-size:13px; color:var(--slate-600); margin-bottom:8px;">
+              For engineering beams, slope $y'$ is very small, so $(y')^2 \to 0$:
+            </p>
+            <div class="formula-box">
+              $$\frac{M}{EI} = \frac{y''}{1^{3/2}} \;\Longrightarrow\; EI\,y'' = M$$
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Step 3: Governing Equations</h3>
+            <div class="formula-box">
+              <div class="formula-label">Moment Equation</div>
+              $$EI\,y'' = M$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Slope Equation ($y' = \theta$)</div>
+              $$EI\,y' = \int M\,dx + C_1$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">Deflection Equation ($y = \delta$)</div>
+              $$EI\,y = \iint (M\,dx)\,dx + C_1 x + C_2$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 2: Macaulay Function -->
+      <div id="L5-secA-sub2" class="subsection-anchor" style="margin-bottom:22px;">
+        <div class="split-main-side">
+          <div class="sub-panel">
+            <h3>Macaulay's Singularity Function $\langle x - a \rangle^n$</h3>
+            <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:10px;">
+              Macaulay brackets allow a single continuous moment equation to represent discontinuous loads across the entire span. Whenever the expression inside $\langle x - a \rangle$ evaluates to negative ($x &lt; a$), the entire bracketed term turns to <strong>zero</strong> and is ignored.
+            </p>
+            <div class="formula-box">
+              $$\langle x - a \rangle^n = \begin{cases} 0 &amp; \text{when } x &lt; a \\ (x - a)^n &amp; \text{when } x \ge a \end{cases}$$
+            </div>
+            <p style="font-size:13px; color:var(--slate-600); margin-top:8px;">
+              <strong>Quick Example:</strong> If a point load $P$ acts at $a = 4\text{ m}$, its moment term $-P\langle x - 4 \rangle^1$ equals $0$ at $x = 2\text{ m}$ (since $2 - 4 &lt; 0$), and equals $-P(6 - 4) = -2P$ at $x = 6\text{ m}$. Note also that a concentrated moment $M_0$ at $x = a$ is written as $M_0 \langle x - a \rangle^0$ so it integrates properly into $M_0 \langle x - a \rangle^1$.
+            </p>
+          </div>
+
+          <div class="side-callout">
+            <h3>Integration Rules for Brackets</h3>
+            <ul>
+              <li>$\displaystyle \int \langle x - a \rangle^0 \, dx = \langle x - a \rangle^1$ (for concentrated couples)</li>
+              <li>$\displaystyle \int \langle x - a \rangle^n \, dx = \frac{\langle x - a \rangle^{n+1}}{n+1}$ for $n \ge 1$</li>
+              <li>Always integrate $\langle x - a \rangle$ as a single unit rather than expanding $(x-a)^n$.</li>
+              <li>If a uniform load $w$ stops before the end of the beam at $x = b$, continue it to the end and add an equal upward load $-w\langle x - b \rangle^2 / 2$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 3: Worked Example Situation 1 -->
+      <div id="L5-secA-sub3" class="subsection-anchor">
+        <div class="example-box">
+          <div class="example-header">
+            <div>
+              <span class="example-tag">Worked Example • Situation 1</span>
+              <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">12-m Overhanging Beam with UDL, Concentrated Moment &amp; Tip Load</h3>
+            </div>
+            <span class="chip-badge">$E = 200\text{ GPa},\; I = 500 \times 10^6\text{ mm}^4$</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg width="560" height="135" viewBox="0 0 560 135">
+              <rect x="50" y="65" width="440" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="50,75 41,90 59,90" fill="#1e293b"/>
+              <text x="50" y="104" font-size="11" font-weight="700" text-anchor="middle">A (R_A=415 kN)</text>
+              <circle cx="343" cy="81" r="6" fill="#1e293b"/>
+              <text x="343" y="104" font-size="11" font-weight="700" text-anchor="middle">C (R_C=985 kN)</text>
+              <rect x="50" y="36" width="147" height="22" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="123" y="29" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">250 kN/m (4 m)</text>
+              <path d="M 256 54 A 16 16 0 1 1 284 54" fill="none" stroke="#047857" stroke-width="2.4"/>
+              <polygon points="284,54 278,48 286,46" fill="#047857"/>
+              <text x="270" y="29" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">1080 kN·m (CW)</text>
+              <line x1="490" y1="26" x2="490" y2="63" stroke="#e11d48" stroke-width="2.5"/>
+              <polygon points="490,65 485,56 495,56" fill="#e11d48"/>
+              <text x="490" y="20" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">400 kN</text>
+              <text x="123" y="124" font-size="10.5" fill="#475569" text-anchor="middle">4 m</text>
+              <text x="233" y="124" font-size="10.5" fill="#475569" text-anchor="middle">2 m</text>
+              <text x="306" y="124" font-size="10.5" fill="#475569" text-anchor="middle">2 m</text>
+              <text x="416" y="124" font-size="10.5" fill="#475569" text-anchor="middle">4 m</text>
+            </svg>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title">Step 1: Support Reactions &amp; Flexural Rigidity ($EI$)</div>
+              <p style="font-size:13.5px;">
+                Total UDL $= 250(4) = 1000\text{ kN}$ acting at $x = 2\text{ m}$. Taking $\Sigma M_A = 0$ (clockwise positive):
+                $$1000(2) + 1080 - R_C(8) + 400(12) = 0 \implies 8R_C = 7880 \implies R_C = 985\text{ kN} \uparrow$$
+                Then $\Sigma F_y = 0$:
+                $$R_A + 985 - 1000 - 400 = 0 \implies R_A = 415\text{ kN} \uparrow$$
+                Flexural rigidity: $EI = (200 \times 10^6\text{ kN/m}^2)(500 \times 10^{-6}\text{ m}^4) = 100,000\text{ kN}\cdot\text{m}^2$.
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 2: Macaulay Moment, Slope &amp; Deflection Equations</div>
+              <p style="font-size:13.5px;">
+                Writing $EI\,y'' = M(x)$ across the full 12-m span:
+                $$EI\,y'' = 415x - 125x^2 + 125\langle x - 4 \rangle^2 + 1080\langle x - 6 \rangle^0 + 985\langle x - 8 \rangle^1$$
+                Integrating once for slope ($EI\,y'$):
+                $$EI\,y' = 207.5x^2 - \frac{125}{3}x^3 + \frac{125}{3}\langle x - 4 \rangle^3 + 1080\langle x - 6 \rangle^1 + 492.5\langle x - 8 \rangle^2 + C_1$$
+                Integrating twice for deflection ($EI\,y$):
+                $$EI\,y = \frac{207.5}{3}x^3 - \frac{125}{12}x^4 + \frac{125}{12}\langle x - 4 \rangle^4 + 540\langle x - 6 \rangle^2 + \frac{492.5}{3}\langle x - 8 \rangle^3 + C_1 x + C_2$$
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 3: Boundary Conditions ($y(0)=0$ and $y(8)=0$)</div>
+              <p style="font-size:13.5px;">
+                At $x = 0$: $y = 0 \implies C_2 = 0$.<br>
+                At $x = 8\text{ m}$:
+                $$0 = \frac{207.5}{3}(512) - \frac{125}{12}(4096) + \frac{125}{12}(256) + 540(4) + 8C_1 \implies 8C_1 = 2426.67 \implies C_1 = +303.33\text{ kN}\cdot\text{m}^2$$
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 4: Final Answers</div>
+              <p style="font-size:13.5px;">
+                <strong>1. Slope at Left Support ($x = 0$):</strong> $\theta_A = \frac{C_1}{EI} = \frac{303.33}{100,000} = +0.00303\text{ rad}$ (counterclockwise).<br>
+                <strong>2. Deflection at Concentrated Moment ($x = 6\text{ m}$):</strong>
+                $$y(6) = \frac{14940 - 13500 + 166.67 + 1820}{100,000} = +0.0343\text{ m} = 34.27\text{ mm (upward)}$$<br>
+                <strong>3. Maximum Deflection Between Supports:</strong> Occurs at $x = 6.00\text{ m}$ ($6.00\text{ m}$ from the right end), with $\delta_{\max,\text{span}} = 34.27\text{ mm}$.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 5B: Moment Diagram by Parts -->
+    <section class="card-block" id="L5-secB">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 5 • Geometric Decomposition</div>
+          <h2>Moment Diagram by Parts</h2>
+          <p>A method of dividing complex bending moment diagrams into simple geometric parts ($0^\circ, 1^\circ, 2^\circ, 3^\circ$ spandrels) whose areas and centroids are known directly.</p>
+        </div>
+        <span class="chip-badge">Area &amp; Centroid Formulas</span>
+      </div>
+
+      <div id="L5-secB-sub1" class="subsection-anchor">
+        <div class="sub-panel" style="margin-bottom:16px;">
+          <h3>Basic Principles &amp; Standard Geometric Shapes</h3>
+          <ol style="padding-left:20px; font-size:13.5px; color:var(--slate-700); margin-bottom:14px; display:flex; flex-direction:column; gap:6px;">
+            <li>The resultant bending moment at any section caused by any load system is the algebraic sum of the bending moments at that section caused by each load acting separately.</li>
+            <li>The moment effect of any single specified loading is always a power curve of the general equation $y = k x^n$.</li>
+          </ol>
+
+          <div class="grid-4">
+            <div class="formula-box">
+              <div class="formula-label">$0^\circ$ Rectangle (Couple $M_0$)</div>
+              $$M = -M_0,\quad h = -M_0$$
+              $$\text{Area} = bh,\quad \bar{x} = \frac{b}{2}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">$1^\circ$ Triangle (Point Load $P$)</div>
+              $$M = -Px,\quad h = -PL$$
+              $$\text{Area} = \frac{bh}{2},\quad \bar{x} = \frac{L}{3}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">$2^\circ$ Parabolic Spandrel (UDL $w$)</div>
+              $$M = -\frac{wx^2}{2},\quad h = -\frac{wL^2}{2}$$
+              $$\text{Area} = \frac{bh}{3},\quad \bar{x} = \frac{L}{4}$$
+            </div>
+            <div class="formula-box">
+              <div class="formula-label">$3^\circ$ Cubic Spandrel (UVL $w$)</div>
+              $$M = -\frac{wx^3}{6L},\quad h = -\frac{wL^2}{6}$$
+              $$\text{Area} = \frac{bh}{4},\quad \bar{x} = \frac{L}{5}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 3: Situation 3 -->
+        <div class="example-box">
+          <div class="example-header">
+            <div>
+              <span class="example-tag">Worked Example • Situation 3</span>
+              <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">Cantilever Beam Fixed at A with Point Load at B and Couple at C</h3>
+            </div>
+            <span class="chip-badge">Fixed at Left ($A$), Free at Right ($C$)</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg width="540" height="270" viewBox="0 0 540 270">
+              <rect x="65" y="15" width="12" height="55" fill="#64748b"/>
+              <line x1="77" y1="42" x2="460" y2="42" stroke="#0f172a" stroke-width="5"/>
+              <text x="86" y="34" font-size="11" font-weight="700">A</text>
+              <line x1="268" y1="10" x2="268" y2="39" stroke="#e11d48" stroke-width="2.5"/>
+              <polygon points="268,41 263,32 273,32" fill="#e11d48"/>
+              <text x="275" y="22" font-size="11" font-weight="700" fill="#e11d48">55 kN (B)</text>
+              <path d="M 472 28 A 15 15 0 1 0 472 56" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+              <polygon points="472,28 466,34 474,36" fill="#2563eb"/>
+              <text x="448" y="20" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">95 kN·m (CCW at C)</text>
+              <text x="172" y="58" font-size="10.5" fill="#475569" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
+              <text x="364" y="58" font-size="10.5" fill="#475569" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
+
+              <line x1="77" y1="135" x2="460" y2="135" stroke="#334155" stroke-width="1.5"/>
+              <rect x="77" y="92" width="383" height="43" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2"/>
+              <text x="268" y="118" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Part 1 (0° Rectangle): +95 kN·m across 6.0 m</text>
+
+              <line x1="77" y1="175" x2="460" y2="175" stroke="#334155" stroke-width="1.5"/>
+              <polygon points="77,175 268,175 77,248" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2"/>
+              <text x="84" y="258" font-size="11.5" font-weight="700" fill="#be123c">-165 kN·m (1° Triangle, b = 3.0 m)</text>
+            </svg>
+            <div class="svg-caption">Moment Diagram by Parts fixed at A: Part 1 (+95 kN·m rectangle) and Part 2 (-165 kN·m triangle).</div>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title">Decomposed Moment Parts (Fixed at Left End A)</div>
+              <p style="font-size:13.5px;">
+                1. <strong>Effect of $95\text{ kN}\cdot\text{m}$ CCW Couple at Free End $C$:</strong> Produces a constant sagging (positive) bending moment across the entire $6.0\text{ m}$ length: $M_1 = +95\text{ kN}\cdot\text{m}$ ($0^\circ$ rectangle, $\text{Area}_1 = 6.0 \times 95 = +570\text{ kN}\cdot\text{m}^2$, centroid at $3.0\text{ m}$ from $A$).<br>
+                2. <strong>Effect of $55\text{ kN}$ Downward Load at Midspan $B$ ($3.0\text{ m}$ from $A$):</strong> Produces a negative (hogging) linear triangle from $x = 0$ to $x = 3.0\text{ m}$ with peak at $A$: $M_2 = -55(3.0) = -165\text{ kN}\cdot\text{m}$ ($1^\circ$ triangle, $\text{Area}_2 = \frac{1}{2}(3.0)(-165) = -247.5\text{ kN}\cdot\text{m}^2$, centroid at $\frac{1}{3}(3.0) = 1.0\text{ m}$ from $A$).<br>
+                3. <strong>Net Support Moment at $A$:</strong> $M_A = +95 - 165 = -70\text{ kN}\cdot\text{m}$ (counterclockwise resisting wall moment).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LESSON 6 ==================== -->
+  <div data-lesson-template="L6">
+    <!-- Topic 6A: Area-Moment Method -->
+    <section class="card-block" id="L6-secA">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 6 • Semi-Graphical Deflection Theorems</div>
+          <h2>Area-Moment Method (AMM)</h2>
+          <p>A semi-graphical method that determines beam slopes and tangential deviations using the area and first moment of area of the $M/EI$ diagram between two points on the elastic curve.</p>
+        </div>
+        <span class="chip-badge">Theorems 1 &amp; 2</span>
+      </div>
+
+      <!-- Sub 1: Theorems & Complete Elastic Curve / Neutral Axis Figure -->
+      <div id="L6-secA-sub1" class="subsection-anchor" style="margin-bottom:22px;">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="sub-panel">
+            <h3>Theorem 1 — Change in Slope ($\theta_{B/A}$)</h3>
+            <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:8px;">
+              The change in slope between tangents drawn to the elastic curve at any two points $A$ and $B$ equals $1/EI$ times the area of the moment diagram between $A$ and $B$:
+            </p>
+            <div class="formula-box">
+              $$\theta_{B/A} = \int_A^B \frac{M}{EI}\,dx = \frac{1}{EI}\left(\text{Area}_M\right)_{A \to B}$$
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Theorem 2 — Tangential Deviation ($t_{B/A}$)</h3>
+            <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:8px;">
+              The vertical deviation of point $B$ on the elastic curve relative to the tangent drawn at $A$ equals $1/EI$ times the moment of area of the $M$ diagram between $A$ and $B$ taken <strong>about $B$</strong>:
+            </p>
+            <div class="formula-box">
+              $$t_{B/A} = \frac{1}{EI}\left(\text{Area}_M\right)_{A \to B} \cdot \bar{x}_B \qquad \left(t_{A/B} \neq t_{B/A}\right)$$
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage" style="padding:18px;">
+          <svg width="680" height="275" viewBox="0 0 680 275">
+            <line x1="70" y1="48" x2="610" y2="48" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="616" y="52" font-size="11.5" font-weight="700" fill="#0f172a">Neutral Axis</text>
+
+            <polygon points="70,48 61,62 79,62" fill="#1e293b"/>
+            <text x="54" y="42" font-size="13" font-weight="800" fill="#0f172a">A</text>
+            <text x="52" y="78" font-size="11.5" font-weight="700" fill="#334155">R_A</text>
+
+            <circle cx="610" cy="54" r="6" fill="#1e293b"/>
+            <text x="615" y="38" font-size="13" font-weight="800" fill="#0f172a">B</text>
+            <text x="614" y="78" font-size="11.5" font-weight="700" fill="#334155">R_B</text>
+
+            <path d="M 70 48 Q 340 165 610 48" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <text x="340" y="122" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Elastic Curve</text>
+
+            <circle cx="290" cy="102" r="4.5" fill="#e11d48"/>
+            <text x="282" y="94" font-size="12" font-weight="800" fill="#be123c">C</text>
+
+            <line x1="70" y1="48" x2="610" y2="235" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4"/>
+            <text x="505" y="218" font-size="11" font-weight="700" fill="#047857" transform="rotate(19 505,218)">Tangent through A</text>
+
+            <line x1="610" y1="48" x2="70" y2="235" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4"/>
+            <text x="125" y="226" font-size="11" font-weight="700" fill="#b45309" transform="rotate(-19 125,226)">Tangent through B</text>
+
+            <path d="M 125 48 A 55 55 0 0 1 122 66" fill="none" stroke="#047857" stroke-width="1.8"/>
+            <text x="132" y="64" font-size="11.5" font-weight="700" fill="#047857">θ_A</text>
+
+            <path d="M 555 48 A 55 55 0 0 0 558 66" fill="none" stroke="#b45309" stroke-width="1.8"/>
+            <text x="530" y="64" font-size="11.5" font-weight="700" fill="#b45309">θ_B</text>
+
+            <path d="M 315 150 A 35 35 0 0 0 365 150" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+            <text x="340" y="168" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="middle">θ_AB</text>
+
+            <line x1="290" y1="48" x2="290" y2="102" stroke="#e11d48" stroke-width="2"/>
+            <text x="296" y="78" font-size="11.5" font-weight="700" fill="#be123c">δ_C</text>
+
+            <line x1="290" y1="102" x2="290" y2="124" stroke="#047857" stroke-width="2"/>
+            <text x="296" y="117" font-size="11.5" font-weight="700" fill="#047857">t_{C/A}</text>
+
+            <line x1="274" y1="102" x2="274" y2="164" stroke="#b45309" stroke-width="1.8"/>
+            <text x="236" y="140" font-size="11.5" font-weight="700" fill="#b45309">t_{C/B}</text>
+
+            <line x1="610" y1="48" x2="610" y2="235" stroke="#047857" stroke-width="2"/>
+            <text x="616" y="150" font-size="12" font-weight="700" fill="#047857">t_{B/A}</text>
+
+            <line x1="70" y1="48" x2="70" y2="235" stroke="#b45309" stroke-width="2"/>
+            <text x="28" y="150" font-size="12" font-weight="700" fill="#b45309">t_{A/B}</text>
+
+            <line x1="70" y1="252" x2="290" y2="252" stroke="#334155" stroke-width="1.4"/>
+            <text x="180" y="266" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">x_C</text>
+            <line x1="290" y1="252" x2="610" y2="252" stroke="#334155" stroke-width="1.4"/>
+            <text x="450" y="266" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">L − x_C</text>
+          </svg>
+          <div class="svg-caption">Complete Elastic Curve, Neutral Axis, Tangent Lines, End Rotations ($\theta_A, \theta_B$), Angle Change ($\theta_{AB}$), and Tangential Deviations ($t_{B/A}, t_{A/B}, t_{C/A}, t_{C/B}, \delta_C$).</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="formula-box">
+            <div class="formula-label">Rotation at Left Support A ($y'_A$)</div>
+            $$y'_A = \theta_A = \frac{t_{B/A}}{L} = \frac{t_{C/A} + \delta_C}{x_C} \implies \delta_C = \frac{x_C}{L}\,t_{B/A} - t_{C/A}$$
+          </div>
+          <div class="formula-box">
+            <div class="formula-label">Rotation at Right Support B ($y'_B$)</div>
+            $$y'_B = \theta_B = \frac{t_{A/B}}{L} = \frac{t_{C/B} + \delta_C}{L - x_C} \implies \delta_C = \frac{L - x_C}{L}\,t_{A/B} - t_{C/B}$$
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 2: Worked Example Situation 1 -->
+      <div id="L6-secA-sub2" class="subsection-anchor">
+        <div class="example-box">
+          <div class="example-header">
+            <div>
+              <span class="example-tag">Worked Example • Situation 1</span>
+              <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">40-ft Simple Beam with 60-kip Point Load at Quarter Point &amp; 40-k/ft UDL on Right Half</h3>
+            </div>
+            <span class="chip-badge">$E = 1,800\text{ ksi},\; I = 46,000\text{ in}^4$</span>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-title">Step 1: Support Reactions &amp; Flexural Rigidity ($EI$)</div>
+              <p style="font-size:13.5px;">
+                Span $L = 40\text{ ft}$. Point load $P = 60\text{ kips}$ at $x = 10\text{ ft}$ ($L/4$). Uniform load $w = 40\text{ kips/ft}$ over the right $20\text{ ft}$ ($x = 20\text{ ft}$ to $40\text{ ft}$, resultant $W = 40 \times 20 = 800\text{ kips}$ at $x = 30\text{ ft}$):
+                $$\Sigma M_A = 0 \implies 40 R_B = 60(10) + 800(30) = 24,600 \implies R_B = 615\text{ kips} \uparrow$$
+                $$\Sigma F_y = 0 \implies R_A = 60 + 800 - 615 = 245\text{ kips} \uparrow$$
+                $$EI = (1,800\text{ k/in}^2)(46,000\text{ in}^4) = 82,800,000\text{ k}\cdot\text{in}^2 = 575,000\text{ k}\cdot\text{ft}^2$$
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 2: Moment Diagram by Parts (Taking Left Support A as Reference)</div>
+              <p style="font-size:13.5px;">
+                Drawing moment parts from right to left (cantilevered at $A$):<br>
+                • <strong>Part 1 ($R_B = 615\text{ k}$ upward, $0 \to 40\text{ ft}$):</strong> $+1^\circ$ triangle, $h_1 = +615(40) = +24,600\text{ k}\cdot\text{ft}$, $\text{Area}_1 = \frac{1}{2}(40)(24,600) = +492,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B1} = \frac{2}{3}(40) = 26.667\text{ ft}$ from $B$.<br>
+                • <strong>Part 2 ($P = 60\text{ k}$ downward, $0 \to 10\text{ ft}$):</strong> $-1^\circ$ triangle, $h_2 = -60(10) = -600\text{ k}\cdot\text{ft}$, $\text{Area}_2 = \frac{1}{2}(10)(-600) = -3,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B2} = 30 + \frac{2}{3}(10) = 36.667\text{ ft}$ from $B$.<br>
+                • <strong>Part 3 ($w = 40\text{ k/ft}$ downward, $0 \to 20\text{ ft}$ from $A$, i.e., $20 \to 40\text{ ft}$):</strong> $-2^\circ$ spandrel over $20\text{ ft}$ adjacent to $A$, $h_3 = -\frac{40(20)^2}{2} = -8,000\text{ k}\cdot\text{ft}$, $\text{Area}_3 = \frac{1}{3}(20)(-8,000) = -53,333.33\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B3} = 20 + \frac{3}{4}(20) = 35.0\text{ ft}$ from $B$.
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 3: Tangential Deviations ($t_{B/A}$ and $t_{C/A}$ at Midspan $C$, $x_C = 20\text{ ft}$)</div>
+              <p style="font-size:13.5px;">
+                <strong>At Right Support $B$:</strong>
+                $$EI\,t_{B/A} = (492,000)(26.667) - (3,000)(36.667) - (53,333.33)(35.0) = 11,143,333.33\text{ k}\cdot\text{ft}^3$$
+                <strong>At Midspan $C$ ($x = 20\text{ ft}$ from $A$):</strong>
+                $$EI\,t_{C/A} = 246,000(10) + 123,000(13.333) - 3,000(16.667) - 53,333.33(15.0) = 3,250,000\text{ k}\cdot\text{ft}^3$$
+              </p>
+            </div>
+
+            <div class="step-item">
+              <div class="step-title">Step 4: Final Midspan Deflection ($\delta_C$) &amp; Left Support Slope ($\theta_A$)</div>
+              <p style="font-size:13.5px;">
+                <strong>1. Midspan Deflection ($\delta_C$):</strong>
+                $$\delta_C = \frac{20}{40} t_{B/A} - t_{C/A} = \frac{0.5(11,143,333.33) - 3,250,000}{575,000} = 4.0377\text{ ft} = \mathbf{48.45\text{ in. (downward)}}$$
+                <strong>2. Rotation at Left Support ($\theta_A$):</strong>
+                $$\theta_A = \frac{t_{B/A}}{L} = \frac{11,143,333.33}{575,000 \times 40} = \mathbf{0.4845\text{ rad}} \; (27.76^\circ\text{ clockwise})$$
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 6B: Superposition Method -->
+    <section class="card-block" id="L6-secB">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Lesson 6 • Interactive Beam &amp; Load Formula Engine</div>
+          <h2>Superposition Method &amp; Formula Explorer</h2>
+          <p>Either loads or displacements can be added together provided the material is linear elastic and only small displacements of the structure occur.</p>
+        </div>
+        <span class="chip-badge">Linear Elastic • Small Displacements</span>
+      </div>
+
+      <!-- Sub 1: Complete Beam Type Catalog -->
+      <div id="L6-secB-sub1" class="subsection-anchor" style="margin-bottom:26px;">
+        <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:4px;">Part 1: Browse Complete Formula Catalog by Beam Type</h3>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:14px;">Select a beam support classification to view every standard deflection, slope, moment, and fixed-end moment ($FEM$) formula.</p>
+
+        <div class="beam-type-grid" id="catalogBeamGrid"></div>
+        <div id="catalogFormulaOutput" class="grid-2"></div>
+      </div>
+
+      <!-- Sub 2: Interactive Beam + Load + Location Formula Builder -->
+      <div id="L6-secB-sub2" class="subsection-anchor">
+        <div style="border-top:1px solid var(--slate-200); padding-top:22px;">
+          <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:4px;">Part 2: Interactive Beam, Load &amp; Location Formula Builder</h3>
+          <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">Choose a beam support configuration, load shape (point load, rectangular uniform load, triangular uniformly varying load, or couple), and load placement to inspect the governing formulas and variable glossary.</p>
+
+          <div class="split-main-side">
+            <div class="sub-panel">
+              <div style="margin-bottom:14px;">
+                <div class="formula-label">1. Select Beam Support Configuration</div>
+                <div class="pill-selector" id="builderBeamSel"></div>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div class="formula-label">2. Select Load Type</div>
+                <div class="pill-selector" id="builderLoadSel"></div>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div class="formula-label">3. Select Load Location / Span Extent</div>
+                <div class="pill-selector" id="builderLocSel"></div>
+              </div>
+
+              <div class="svg-stage" id="builderSvgStage"></div>
+              <div id="builderFormulasOut" class="grid-2" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="side-callout" id="builderVarGlossary"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================================
+   STRUCTURAL THEORY COURSE DATA & TWO-STEP HUB ARCHITECTURE
+   ============================================================================ */
+const LESSONS = {
+  L2: {
+    code: "Lesson 2",
+    title: "Analysis of Statically Determinate Structures",
+    subtitle: "Coplanar support reactions, external & internal stability conditions, internal releases, and determinacy criteria for beams, trusses, and frames.",
+    sections: [
+      {
+        id: "L2-secA",
+        title: "Coplanar Supports & Reactions",
+        desc: "Idealized symbols, reaction components, and equilibrium constraints for rollers, pins, fixed supports, sliders, and links.",
+        subsections: [
+          { id: "L2-secA-sub1", title: "Interactive Support Inspector" }
+        ]
+      },
+      {
+        id: "L2-secB",
+        title: "Stability & Degree of Indeterminacy",
+        desc: "3 stability rules, internal hinge/roller/slider releases, planar vs. 3D DI formulas, and r = 3n / loop techniques.",
+        subsections: [
+          { id: "L2-secB-sub1", title: "3 Stability Rules & Internal Releases" },
+          { id: "L2-secB-sub2", title: "Planar vs. 3D DI Formulas" },
+          { id: "L2-secB-sub3", title: "Analysis Techniques (r=3n, Loops, Trusses)" }
+        ]
+      }
+    ]
+  },
+  L3: {
+    code: "Lesson 3",
+    title: "Analysis of Statically Determinate Trusses",
+    subtitle: "Idealized pin-connected axial members, simple/compound/complex truss geometry, and rapid zero-force member inspection.",
+    sections: [
+      {
+        id: "L3-secA",
+        title: "Truss Definition & Classifications",
+        desc: "Tension/compression behavior and structural breakdown of Simple, Compound, and Complex trusses.",
+        subsections: [
+          { id: "L3-secA-sub1", title: "Simple, Compound & Complex Trusses" }
+        ]
+      },
+      {
+        id: "L3-secB",
+        title: "Zero-Force Members Checklist",
+        desc: "Joint inspection rules (Case 1 & Case 2) for identifying unloaded truss bars immediately.",
+        subsections: [
+          { id: "L3-secB-sub1", title: "Zero-Force Inspection Checklist" }
+        ]
+      }
+    ]
+  },
+  L4: {
+    code: "Lesson 4",
+    title: "Internal Loadings in Structural Members",
+    subtitle: "Method of sections, beam positive sign convention for N, V, and M, and differential shear/moment relationships.",
+    sections: [
+      {
+        id: "L4-secA",
+        title: "Internal Loadings (N, V, M) & Differential Laws",
+        desc: "Positive sign convention rules, coordinate intervals, dV/dx = w, and dM/dx = V.",
+        subsections: [
+          { id: "L4-secA-sub1", title: "Sign Convention & Differential Laws" }
+        ]
+      }
+    ]
+  },
+  L5: {
+    code: "Lesson 5",
+    title: "Double Integration & Moment Diagram by Parts",
+    subtitle: "Analytical elastic curve differential equations with Macaulay singularity brackets, paired with geometric moment decomposition.",
+    sections: [
+      {
+        id: "L5-secA",
+        title: "Double Integration Method",
+        desc: "Flexure/calculus derivation into EIy'', EIy', and EIy, Macaulay brackets, and Situation 1 solved step-by-step.",
+        subsections: [
+          { id: "L5-secA-sub1", title: "Flexure & Calculus Derivation" },
+          { id: "L5-secA-sub2", title: "Macaulay Singularity Function" },
+          { id: "L5-secA-sub3", title: "Solved Example: Situation 1" }
+        ]
+      },
+      {
+        id: "L5-secB",
+        title: "Moment Diagram by Parts",
+        desc: "Basic principles, 0° to 3° spandrel area/centroid formulas, and Situation 3 solved with separated parts.",
+        subsections: [
+          { id: "L5-secB-sub1", title: "Principles, Shapes & Situation 3" }
+        ]
+      }
+    ]
+  },
+  L6: {
+    code: "Lesson 6",
+    title: "Area-Moment & Superposition Method",
+    subtitle: "Semi-graphical tangent deviations on the elastic curve alongside an interactive beam, load, and location formula generator.",
+    sections: [
+      {
+        id: "L6-secA",
+        title: "Area-Moment Method (AMM)",
+        desc: "Theorems 1 & 2, complete Elastic Curve & Neutral Axis tangent deviation geometry, and Situation 1 solved.",
+        subsections: [
+          { id: "L6-secA-sub1", title: "Theorems & Elastic Curve Geometry" },
+          { id: "L6-secA-sub2", title: "Solved Example: Situation 1" }
+        ]
+      },
+      {
+        id: "L6-secB",
+        title: "Superposition Method & Formula Explorer",
+        desc: "Browse formulas by beam support type or choose any beam, load shape (point, rectangle, triangle), and location.",
+        subsections: [
+          { id: "L6-secB-sub1", title: "Beam Support Formula Catalog" },
+          { id: "L6-secB-sub2", title: "Interactive Load & Location Builder" }
+        ]
+      }
+    ]
+  }
+};
+
+/* ============================================================================
+   TABLE 2.1 COPLANAR SUPPORTS DATA (LESSON 2A)
+   ============================================================================ */
+const SUPPORTS_DATA = [
+  {
+    id: "roller",
+    name: "Roller Support",
+    unknowns: "1 Unknown ($F_y$ or $F_n$)",
+    eqText: "$F_x = 0,\\; F_y \\neq 0,\\; M = 0$ (for horizontal surface)",
+    desc: "One unknown. The reaction is a force that acts perpendicular to the surface at the point of contact. Allows translation parallel to the surface and free rotation.",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="40" y1="105" x2="220" y2="105" stroke="#475569" stroke-width="3"/>
+            <line x1="55" y1="52" x2="195" y2="52" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="125" cy="78" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="125" cy="78" r="4" fill="#1d4ed8"/>
+            <line x1="125" y1="140" x2="125" y2="108" stroke="#e11d48" stroke-width="3"/>
+            <polygon points="125,105 119,115 131,115" fill="#e11d48"/>
+            <text x="136" y="132" font-size="12" font-weight="700" fill="#be123c">F (⊥ to surface)</text>
+          </svg>`
+  },
+  {
+    id: "pin",
+    name: "Smooth Pin or Hinge",
+    unknowns: "2 Unknowns ($F_x, F_y$)",
+    eqText: "$F_x \\neq 0,\\; F_y \\neq 0,\\; M = 0$",
+    desc: "Two unknowns. The reactions are two orthogonal force components ($F_x$ and $F_y$). Prevents translation in any direction while permitting free rotation.",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="55" y1="105" x2="195" y2="105" stroke="#475569" stroke-width="3"/>
+            <polygon points="125,58 98,105 152,105" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="125" cy="58" r="6" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="125" y1="140" x2="125" y2="110" stroke="#e11d48" stroke-width="2.8"/>
+            <polygon points="125,107 120,116 130,116" fill="#e11d48"/>
+            <text x="134" y="134" font-size="12" font-weight="700" fill="#be123c">Fy</text>
+            <line x1="45" y1="58" x2="88" y2="58" stroke="#e11d48" stroke-width="2.8"/>
+            <polygon points="91,58 82,53 82,63" fill="#e11d48"/>
+            <text x="50" y="48" font-size="12" font-weight="700" fill="#be123c">Fx</text>
+          </svg>`
+  },
+  {
+    id: "fixed",
+    name: "Fixed Support",
+    unknowns: "3 Unknowns ($F_x, F_y, M$)",
+    eqText: "$F_x \\neq 0,\\; F_y \\neq 0,\\; M \\neq 0$",
+    desc: "Three unknowns. The reactions are the couple moment ($M$) and the two force components ($F_x, F_y$). Prevents all translation and rotation.",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <rect x="65" y="24" width="16" height="96" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+            <rect x="81" y="64" width="125" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="25" y1="72" x2="60" y2="72" stroke="#e11d48" stroke-width="2.6"/>
+            <polygon points="63,72 54,67 54,77" fill="#e11d48"/>
+            <text x="26" y="62" font-size="12" font-weight="700" fill="#be123c">Fx</text>
+            <line x1="73" y1="142" x2="73" y2="122" stroke="#e11d48" stroke-width="2.6"/>
+            <polygon points="73,120 68,128 78,128" fill="#e11d48"/>
+            <text x="84" y="138" font-size="12" font-weight="700" fill="#be123c">Fy</text>
+            <path d="M 48 98 A 28 28 0 0 1 48 44" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <polygon points="48,44 43,52 52,51" fill="#2563eb"/>
+            <text x="26" y="38" font-size="12" font-weight="700" fill="#1d4ed8">M</text>
+          </svg>`
+  },
+  {
+    id: "cable_link",
+    name: "Light Cable or Weightless Link",
+    unknowns: "1 Unknown ($F$ along axis)",
+    eqText: "$F_{\\text{axis}} \\neq 0,\\; F_{\\perp} = 0,\\; M = 0$",
+    desc: "One unknown. The reaction is a single force that acts strictly in the known direction of the cable (tension only) or weightless link (tension or compression).",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="45" y1="25" x2="105" y2="25" stroke="#475569" stroke-width="3"/>
+            <line x1="75" y1="25" x2="155" y2="95" stroke="#1d4ed8" stroke-width="3"/>
+            <circle cx="75" cy="25" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="155" cy="95" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="155" y1="95" x2="195" y2="130" stroke="#e11d48" stroke-width="2.8"/>
+            <polygon points="197,132 193,122 187,129" fill="#e11d48"/>
+            <text x="155" y="65" font-size="12" font-weight="700" fill="#be123c">F (along link axis)</text>
+          </svg>`
+  },
+  {
+    id: "rocker_smooth",
+    name: "Rocker or Smooth Contacting Surface",
+    unknowns: "1 Unknown ($F \\perp$ surface)",
+    eqText: "$F_{\\parallel} = 0,\\; F_{\\perp} \\neq 0,\\; M = 0$",
+    desc: "One unknown. Just like a roller, the reaction is a force acting perpendicular to the contacting surface at the point of contact.",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="45" y1="105" x2="215" y2="105" stroke="#475569" stroke-width="3"/>
+            <path d="M 95 105 A 30 30 0 0 1 155 105 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="125" cy="75" r="5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="125" y1="140" x2="125" y2="108" stroke="#e11d48" stroke-width="2.8"/>
+            <polygon points="125,105 120,114 130,114" fill="#e11d48"/>
+            <text x="135" y="132" font-size="12" font-weight="700" fill="#be123c">F (⊥ to surface)</text>
+          </svg>`
+  },
+  {
+    id: "slider",
+    name: "Member Pin-Connected to Collar on Smooth Rod",
+    unknowns: "1 Unknown ($F \\perp$ rod)",
+    eqText: "$F_{\\text{rod}} = 0,\\; F_{\\perp} \\neq 0,\\; M = 0$",
+    desc: "One unknown. Because the collar slides freely along the smooth rod and the pin permits free rotation, the reaction is a single force perpendicular to the rod.",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="70" y1="22" x2="70" y2="125" stroke="#475569" stroke-width="4"/>
+            <rect x="61" y="56" width="18" height="32" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="79" y1="72" x2="175" y2="72" stroke="#1e293b" stroke-width="5"/>
+            <circle cx="79" cy="72" r="4" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="25" y1="72" x2="58" y2="72" stroke="#e11d48" stroke-width="2.8"/>
+            <polygon points="60,72 51,67 51,77" fill="#e11d48"/>
+            <text x="20" y="60" font-size="11.5" font-weight="700" fill="#be123c">F ⊥ rod</text>
+          </svg>`
+  },
+  {
+    id: "fixed_collar",
+    name: "Fixed-Connected Collar on Smooth Rod",
+    unknowns: "2 Unknowns ($F \\perp$ rod & $M$)",
+    eqText: "$F_{\\text{rod}} = 0,\\; F_{\\perp} \\neq 0,\\; M \\neq 0$",
+    desc: "Two unknowns. Translation along the smooth rod is free ($F_{\\text{rod}} = 0$), but perpendicular translation and rotation are restrained ($F_{\\perp}$ and $M$).",
+    svg: `<svg width="260" height="145" viewBox="0 0 260 145">
+            <line x1="75" y1="20" x2="75" y2="128" stroke="#475569" stroke-width="4"/>
+            <rect x="65" y="54" width="20" height="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+            <rect x="85" y="65" width="95" height="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="25" y1="72" x2="62" y2="72" stroke="#e11d48" stroke-width="2.6"/>
+            <polygon points="64,72 55,67 55,77" fill="#e11d48"/>
+            <text x="22" y="60" font-size="11.5" font-weight="700" fill="#be123c">F</text>
+            <path d="M 48 98 A 24 24 0 0 1 48 46" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+            <polygon points="48,46 43,53 52,53" fill="#2563eb"/>
+            <text x="26" y="38" font-size="11.5" font-weight="700" fill="#1d4ed8">M</text>
+          </svg>`
+  }
+];
+
+/* ============================================================================
+   LESSON 6B: BEAM & LOAD SUPERPOSITION FORMULA DATABASE
+   ============================================================================ */
+const BEAM_CATALOG = {
+  simple: {
+    name: "Simply Supported Beam",
+    tag: "Pin + Roller",
+    svg: `<svg width="160" height="54" viewBox="0 0 160 54">
+            <line x1="20" y1="28" x2="140" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+            <polygon points="20,28 13,40 27,40" fill="#1d4ed8"/>
+            <circle cx="140" cy="34" r="5" fill="#1d4ed8"/>
+          </svg>`,
+    cases: [
+      {
+        title: "Case 1: Point Load $P$ at Midspan ($L/2$)",
+        formulas: [
+          { label: "Max Bending Moment", eq: "$$M_{\\max} = \\frac{PL}{4}$$" },
+          { label: "End Slopes", eq: "$$\\theta_L = \\theta_R = \\frac{PL^2}{16EI}$$" },
+          { label: "Max Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{PL^3}{48EI}$$" },
+          { label: "Elastic Curve ($0 < x < L/2$)", eq: "$$EI\\,y = \\frac{Px}{12}\\left(\\frac{3}{4}L^2 - x^2\\right)$$" }
+        ]
+      },
+      {
+        title: "Case 2: Point Load $P$ at Any Distance ($a, b$)",
+        formulas: [
+          { label: "Max Moment (at $x = a$)", eq: "$$M_{\\max} = \\frac{Pab}{L}$$" },
+          { label: "End Slopes", eq: "$$\\theta_L = \\frac{Pb(L^2 - b^2)}{6EIL},\\quad \\theta_R = \\frac{Pa(L^2 - a^2)}{6EIL}$$" },
+          { label: "Max Deflection ($x = \\sqrt{(L^2-b^2)/3}$)", eq: "$$\\delta_{\\max} = \\frac{Pb(L^2 - b^2)^{3/2}}{9\\sqrt{3}\\,EIL}$$" },
+          { label: "Midspan Deflection ($a > b$)", eq: "$$\\delta_{\\text{mid}} = \\frac{Pb(3L^2 - 4b^2)}{48EI}$$" }
+        ]
+      },
+      {
+        title: "Case 3: Uniform Load $w_0$ Over Entire Span",
+        formulas: [
+          { label: "Max Bending Moment", eq: "$$M_{\\max} = \\frac{w_0 L^2}{8}$$" },
+          { label: "End Slopes", eq: "$$\\theta_L = \\theta_R = \\frac{w_0 L^3}{24EI}$$" },
+          { label: "Max Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{5w_0 L^4}{384EI}$$" },
+          { label: "Elastic Curve ($0 < x < L$)", eq: "$$EI\\,y = \\frac{w_0 x}{24}(L^3 - 2Lx^2 + x^3)$$" }
+        ]
+      },
+      {
+        title: "Case 4: Uniformly Varying Load (Triangle $0 \\to w$)",
+        formulas: [
+          { label: "Support Reactions", eq: "$$R_L = \\frac{wL}{6},\\quad R_R = \\frac{wL}{3}$$" },
+          { label: "Max Moment (at $x = L/\\sqrt{3}$)", eq: "$$M_{\\max} = \\frac{wL^2}{9\\sqrt{3}} \\approx 0.0642\\,wL^2$$" },
+          { label: "Max Deflection (at $x = 0.5193L$)", eq: "$$\\delta_{\\max} = \\frac{0.00652\\,wL^4}{EI}$$" }
+        ]
+      }
+    ]
+  },
+  cantilever: {
+    name: "Cantilever Beam",
+    tag: "Fixed + Free",
+    svg: `<svg width="160" height="54" viewBox="0 0 160 54">
+            <rect x="20" y="10" width="10" height="36" fill="#64748b"/>
+            <line x1="30" y1="28" x2="140" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+          </svg>`,
+    cases: [
+      {
+        title: "Case 7: Concentrated Load $P$ at Free End ($L$)",
+        formulas: [
+          { label: "Max Moment (at Fixed Support)", eq: "$$M_{\\max} = -PL$$" },
+          { label: "Slope at Free End", eq: "$$\\theta_{\\max} = \\frac{PL^2}{2EI}$$" },
+          { label: "Deflection at Free End", eq: "$$\\delta_{\\max} = \\frac{PL^3}{3EI}$$" },
+          { label: "Elastic Curve", eq: "$$EI\\,y = \\frac{Px^2}{6}(3L - x)$$" }
+        ]
+      },
+      {
+        title: "Case 8: Concentrated Load $P$ at Any Distance $a$",
+        formulas: [
+          { label: "Max Moment (at Fixed Support)", eq: "$$M_{\\max} = -Pa$$" },
+          { label: "Slope ($a \\le x \\le L$)", eq: "$$\\theta_{\\max} = \\frac{Pa^2}{2EI}$$" },
+          { label: "Deflection at Free End ($x = L$)", eq: "$$\\delta_{\\max} = \\frac{Pa^2(3L - a)}{6EI}$$" },
+          { label: "Elastic Curve ($0 < x < a$ / $a < x < L$)", eq: "$$EI\\,y = \\frac{Px^2}{6}(3a - x),\\quad EI\\,y = \\frac{Pa^2}{6}(3x - a)$$" }
+        ]
+      },
+      {
+        title: "Case 9: Uniform Load $w_0$ Over Entire Span",
+        formulas: [
+          { label: "Max Moment (at Fixed Support)", eq: "$$M_{\\max} = -\\frac{w_0 L^2}{2}$$" },
+          { label: "Slope at Free End", eq: "$$\\theta_{\\max} = \\frac{w_0 L^3}{6EI}$$" },
+          { label: "Deflection at Free End", eq: "$$\\delta_{\\max} = \\frac{w_0 L^4}{8EI}$$" },
+          { label: "Elastic Curve", eq: "$$EI\\,y = \\frac{w_0 x^2}{24}(6L^2 - 4Lx + x^2)$$" }
+        ]
+      },
+      {
+        title: "Case 10: Triangular Load ($w$ at Wall $\\to 0$ at Tip) & End Couple $M$",
+        formulas: [
+          { label: "Triangle Load Max Moment & Tip Deflection", eq: "$$M_{\\max} = -\\frac{wL^2}{6},\\quad \\theta_{\\max} = \\frac{wL^3}{24EI},\\quad \\delta_{\\max} = \\frac{wL^4}{30EI}$$" },
+          { label: "End Couple $M$ Slope & Deflection", eq: "$$\\theta_{\\max} = \\frac{ML}{EI},\\quad \\delta_{\\max} = \\frac{ML^2}{2EI}$$" }
+        ]
+      }
+    ]
+  },
+  restrained: {
+    name: "Restrained / Fixed-End Beam",
+    tag: "Fixed + Fixed (FEM)",
+    svg: `<svg width="160" height="54" viewBox="0 0 160 54">
+            <rect x="18" y="10" width="9" height="36" fill="#64748b"/>
+            <rect x="133" y="10" width="9" height="36" fill="#64748b"/>
+            <line x1="27" y1="28" x2="133" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+          </svg>`,
+    cases: [
+      {
+        title: "Point Load $P$ at Midspan ($L/2$)",
+        formulas: [
+          { label: "Fixed-End Moments", eq: "$$FEM_A = FEM_B = \\frac{PL}{8}$$" },
+          { label: "Midspan Deflection", eq: "$$\\delta_{\\max} = \\frac{PL^3}{192EI} = 0.25\\left(\\frac{PL^3}{48EI}\\right)$$" }
+        ]
+      },
+      {
+        title: "Point Load $P$ at Any Distance ($a, b$)",
+        formulas: [
+          { label: "Left & Right Fixed-End Moments", eq: "$$FEM_A = \\frac{Pab^2}{L^2},\\qquad FEM_B = \\frac{Pa^2 b}{L^2}$$" },
+          { label: "Deflection Under Load ($x = a$)", eq: "$$\\delta_a = \\frac{Pa^3 b^3}{3EIL^3}$$" }
+        ]
+      },
+      {
+        title: "Uniform Load $w$ Over Full Span & Partial UDL",
+        formulas: [
+          { label: "Full-Span Uniform Load", eq: "$$FEM_A = FEM_B = \\frac{wL^2}{12},\\qquad \\delta_{\\max} = \\frac{wL^4}{384EI} = 0.20\\left(\\frac{5wL^4}{384EI}\\right)$$" },
+          { label: "Symmetrical Half-Span UDL ($L/2$ centered)", eq: "$$FEM_A = FEM_B = \\frac{5wL^2}{96}$$" }
+        ]
+      },
+      {
+        title: "Uniformly Varying Load (Triangle $0 \\to w$)",
+        formulas: [
+          { label: "Left (Zero-Load End) & Right (Peak-Load End) FEM", eq: "$$FEM_A = \\frac{wL^2}{30},\\qquad FEM_B = \\frac{wL^2}{20}$$" },
+          { label: "Midspan Deflection", eq: "$$\\delta_{\\text{mid}} = \\frac{wL^4}{768EI} = 0.10\\left(\\frac{5wL^4}{384EI}\\right)$$" }
+        ]
+      }
+    ]
+  },
+  propped: {
+    name: "Propped Cantilever Beam",
+    tag: "Fixed + Roller (FEM')",
+    svg: `<svg width="160" height="54" viewBox="0 0 160 54">
+            <rect x="18" y="10" width="9" height="36" fill="#64748b"/>
+            <line x1="27" y1="28" x2="138" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="138" cy="34" r="5" fill="#1d4ed8"/>
+          </svg>`,
+    cases: [
+      {
+        title: "Point Load $P$ at Midspan ($L/2$)",
+        formulas: [
+          { label: "Fixed-End Moment at A", eq: "$$FEM'_{AB} = \\frac{3PL}{16}$$" },
+          { label: "Prop Reaction at B", eq: "$$R_B = \\frac{5P}{16},\\qquad R_A = \\frac{11P}{16}$$" }
+        ]
+      },
+      {
+        title: "Point Load $P$ at Any Distance ($a, b$)",
+        formulas: [
+          { label: "Fixed-End Moment at A", eq: "$$FEM'_{AB} = \\frac{P}{L^2}\\left(b^2 a + \\frac{a^2 b}{2}\\right) = \\frac{Pab(L + b)}{2L^2}$$" },
+          { label: "Prop Reaction at B", eq: "$$R_B = \\frac{Pa^2(3L - a)}{2L^3}$$" }
+        ]
+      },
+      {
+        title: "Uniform Load $w$ Over Full Span & Half Span",
+        formulas: [
+          { label: "Full-Span Uniform Load", eq: "$$FEM'_{AB} = \\frac{wL^2}{8},\\qquad R_B = \\frac{3wL}{8},\\qquad \\delta_{\\text{mid}} = \\frac{wL^4}{192EI} = 0.40\\left(\\frac{5wL^4}{384EI}\\right)$$" },
+          { label: "Uniform Load on Left Half ($0 \\to L/2$)", eq: "$$FEM'_{AB} = \\frac{9wL^2}{128}$$" }
+        ]
+      },
+      {
+        title: "Uniformly Varying Load (Triangle)",
+        formulas: [
+          { label: "Triangle ($0$ at Fixed A $\\to w$ at Prop B)", eq: "$$FEM'_{AB} = \\frac{wL^2}{15},\\qquad R_B = \\frac{11wL}{40}$$" },
+          { label: "Triangle ($w$ at Fixed A $\\to 0$ at Prop B)", eq: "$$FEM'_{AB} = \\frac{wL^2}{10},\\qquad R_B = \\frac{wL}{10}$$" }
+        ]
+      }
+    ]
+  }
+};
+
+/* Interactive Builder Scenarios (Beam + Load + Location) */
+const BUILDER_DATA = {
+  simple: {
+    label: "Simply Supported Beam",
+    loads: {
+      point: {
+        label: "Point Load (P)",
+        locations: {
+          mid: {
+            label: "At Midspan (L/2)",
+            formulas: [
+              { title: "Maximum Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{PL^3}{48EI}$$" },
+              { title: "Maximum Bending Moment", eq: "$$M_{\\max} = \\frac{PL}{4}$$" },
+              { title: "End Slopes ($\\theta_L = \\theta_R$)", eq: "$$\\theta_L = \\theta_R = \\frac{PL^2}{16EI}$$" },
+              { title: "Support Reactions", eq: "$$R_A = R_B = \\frac{P}{2}$$" }
+            ],
+            vars: ["P = Concentrated point load", "L = Total span length of the beam", "E = Modulus of elasticity", "I = Moment of inertia of cross-section"],
+            svgType: "simple_point_mid"
+          },
+          any: {
+            label: "At Any Position (a, b)",
+            formulas: [
+              { title: "Maximum Deflection (at $x = \\sqrt{(L^2-b^2)/3}$)", eq: "$$\\delta_{\\max} = \\frac{Pb(L^2 - b^2)^{3/2}}{9\\sqrt{3}\\,EIL}$$" },
+              { title: "Midspan Deflection (for $a > b$)", eq: "$$\\delta_{\\text{mid}} = \\frac{Pb(3L^2 - 4b^2)}{48EI}$$" },
+              { title: "Maximum Moment (under load $x = a$)", eq: "$$M_{\\max} = \\frac{Pab}{L}$$" },
+              { title: "End Slopes", eq: "$$\\theta_L = \\frac{Pb(L^2 - b^2)}{6EIL},\\quad \\theta_R = \\frac{Pa(L^2 - a^2)}{6EIL}$$" }
+            ],
+            vars: ["P = Concentrated point load", "a = Distance from left support to load", "b = Distance from load to right support (L − a)", "L = Total span length", "EI = Flexural rigidity"],
+            svgType: "simple_point_any"
+          }
+        }
+      },
+      udl: {
+        label: "Uniform Load (Rectangle w)",
+        locations: {
+          full: {
+            label: "Full Span (0 to L)",
+            formulas: [
+              { title: "Maximum Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{5wL^4}{384EI}$$" },
+              { title: "Maximum Bending Moment", eq: "$$M_{\\max} = \\frac{wL^2}{8}$$" },
+              { title: "End Slopes ($\\theta_L = \\theta_R$)", eq: "$$\\theta_L = \\theta_R = \\frac{wL^3}{24EI}$$" },
+              { title: "Support Reactions", eq: "$$R_A = R_B = \\frac{wL}{2}$$" }
+            ],
+            vars: ["w = Uniformly distributed load intensity (force/length)", "L = Total span length", "E = Modulus of elasticity", "I = Moment of inertia"],
+            svgType: "simple_udl_full"
+          }
+        }
+      },
+      uvl: {
+        label: "Uniformly Varying Load (Triangle w)",
+        locations: {
+          full_right: {
+            label: "Full Span (0 at Left → w at Right)",
+            formulas: [
+              { title: "Maximum Deflection (at $x = 0.5193L$)", eq: "$$\\delta_{\\max} = \\frac{0.00652\\,wL^4}{EI}$$" },
+              { title: "Maximum Moment (at $x = L/\\sqrt{3}$)", eq: "$$M_{\\max} = \\frac{wL^2}{9\\sqrt{3}} \\approx 0.0642\\,wL^2$$" },
+              { title: "End Slopes", eq: "$$\\theta_L = \\frac{7wL^3}{360EI},\\quad \\theta_R = \\frac{wL^3}{45EI}$$" },
+              { title: "Support Reactions", eq: "$$R_L = \\frac{wL}{6},\\quad R_R = \\frac{wL}{3}$$" }
+            ],
+            vars: ["w = Peak distributed load intensity at right support", "L = Total span length", "EI = Flexural rigidity"],
+            svgType: "simple_uvl_full"
+          }
+        }
+      }
+    }
+  },
+  cantilever: {
+    label: "Cantilever Beam",
+    loads: {
+      point: {
+        label: "Point Load (P)",
+        locations: {
+          tip: {
+            label: "At Free End (x = L)",
+            formulas: [
+              { title: "Maximum Deflection (at Free End)", eq: "$$\\delta_{\\max} = \\frac{PL^3}{3EI}$$" },
+              { title: "Maximum Moment (at Fixed Wall)", eq: "$$M_{\\max} = -PL$$" },
+              { title: "Maximum Slope (at Free End)", eq: "$$\\theta_{\\max} = \\frac{PL^2}{2EI}$$" },
+              { title: "Deflection Curve ($0 \\le x \\le L$)", eq: "$$y(x) = \\frac{Px^2}{6EI}(3L - x)$$" }
+            ],
+            vars: ["P = Concentrated point load at tip", "L = Total cantilever length", "x = Distance measured from fixed support", "EI = Flexural rigidity"],
+            svgType: "cant_point_tip"
+          },
+          any: {
+            label: "At Any Intermediate Point (x = a)",
+            formulas: [
+              { title: "Maximum Deflection at Free End ($x = L$)", eq: "$$\\delta_{\\max} = \\frac{Pa^2(3L - a)}{6EI}$$" },
+              { title: "Deflection Directly Under Load ($x = a$)", eq: "$$\\delta_a = \\frac{Pa^3}{3EI}$$" },
+              { title: "Maximum Moment (at Fixed Wall)", eq: "$$M_{\\max} = -Pa$$" },
+              { title: "Slope for $a \\le x \\le L$", eq: "$$\\theta_{\\max} = \\frac{Pa^2}{2EI}$$" }
+            ],
+            vars: ["P = Concentrated point load", "a = Distance from fixed support to load P", "b = Remaining unloaded length (L − a)", "L = Total cantilever length", "EI = Flexural rigidity"],
+            svgType: "cant_point_any"
+          }
+        }
+      },
+      udl: {
+        label: "Uniform Load (Rectangle w)",
+        locations: {
+          full: {
+            label: "Full Length (0 to L)",
+            formulas: [
+              { title: "Maximum Deflection (at Free End)", eq: "$$\\delta_{\\max} = \\frac{wL^4}{8EI}$$" },
+              { title: "Maximum Moment (at Fixed Wall)", eq: "$$M_{\\max} = -\\frac{wL^2}{2}$$" },
+              { title: "Maximum Slope (at Free End)", eq: "$$\\theta_{\\max} = \\frac{wL^3}{6EI}$$" },
+              { title: "Deflection Curve ($0 \\le x \\le L$)", eq: "$$y(x) = \\frac{wx^2}{24EI}(6L^2 - 4Lx + x^2)$$" }
+            ],
+            vars: ["w = Uniform load intensity", "L = Total cantilever length", "EI = Flexural rigidity"],
+            svgType: "cant_udl_full"
+          }
+        }
+      },
+      uvl: {
+        label: "Uniformly Varying Load (Triangle w)",
+        locations: {
+          full_wall: {
+            label: "Full Length (w at Fixed Wall → 0 at Tip)",
+            formulas: [
+              { title: "Maximum Deflection (at Free End)", eq: "$$\\delta_{\\max} = \\frac{wL^4}{30EI}$$" },
+              { title: "Maximum Moment (at Fixed Wall)", eq: "$$M_{\\max} = -\\frac{wL^2}{6}$$" },
+              { title: "Maximum Slope (at Free End)", eq: "$$\\theta_{\\max} = \\frac{wL^3}{24EI}$$" }
+            ],
+            vars: ["w = Maximum load intensity at fixed support", "L = Total cantilever length", "EI = Flexural rigidity"],
+            svgType: "cant_uvl_full"
+          }
+        }
+      }
+    }
+  },
+  restrained: {
+    label: "Restrained / Fixed-End Beam",
+    loads: {
+      point: {
+        label: "Point Load (P)",
+        locations: {
+          mid: {
+            label: "At Midspan (L/2)",
+            formulas: [
+              { title: "Fixed-End Moments ($FEM_A, FEM_B$)", eq: "$$FEM_A = FEM_B = \\frac{PL}{8}$$" },
+              { title: "Maximum Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{PL^3}{192EI}$$" },
+              { title: "Vertical End Reactions", eq: "$$R_A = R_B = \\frac{P}{2}$$" }
+            ],
+            vars: ["P = Concentrated point load at midspan", "L = Clear span between fixed ends", "FEM = Fixed-End Moment at supports A and B", "EI = Flexural rigidity"],
+            svgType: "rest_point_mid"
+          },
+          any: {
+            label: "At Any Position (a, b)",
+            formulas: [
+              { title: "Left Fixed-End Moment ($FEM_A$)", eq: "$$FEM_A = \\frac{Pab^2}{L^2}$$" },
+              { title: "Right Fixed-End Moment ($FEM_B$)", eq: "$$FEM_B = \\frac{Pa^2 b}{L^2}$$" },
+              { title: "Deflection Under Load ($x = a$)", eq: "$$\\delta_a = \\frac{Pa^3 b^3}{3EIL^3}$$" },
+              { title: "End Reactions", eq: "$$R_A = \\frac{Pb^2(3a + b)}{L^3},\\quad R_B = \\frac{Pa^2(a + 3b)}{L^3}$$" }
+            ],
+            vars: ["P = Concentrated point load", "a = Distance from left fixed end A to load", "b = Distance from load to right fixed end B (L − a)", "L = Total span length", "EI = Flexural rigidity"],
+            svgType: "rest_point_any"
+          }
+        }
+      },
+      udl: {
+        label: "Uniform Load (Rectangle w)",
+        locations: {
+          full: {
+            label: "Full Span (0 to L)",
+            formulas: [
+              { title: "Fixed-End Moments ($FEM_A, FEM_B$)", eq: "$$FEM_A = FEM_B = \\frac{wL^2}{12}$$" },
+              { title: "Maximum Deflection (at Midspan)", eq: "$$\\delta_{\\max} = \\frac{wL^4}{384EI}$$" },
+              { title: "Midspan Positive Moment", eq: "$$M_{\\text{mid}} = +\\frac{wL^2}{24}$$" }
+            ],
+            vars: ["w = Uniform load intensity", "L = Total span between fixed supports", "EI = Flexural rigidity"],
+            svgType: "rest_udl_full"
+          },
+          half_center: {
+            label: "Symmetrical Half-Span UDL (L/2 Centered)",
+            formulas: [
+              { title: "Fixed-End Moments ($FEM_A, FEM_B$)", eq: "$$FEM_A = FEM_B = \\frac{5wL^2}{96}$$" },
+              { title: "Vertical End Reactions", eq: "$$R_A = R_B = \\frac{wL}{4}$$" }
+            ],
+            vars: ["w = Uniform load intensity over middle L/2", "L = Total span length"],
+            svgType: "rest_udl_center"
+          }
+        }
+      },
+      uvl: {
+        label: "Uniformly Varying Load (Triangle w)",
+        locations: {
+          full_right: {
+            label: "Full Span (0 at Left → w at Right)",
+            formulas: [
+              { title: "Left Fixed-End Moment (Zero-Load End)", eq: "$$FEM_A = \\frac{wL^2}{30}$$" },
+              { title: "Right Fixed-End Moment (Peak-Load End)", eq: "$$FEM_B = \\frac{wL^2}{20}$$" },
+              { title: "Midspan Deflection", eq: "$$\\delta_{\\text{mid}} = \\frac{wL^4}{768EI}$$" }
+            ],
+            vars: ["w = Peak load intensity at right fixed support", "L = Total span length", "EI = Flexural rigidity"],
+            svgType: "rest_uvl_full"
+          }
+        }
+      }
+    }
+  },
+  propped: {
+    label: "Propped Cantilever Beam",
+    loads: {
+      point: {
+        label: "Point Load (P)",
+        locations: {
+          mid: {
+            label: "At Midspan (L/2)",
+            formulas: [
+              { title: "Fixed-End Moment at Wall A ($FEM'_{AB}$)", eq: "$$FEM'_{AB} = \\frac{3PL}{16}$$" },
+              { title: "Prop Reaction at Roller B", eq: "$$R_B = \\frac{5P}{16},\\qquad R_A = \\frac{11P}{16}$$" },
+              { title: "Deflection at Midspan", eq: "$$\\delta_{\\text{mid}} = \\frac{7PL^3}{768EI}$$" }
+            ],
+            vars: ["P = Concentrated point load at midspan", "L = Total span length", "FEM'_{AB} = Fixed-end moment at A with roller prop at B", "EI = Flexural rigidity"],
+            svgType: "prop_point_mid"
+          },
+          any: {
+            label: "At Any Position (a, b)",
+            formulas: [
+              { title: "Fixed-End Moment at Wall A ($FEM'_{AB}$)", eq: "$$FEM'_{AB} = \\frac{P}{L^2}\\left(b^2 a + \\frac{a^2 b}{2}\\right)$$" },
+              { title: "Prop Reaction at Roller B", eq: "$$R_B = \\frac{Pa^2(3L - a)}{2L^3}$$" },
+              { title: "Wall Reaction at A", eq: "$$R_A = P - R_B$$" }
+            ],
+            vars: ["P = Concentrated point load", "a = Distance from fixed support A to load", "b = Distance from load to roller prop B (L − a)", "L = Total span length"],
+            svgType: "prop_point_any"
+          }
+        }
+      },
+      udl: {
+        label: "Uniform Load (Rectangle w)",
+        locations: {
+          full: {
+            label: "Full Span (0 to L)",
+            formulas: [
+              { title: "Fixed-End Moment at Wall A ($FEM'_{AB}$)", eq: "$$FEM'_{AB} = \\frac{wL^2}{8}$$" },
+              { title: "Support Reactions", eq: "$$R_B = \\frac{3wL}{8},\\qquad R_A = \\frac{5wL}{8}$$" },
+              { title: "Midspan Deflection", eq: "$$\\delta_{\\text{mid}} = \\frac{wL^4}{192EI}$$" }
+            ],
+            vars: ["w = Uniform load intensity", "L = Total span length", "EI = Flexural rigidity"],
+            svgType: "prop_udl_full"
+          },
+          left_half: {
+            label: "Left Half Span (0 to L/2)",
+            formulas: [
+              { title: "Fixed-End Moment at Wall A ($FEM'_{AB}$)", eq: "$$FEM'_{AB} = \\frac{9wL^2}{128}$$" }
+            ],
+            vars: ["w = Uniform load intensity on left L/2", "L = Total span length"],
+            svgType: "prop_udl_half"
+          }
+        }
+      },
+      uvl: {
+        label: "Uniformly Varying Load (Triangle w)",
+        locations: {
+          full_prop: {
+            label: "Full Span (0 at Fixed A → w at Prop B)",
+            formulas: [
+              { title: "Fixed-End Moment at Wall A ($FEM'_{AB}$)", eq: "$$FEM'_{AB} = \\frac{wL^2}{15}$$" },
+              { title: "Prop Reaction at Roller B", eq: "$$R_B = \\frac{11wL}{40}$$" }
+            ],
+            vars: ["w = Peak load intensity at roller prop B", "L = Total span length"],
+            svgType: "prop_uvl_full"
+          }
+        }
+      }
+    }
+  }
+};
+
+/* ============================================================================
+   APPLICATION STATE & CONTROLLERS
+   ============================================================================ */
+let state = {
+  lesson: "L2",
+  mode: "hub",
+  expandedSectionId: null,
+  activeSupportId: "roller",
+  catalogBeam: "simple",
+  builderBeam: "simple",
+  builderLoad: "point",
+  builderLoc: "mid"
+};
+
+function renderMathIn(el) {
+  if (window.renderMathInElement && el) {
+    window.renderMathInElement(el, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function selectLesson(lessonId) {
+  state.lesson = lessonId;
+  state.expandedSectionId = null;
+  state.mode = "hub";
+  updateTopNavUI();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  updateTopNavUI();
+  renderAll();
+}
+
+function updateTopNavUI() {
+  document.querySelectorAll(".lesson-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lesson === state.lesson);
+  });
+  document.getElementById("btnHubMode").classList.toggle("active", state.mode === "hub");
+  document.getElementById("btnFullMode").classList.toggle("active", state.mode === "full");
+}
+
+function renderBanner() {
+  const L = LESSONS[state.lesson];
+  document.getElementById("lessonBanner").innerHTML = `
+    <div>
+      <div class="eyebrow">${L.code.toUpperCase()} • STRUCTURAL ANALYSIS &amp; DEFLECTION COMPENDIUM</div>
+      <h1>${L.title}</h1>
+      <p>${L.subtitle}</p>
+    </div>
+    ${state.mode === "full"
+      ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
+           <button class="btn-pill active" onclick="setMode('hub')">← Back to ${L.code} Hub</button>
+         </div>`
+      : ""
+    }
+  `;
+}
+
+/* ============================================================================
+   STEP 1 & 2: CLEAN TOPIC & SUBSECTION HUB (NO FIGURES, NO "SECTION" WORD)
+   ============================================================================ */
+function renderHub() {
+  const L = LESSONS[state.lesson];
+  const hubEl = document.getElementById("hubView");
+
+  const cardsHtml = L.sections.map((sec, secIdx) => {
+    const subCount = sec.subsections.length;
+    const isExpanded = state.expandedSectionId === sec.id;
+    const cardThemeClass = `hub-theme-${secIdx % 4}`;
+
+    const subDrawerHtml = subCount > 1 ? `
+      <div class="subsection-drawer ${isExpanded ? "open" : ""}" id="drawer-${sec.id}">
+        ${sec.subsections.map((sub, idx) => `
+          <button class="sub-pill-btn sub-hue-${(secIdx + idx) % 4}" onclick="event.stopPropagation(); enterLessonContent('${sub.id}')">
+            <span class="sub-idx">Part ${idx + 1}</span>
+            <span class="sub-label">${sub.title}</span>
+          </button>
+        `).join("")}
+      </div>
+    ` : "";
+
+    return `
+      <div class="hub-card-wrapper">
+        <button class="hub-card ${cardThemeClass} ${isExpanded ? "expanded" : ""}" onclick="handleHubCardClick('${sec.id}')">
+          <h3>${sec.title}</h3>
+          <p>${sec.desc}</p>
+        </button>
+        ${subDrawerHtml}
+      </div>
+    `;
+  }).join("");
+
+  hubEl.innerHTML = `<div class="section-hub-grid">${cardsHtml}</div>`;
+}
+
+function handleHubCardClick(sectionId) {
+  const L = LESSONS[state.lesson];
+  const sec = L.sections.find(s => s.id === sectionId);
+  if (!sec) return;
+
+  if (sec.subsections.length <= 1) {
+    enterLessonContent(sec.subsections[0] ? sec.subsections[0].id : sec.id);
+  } else {
+    state.expandedSectionId = (state.expandedSectionId === sectionId) ? null : sectionId;
+    renderHub();
+  }
+}
+
+/* ============================================================================
+   STEP 3: LESSON CONTENT WORKSPACE + STICKY LEFT OUTLINE SIDEBAR
+   ============================================================================ */
+function enterLessonContent(targetAnchorId) {
+  state.mode = "full";
+  updateTopNavUI();
+  renderAll();
+
+  if (targetAnchorId) {
+    requestAnimationFrame(() => {
+      const targetEl = document.getElementById(targetAnchorId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        highlightOutlineItem(targetAnchorId);
+      }
+    });
+  }
+}
+
+function renderLeftOutline() {
+  const L = LESSONS[state.lesson];
+  const outlineEl = document.getElementById("leftOutline");
+
+  const groupsHtml = L.sections.map(sec => {
+    const subsHtml = sec.subsections.map(sub => `
+      <button class="outline-sub-btn" data-target="${sub.id}" onclick="scrollToAnchor('${sub.id}')">
+        <span>${sub.title}</span>
+      </button>
+    `).join("");
+
+    return `
+      <div class="outline-group">
+        <button class="outline-sec-btn" data-target="${sec.id}" onclick="scrollToAnchor('${sec.id}')">
+          <span>${sec.title}</span>
+        </button>
+        ${subsHtml}
+      </div>
+    `;
+  }).join("");
+
+  outlineEl.innerHTML = `
+    <button class="back-hub-btn" onclick="setMode('hub')">
+      ← ${L.code} Hub
+    </button>
+    <div class="outline-divider"></div>
+    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-500); padding:0 4px;">
+      On This Lesson
+    </div>
+    ${groupsHtml}
+  `;
+}
+
+function scrollToAnchor(anchorId) {
+  const el = document.getElementById(anchorId);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    highlightOutlineItem(anchorId);
+  }
+}
+
+function highlightOutlineItem(activeId) {
+  document.querySelectorAll("#leftOutline .outline-sec-btn, #leftOutline .outline-sub-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.target === activeId);
+  });
+}
+
+function setupScrollSpy() {
+  const L = LESSONS[state.lesson];
+  const anchors = [];
+  L.sections.forEach(sec => {
+    anchors.push(sec.id);
+    sec.subsections.forEach(sub => anchors.push(sub.id));
+  });
+
+  window.onscroll = () => {
+    if (state.mode !== "full") return;
+    let current = anchors[0];
+    for (const id of anchors) {
+      const el = document.getElementById(id);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 165) {
+          current = id;
+        }
+      }
+    }
+    if (current) highlightOutlineItem(current);
+  };
+}
+
+/* ============================================================================
+   INTERACTIVE WIDGET HYDRATORS (SUPPORTS, CATALOG, FORMULA BUILDER)
+   ============================================================================ */
+function hydrateLessonWidgets() {
+  if (state.lesson === "L2") {
+    renderSupportSelector();
+    renderSupportDetail();
+  } else if (state.lesson === "L6") {
+    renderCatalogGrid();
+    renderCatalogFormulas();
+    renderBuilderControls();
+    renderBuilderOutput();
+  }
+}
+
+function renderSupportSelector() {
+  const container = document.getElementById("supportSelector");
+  if (!container) return;
+  container.innerHTML = SUPPORTS_DATA.map(s => `
+    <button class="sel-btn ${s.id === state.activeSupportId ? "active" : ""}" onclick="selectSupport('${s.id}')">
+      ${s.name}
+    </button>
+  `).join("");
+}
+
+function selectSupport(id) {
+  state.activeSupportId = id;
+  renderSupportSelector();
+  renderSupportDetail();
+}
+
+function renderSupportDetail() {
+  const container = document.getElementById("supportDisplay");
+  if (!container) return;
+  const sup = SUPPORTS_DATA.find(s => s.id === state.activeSupportId) || SUPPORTS_DATA[0];
+
+  container.innerHTML = `
+    <div class="svg-stage">
+      ${sup.svg}
+      <div class="svg-caption">Idealized Coplanar Symbol &amp; Reaction Vectors — ${sup.name}</div>
+    </div>
+    <div class="sub-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <h3 style="margin:0;">${sup.name}</h3>
+        <span class="chip-badge">${sup.unknowns}</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Reaction Equilibrium State</div>
+        ${sup.eqText}
+      </div>
+      <p style="font-size:13.5px; color:var(--slate-700); margin-top:10px;">${sup.desc}</p>
+    </div>
+  `;
+  renderMathIn(container);
+}
+
+/* Lesson 6B Part 1: Beam Type Catalog */
+function renderCatalogGrid() {
+  const grid = document.getElementById("catalogBeamGrid");
+  if (!grid) return;
+  grid.innerHTML = Object.entries(BEAM_CATALOG).map(([key, item]) => `
+    <button class="beam-type-card ${key === state.catalogBeam ? "active" : ""}" onclick="selectCatalogBeam('${key}')">
+      <span class="b-pill">${item.tag}</span>
+      <div>${item.svg}</div>
+      <h4>${item.name}</h4>
+    </button>
+  `).join("");
+}
+
+function selectCatalogBeam(key) {
+  state.catalogBeam = key;
+  renderCatalogGrid();
+  renderCatalogFormulas();
+}
+
+function renderCatalogFormulas() {
+  const out = document.getElementById("catalogFormulaOutput");
+  if (!out) return;
+  const beam = BEAM_CATALOG[state.catalogBeam];
+  out.innerHTML = beam.cases.map(c => `
+    <div class="sub-panel">
+      <h3>${c.title}</h3>
+      ${c.formulas.map(f => `
+        <div class="formula-box">
+          <div class="formula-label">${f.label}</div>
+          ${f.eq}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  renderMathIn(out);
+}
+
+/* Lesson 6B Part 2: Interactive Beam, Load & Location Builder */
+function renderBuilderControls() {
+  const beamSel = document.getElementById("builderBeamSel");
+  const loadSel = document.getElementById("builderLoadSel");
+  const locSel = document.getElementById("builderLocSel");
+  if (!beamSel || !loadSel || !locSel) return;
+
+  beamSel.innerHTML = Object.entries(BUILDER_DATA).map(([bKey, bVal]) => `
+    <button class="sel-btn ${bKey === state.builderBeam ? "active" : ""}" onclick="setBuilderBeam('${bKey}')">
+      ${bVal.label}
+    </button>
+  `).join("");
+
+  const loadsObj = BUILDER_DATA[state.builderBeam].loads;
+  if (!loadsObj[state.builderLoad]) {
+    state.builderLoad = Object.keys(loadsObj)[0];
+  }
+
+  loadSel.innerHTML = Object.entries(loadsObj).map(([lKey, lVal]) => `
+    <button class="sel-btn ${lKey === state.builderLoad ? "active" : ""}" onclick="setBuilderLoad('${lKey}')">
+      ${lVal.label}
+    </button>
+  `).join("");
+
+  const locsObj = loadsObj[state.builderLoad].locations;
+  if (!locsObj[state.builderLoc]) {
+    state.builderLoc = Object.keys(locsObj)[0];
+  }
+
+  locSel.innerHTML = Object.entries(locsObj).map(([locKey, locVal]) => `
+    <button class="sel-btn ${locKey === state.builderLoc ? "active" : ""}" onclick="setBuilderLoc('${locKey}')">
+      ${locVal.label}
+    </button>
+  `).join("");
+}
+
+function setBuilderBeam(bKey) {
+  state.builderBeam = bKey;
+  renderBuilderControls();
+  renderBuilderOutput();
+}
+
+function setBuilderLoad(lKey) {
+  state.builderLoad = lKey;
+  renderBuilderControls();
+  renderBuilderOutput();
+}
+
+function setBuilderLoc(locKey) {
+  state.builderLoc = locKey;
+  renderBuilderControls();
+  renderBuilderOutput();
+}
+
+function getBuilderSvg(type) {
+  const baseBeams = {
+    simple: `<line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>
+             <polygon points="50,68 41,83 59,83" fill="#1d4ed8"/>
+             <circle cx="370" cy="75" r="6" fill="#1d4ed8"/>`,
+    cant:   `<rect x="40" y="34" width="12" height="66" fill="#64748b"/>
+             <line x1="52" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>`,
+    rest:   `<rect x="38" y="34" width="12" height="66" fill="#64748b"/>
+             <rect x="370" y="34" width="12" height="66" fill="#64748b"/>
+             <line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>`,
+    prop:   `<rect x="38" y="34" width="12" height="66" fill="#64748b"/>
+             <line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>
+             <circle cx="370" cy="75" r="6" fill="#1d4ed8"/>`
+  };
+
+  let beamSvg = baseBeams.simple;
+  if (type.startsWith("cant")) beamSvg = baseBeams.cant;
+  if (type.startsWith("rest")) beamSvg = baseBeams.rest;
+  if (type.startsWith("prop")) beamSvg = baseBeams.prop;
+
+  let loadSvg = "";
+  if (type.endsWith("point_mid")) {
+    loadSvg = `<line x1="210" y1="24" x2="210" y2="64" stroke="#e11d48" stroke-width="3"/>
+               <polygon points="210,66 204,56 216,56" fill="#e11d48"/>
+               <text x="210" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P (at L/2)</text>
+               <text x="130" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
+               <text x="290" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>`;
+  } else if (type.endsWith("point_any")) {
+    loadSvg = `<line x1="165" y1="24" x2="165" y2="64" stroke="#e11d48" stroke-width="3"/>
+               <polygon points="165,66 159,56 171,56" fill="#e11d48"/>
+               <text x="165" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P</text>
+               <text x="108" y="98" font-size="11" fill="#475569" text-anchor="middle">a</text>
+               <text x="268" y="98" font-size="11" fill="#475569" text-anchor="middle">b = L − a</text>`;
+  } else if (type.endsWith("point_tip")) {
+    loadSvg = `<line x1="368" y1="24" x2="368" y2="64" stroke="#e11d48" stroke-width="3"/>
+               <polygon points="368,66 362,56 374,56" fill="#e11d48"/>
+               <text x="364" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P (Tip)</text>
+               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+  } else if (type.endsWith("udl_full")) {
+    loadSvg = `<rect x="50" y="38" width="320" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
+               <text x="210" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Uniform Load w</text>
+               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+  } else if (type.endsWith("udl_center")) {
+    loadSvg = `<rect x="130" y="38" width="160" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
+               <text x="210" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">w (Centered L/2)</text>
+               <text x="90" y="98" font-size="11" fill="#475569" text-anchor="middle">L/4</text>
+               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
+               <text x="330" y="98" font-size="11" fill="#475569" text-anchor="middle">L/4</text>`;
+  } else if (type.endsWith("udl_half")) {
+    loadSvg = `<rect x="50" y="38" width="160" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
+               <text x="130" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">w (Left L/2)</text>
+               <text x="130" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
+               <text x="290" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>`;
+  } else if (type.endsWith("uvl_full")) {
+    const isCant = type.startsWith("cant");
+    const pts = isCant ? "52,62 52,32 370,62" : "50,62 370,62 370,32";
+    loadSvg = `<polygon points="${pts}" fill="rgba(16,185,129,0.18)" stroke="#047857" stroke-width="1.8"/>
+               <text x="210" y="28" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">Triangular Load (Peak = w)</text>
+               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+  }
+
+  return `<svg width="420" height="112" viewBox="0 0 420 112">${beamSvg}${loadSvg}</svg>`;
+}
+
+function renderBuilderOutput() {
+  const svgStage = document.getElementById("builderSvgStage");
+  const formulasOut = document.getElementById("builderFormulasOut");
+  const glossaryOut = document.getElementById("builderVarGlossary");
+  if (!svgStage || !formulasOut || !glossaryOut) return;
+
+  const scenario = BUILDER_DATA[state.builderBeam].loads[state.builderLoad].locations[state.builderLoc];
+
+  svgStage.innerHTML = `
+    ${getBuilderSvg(scenario.svgType)}
+    <div class="svg-caption">${BUILDER_DATA[state.builderBeam].label} — ${scenario.label}</div>
+  `;
+
+  formulasOut.innerHTML = scenario.formulas.map(f => `
+    <div class="formula-box">
+      <div class="formula-label">${f.title}</div>
+      ${f.eq}
+    </div>
+  `).join("");
+
+  glossaryOut.innerHTML = `
+    <h3>Variable Definitions</h3>
+    <ul>
+      ${scenario.vars.map(v => `<li><strong>${v.split("=")[0].trim()}</strong> = ${v.split("=")[1].trim()}</li>`).join("")}
+    </ul>
+    <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(148,163,184,0.25); font-size:12.5px; color:#cbd5e1;">
+      <strong>Superposition Tip:</strong> Combine multiple loads on the same span by summing their individual deflection ($\delta$), slope ($\theta$), or fixed-end moment ($FEM$) terms algebraically.
+    </div>
+  `;
+
+  renderMathIn(formulasOut);
+  renderMathIn(glossaryOut);
+}
+
+/* ============================================================================
+   MASTER RENDER LOOP
+   ============================================================================ */
+function renderAll() {
+  renderBanner();
+
+  const hubView = document.getElementById("hubView");
+  const contentView = document.getElementById("contentView");
+
+  if (state.mode === "hub") {
+    hubView.classList.remove("hidden");
+    contentView.classList.add("hidden");
+    renderHub();
+  } else {
+    hubView.classList.add("hidden");
+    contentView.classList.remove("hidden");
+    renderLeftOutline();
+
+    const tpl = document.querySelector(`#lessonTemplates [data-lesson-template="${state.lesson}"]`);
+    const stream = document.getElementById("lessonStream");
+    stream.innerHTML = tpl ? tpl.innerHTML : "";
+
+    hydrateLessonWidgets();
+    renderMathIn(stream);
+    setupScrollSpy();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateTopNavUI();
+  renderAll();
+});
+</script>
+</body>
+</html>
