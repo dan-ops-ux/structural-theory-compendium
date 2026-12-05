@@ -1,66 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CE 310 — Structural Theory Compendium &amp; Formula Builder</title>
 
-  <!-- KaTeX for Mathematical Equations -->
+  <!-- Tailwind CSS utility layer -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX stylesheet and scripts for rendering mathematical expressions -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <style>
+    /* ==========================================================================
+       DARK TEAL-GLASS DESIGN TOKENS & BASE STYLING
+       ========================================================================== */
     :root {
-      --navy-950: #041d24;
-      --navy-900: #062b33;
-      --navy-800: #0b4754;
-      --blue-600: #0f766e;
-      --blue-500: #14b8a6;
-      --blue-100: #ccfbf1;
-      --blue-50: #f0fdfa;
-      --amber-500: #f59e0b;
-      --amber-100: #fef3c7;
-      --emerald-600: #047857;
-      --emerald-100: #d1fae5;
-      --rose-600: #e11d48;
-      --rose-100: #ffe4e6;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --shadow-sm: 0 1px 3px rgba(6, 43, 51, 0.08);
-      --shadow-md: 0 6px 20px rgba(6, 43, 51, 0.09);
-      --shadow-lg: 0 12px 32px rgba(6, 43, 51, 0.14);
+      --teal-950: #03151a;
+      --teal-900: #062b33;
+      --teal-800: #0a3c47;
+      --accent-dark: #0f766e;
+      --accent-mid: #14b8a6;
+      --accent-bright: #5eead4;
+      --accent-soft: #99f6e4;
+      --emerald-glow: #34d399;
+      --amber-glow: #f59e0b;
+      --coral-glow: #fb7185;
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --glass-border: rgba(94, 234, 212, 0.26);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--slate-100);
-      color: var(--slate-800);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(20, 184, 166, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(15, 118, 110, 0.24) 0%, transparent 50%),
+        linear-gradient(145deg, #03151a 0%, #062b33 52%, #0a3c47 100%);
+      background-attachment: fixed;
+      color: var(--text-secondary);
       line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .hidden { display: none !important; }
+    /* Subtle engineering coordinate grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #compendiumApp,
+    header.topbar,
+    main.container,
+    .mobile-prompt-backdrop {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    code,
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
     /* ==========================================================================
-       WELCOME LANDING SCREEN (FULL-SCREEN HERO)
+       FULL-SCREEN WELCOME LANDING SCREEN
        ========================================================================== */
     .welcome-landing {
       min-height: 100vh;
@@ -68,13 +110,14 @@
         radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 12% 85%, rgba(15, 118, 110, 0.25) 0%, transparent 50%),
         linear-gradient(145deg, #03151a 0%, #062b33 52%, #0a3c47 100%);
-      color: var(--white);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 24px 32px 32px;
       position: relative;
       overflow-x: hidden;
+      z-index: 2;
     }
 
     .welcome-grid-bg {
@@ -89,7 +132,7 @@
 
     .welcome-topbar {
       position: relative;
-      z-index: 2;
+      z-index: 20;
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
@@ -108,7 +151,7 @@
 
     .welcome-badge {
       background: linear-gradient(135deg, #0f766e, #14b8a6);
-      color: #ffffff;
+      color: #03151a;
       font-weight: 800;
       font-size: 13px;
       letter-spacing: 0.06em;
@@ -121,6 +164,7 @@
       display: block;
       font-size: 15px;
       letter-spacing: -0.01em;
+      color: #ffffff;
     }
 
     .welcome-brand-text span {
@@ -142,9 +186,9 @@
     }
 
     .welcome-search-input {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      color: var(--white);
+      background: rgba(4, 29, 36, 0.78);
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      color: #ffffff;
       padding: 9px 14px 9px 36px;
       border-radius: 999px;
       font-size: 13px;
@@ -154,17 +198,22 @@
       transition: all 0.2s ease;
     }
 
-    .welcome-search-input::placeholder { color: #99f6e4; opacity: 0.75; }
+    .welcome-search-input::placeholder {
+      color: #99f6e4;
+      opacity: 0.75;
+    }
+
     .welcome-search-input:focus {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(6, 43, 51, 0.96);
       border-color: #5eead4;
       width: 290px;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
     }
 
     .welcome-search-icon {
       position: absolute;
       left: 13px;
-      font-size: 13px;
+      font-size: 14px;
       color: #5eead4;
       pointer-events: none;
     }
@@ -173,13 +222,14 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 320px;
-      background: #062b33;
-      border: 1px solid rgba(94, 234, 212, 0.35);
+      width: 330px;
+      max-width: 90vw;
+      background: #041d24;
+      border: 1px solid rgba(94, 234, 212, 0.4);
       border-radius: 12px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       padding: 6px;
-      z-index: 30;
+      z-index: 40;
     }
 
     .welcome-search-item {
@@ -187,7 +237,7 @@
       text-align: left;
       background: transparent;
       border: none;
-      color: var(--white);
+      color: #ffffff;
       padding: 9px 11px;
       border-radius: 8px;
       cursor: pointer;
@@ -195,6 +245,7 @@
       flex-direction: column;
       gap: 2px;
       font-family: inherit;
+      transition: background 0.15s ease;
     }
 
     .welcome-search-item:hover {
@@ -211,6 +262,7 @@
     .welcome-search-item span {
       font-size: 13px;
       font-weight: 600;
+      color: #f8fafc;
     }
 
     .welcome-hero-main {
@@ -274,7 +326,7 @@
     .btn-welcome-primary {
       background: linear-gradient(135deg, #14b8a6, #0d9488);
       color: #03151a;
-      border: none;
+      border: 1px solid #99f6e4;
       padding: 13px 24px;
       border-radius: 12px;
       font-size: 14.5px;
@@ -291,9 +343,9 @@
     }
 
     .btn-welcome-secondary {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(4, 29, 36, 0.72);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.32);
       padding: 13px 22px;
       border-radius: 12px;
       font-size: 14.5px;
@@ -304,7 +356,7 @@
     }
 
     .btn-welcome-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(20, 184, 166, 0.18);
       border-color: #5eead4;
     }
 
@@ -323,8 +375,8 @@
     }
 
     .welcome-chip {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(4, 29, 36, 0.75);
+      border: 1px solid rgba(94, 234, 212, 0.24);
       color: #e2e8f0;
       padding: 6px 12px;
       border-radius: 8px;
@@ -342,12 +394,12 @@
     }
 
     .welcome-preview-card {
-      background: rgba(6, 43, 51, 0.78);
+      background: rgba(6, 43, 51, 0.84);
       border: 1px solid rgba(94, 234, 212, 0.28);
       border-radius: 18px;
       padding: 22px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
 
     .welcome-preview-header {
@@ -356,7 +408,7 @@
       align-items: center;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.2);
     }
 
     .welcome-preview-header span {
@@ -375,8 +427,8 @@
     }
 
     .welcome-module-tile {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(4, 29, 36, 0.78);
+      border: 1px solid rgba(94, 234, 212, 0.2);
       border-radius: 10px;
       padding: 11px 12px;
       text-align: left;
@@ -387,7 +439,7 @@
     }
 
     .welcome-module-tile:hover {
-      background: rgba(20, 184, 166, 0.2);
+      background: rgba(20, 184, 166, 0.22);
       border-color: #5eead4;
       transform: translateY(-1px);
     }
@@ -420,7 +472,7 @@
       gap: 12px;
       font-size: 12.5px;
       color: #94a3b8;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      border-top: 1px solid rgba(94, 234, 212, 0.18);
       padding-top: 16px;
     }
 
@@ -438,21 +490,25 @@
       .welcome-modules-list {
         grid-template-columns: 1fr;
       }
-      .welcome-search-input, .welcome-search-input:focus {
+      .welcome-search-input,
+      .welcome-search-input:focus {
         width: 200px;
       }
     }
 
     /* ==========================================================================
-       TOP HEADER & PRIMARY NAVIGATION
+       TOP HEADER & PRIMARY NAVIGATION (DARK TEAL-GLASS)
        ========================================================================== */
     header.topbar {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
-      color: var(--white);
+      background: rgba(3, 21, 26, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.24);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
       transition: transform 0.28s ease, opacity 0.25s ease;
     }
 
@@ -476,30 +532,27 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       cursor: pointer;
     }
 
     .brand-badge {
-      background: var(--blue-600);
-      color: var(--white);
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #03151a;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.06em;
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
       text-transform: uppercase;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.28);
     }
 
     .brand-sub {
       font-size: 12px;
-      color: var(--slate-300);
+      color: #99f6e4;
+      font-weight: 500;
     }
 
     .nav-controls {
@@ -510,9 +563,9 @@
     }
 
     .btn-pill {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--white);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: rgba(6, 43, 51, 0.75);
+      color: #e2e8f0;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
@@ -523,19 +576,22 @@
     }
 
     .btn-pill:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(20, 184, 166, 0.2);
+      border-color: #5eead4;
+      color: #ffffff;
     }
 
     .btn-pill.active {
-      background: var(--blue-600);
-      border-color: var(--blue-500);
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.45);
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #03151a;
+      border-color: #99f6e4;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
     }
 
-    /* Lesson Switcher Bar */
     .lesson-bar {
-      background: rgba(2, 6, 23, 0.35);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(4, 29, 36, 0.72);
+      border-top: 1px solid rgba(94, 234, 212, 0.16);
     }
 
     .lesson-bar-inner {
@@ -548,14 +604,16 @@
       scrollbar-width: none;
     }
 
-    .lesson-bar-inner::-webkit-scrollbar { display: none; }
+    .lesson-bar-inner::-webkit-scrollbar {
+      display: none;
+    }
 
     .lesson-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--slate-300);
+      background: rgba(6, 43, 51, 0.65);
+      border: 1px solid rgba(94, 234, 212, 0.2);
+      color: #cbd5e1;
       padding: 7px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -565,29 +623,33 @@
     }
 
     .lesson-tab:hover {
-      color: var(--white);
-      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(94, 234, 212, 0.45);
     }
 
     .lesson-tab.active {
-      background: var(--white);
-      color: var(--navy-900);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      background: rgba(20, 184, 166, 0.24);
+      color: #ffffff;
+      border-color: #5eead4;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(20, 184, 166, 0.24);
     }
 
     .lesson-tab.builder-tab {
-      border-color: rgba(94, 234, 212, 0.35);
-      color: #99f6e4;
+      border-color: rgba(94, 234, 212, 0.38);
+      color: #5eead4;
     }
 
     .lesson-tab.builder-tab.active {
-      background: linear-gradient(135deg, #0f766e, #0b4754);
-      color: var(--white);
-      border-color: #5eead4;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #03151a;
+      border-color: #99f6e4;
+      font-weight: 800;
     }
 
     /* ==========================================================================
-       PHONE-ONLY LESSON DROPDOWN & ONCE-PER-VISIT PROMPT MODAL
+       PHONE-ONLY DROPDOWN & ONCE-PER-VISIT PROMPT MODAL
        ========================================================================== */
     .mobile-lesson-select-wrap {
       display: none;
@@ -598,10 +660,10 @@
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.12)
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E")
+      background: rgba(4, 29, 36, 0.95)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235eead4' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E")
         no-repeat right 12px center;
-      color: var(--white);
+      color: #ffffff;
       border: 1px solid rgba(94, 234, 212, 0.45);
       border-radius: 10px;
       padding: 9px 36px 9px 12px;
@@ -612,16 +674,16 @@
     }
 
     .mobile-lesson-select option {
-      background: var(--navy-900);
-      color: var(--white);
+      background: #041d24;
+      color: #ffffff;
       font-weight: 600;
     }
 
     .mobile-prompt-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 29, 36, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 21, 26, 0.84);
+      backdrop-filter: blur(6px);
       z-index: 9999;
       display: none;
       align-items: center;
@@ -634,20 +696,21 @@
     }
 
     .mobile-prompt-card {
-      background: var(--white);
-      border: 2px solid var(--blue-600);
-      border-radius: 16px;
+      background: #062b33;
+      border: 1px solid rgba(94, 234, 212, 0.42);
+      border-radius: 18px;
       max-width: 390px;
       width: 100%;
       padding: 22px 20px;
-      box-shadow: 0 20px 44px rgba(4, 29, 36, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       text-align: left;
     }
 
     .mobile-prompt-badge {
       display: inline-block;
-      background: var(--blue-100);
-      color: var(--blue-600);
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #5eead4;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
@@ -660,38 +723,49 @@
     .mobile-prompt-card h3 {
       font-size: 17px;
       font-weight: 800;
-      color: var(--navy-900);
+      color: #ffffff;
       margin-bottom: 8px;
       line-height: 1.3;
     }
 
     .mobile-prompt-card p {
       font-size: 13.5px;
-      color: var(--slate-600);
+      color: #cbd5e1;
       line-height: 1.55;
       margin-bottom: 16px;
     }
 
     .mobile-prompt-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
-      color: var(--white);
-      border: none;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #03151a;
+      border: 1px solid #99f6e4;
       border-radius: 10px;
       padding: 11px 16px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       font-family: inherit;
       cursor: pointer;
     }
 
     @media (max-width: 680px) {
-      .topbar-inner { padding: 10px 14px; gap: 8px; }
-      .brand-sub { display: none; }
-      .brand-title { font-size: 14.5px; }
-      .lesson-bar { display: none; }
-      .mobile-lesson-select-wrap { display: block; }
-      .nav-controls { width: 100%; justify-content: space-between; }
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .lesson-bar {
+        display: none;
+      }
+      .mobile-lesson-select-wrap {
+        display: block;
+      }
+      .nav-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
     }
 
     /* ==========================================================================
@@ -704,12 +778,14 @@
     }
 
     .lesson-banner {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: rgba(6, 43, 51, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(94, 234, 212, 0.28);
       border-radius: var(--radius-lg);
       padding: 22px 26px;
       margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -722,26 +798,26 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--blue-600);
+      color: #5eead4;
       margin-bottom: 4px;
     }
 
     .lesson-banner h1 {
       font-size: 24px;
       font-weight: 800;
-      color: var(--navy-900);
+      color: #ffffff;
       line-height: 1.25;
     }
 
     .lesson-banner p {
       font-size: 14px;
-      color: var(--slate-600);
+      color: #cbd5e1;
       margin-top: 4px;
       max-width: 820px;
     }
 
     /* ==========================================================================
-       TWO-STEP SECTION HUB (CLEAN OVERVIEW + SUBSECTION DRAWER)
+       TWO-STEP SECTION HUB
        ========================================================================== */
     .section-hub-grid {
       display: grid;
@@ -759,9 +835,10 @@
     .hub-card {
       width: 100%;
       text-align: left;
-      background: var(--white);
-      border: 2px solid var(--slate-200);
-      border-left-width: 6px;
+      background: rgba(6, 43, 51, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(94, 234, 212, 0.26);
+      border-left: 5px solid #14b8a6;
       border-radius: var(--radius-lg);
       padding: 22px 24px;
       cursor: pointer;
@@ -771,34 +848,55 @@
       flex-direction: column;
       gap: 8px;
       font-family: inherit;
-      position: relative;
+      color: #ffffff;
     }
 
-    .hub-card.hub-theme-0 { border-color: #99f6e4; border-left-color: #0f766e; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
-    .hub-card.hub-theme-1 { border-color: #bae6fd; border-left-color: #0284c7; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
-    .hub-card.hub-theme-2 { border-color: #fde68a; border-left-color: #d97706; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
-    .hub-card.hub-theme-3 { border-color: #c7d2fe; border-left-color: #4f46e5; background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); }
+    .hub-card.hub-theme-0 {
+      border-color: rgba(94, 234, 212, 0.34);
+      border-left-color: #14b8a6;
+      background: linear-gradient(145deg, rgba(6, 43, 51, 0.88) 0%, rgba(10, 60, 71, 0.82) 100%);
+    }
+
+    .hub-card.hub-theme-1 {
+      border-color: rgba(56, 189, 248, 0.32);
+      border-left-color: #38bdf8;
+      background: linear-gradient(145deg, rgba(6, 43, 51, 0.88) 0%, rgba(8, 47, 73, 0.82) 100%);
+    }
+
+    .hub-card.hub-theme-2 {
+      border-color: rgba(251, 191, 36, 0.32);
+      border-left-color: #f59e0b;
+      background: linear-gradient(145deg, rgba(6, 43, 51, 0.88) 0%, rgba(56, 36, 12, 0.65) 100%);
+    }
+
+    .hub-card.hub-theme-3 {
+      border-color: rgba(129, 140, 248, 0.32);
+      border-left-color: #818cf8;
+      background: linear-gradient(145deg, rgba(6, 43, 51, 0.88) 0%, rgba(28, 39, 82, 0.72) 100%);
+    }
 
     .hub-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
-      filter: brightness(0.99);
+      border-color: #5eead4;
+      background: rgba(10, 60, 71, 0.92);
     }
 
     .hub-card.expanded {
+      border-color: #5eead4;
       box-shadow: var(--shadow-md);
     }
 
     .hub-card h3 {
       font-size: 18px;
       font-weight: 800;
-      color: var(--navy-900);
+      color: #ffffff;
       line-height: 1.3;
     }
 
     .hub-card p {
       font-size: 13.5px;
-      color: var(--slate-600);
+      color: #cbd5e1;
       line-height: 1.5;
     }
 
@@ -807,8 +905,8 @@
       grid-template-columns: 1fr;
       gap: 8px;
       padding: 12px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
+      background: rgba(4, 29, 36, 0.9);
+      border: 1px solid rgba(94, 234, 212, 0.25);
       border-radius: var(--radius-md);
       animation: fadeSlideDown 0.18s ease-out;
     }
@@ -818,16 +916,22 @@
     }
 
     @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .sub-pill-btn {
       width: 100%;
       text-align: left;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-left-width: 4px;
+      background: rgba(6, 43, 51, 0.85);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      border-left: 4px solid #14b8a6;
       border-radius: 9px;
       padding: 11px 14px;
       cursor: pointer;
@@ -835,24 +939,25 @@
       align-items: center;
       gap: 10px;
       font-family: inherit;
+      color: #ffffff;
       transition: all 0.16s ease;
     }
 
-    .sub-pill-btn.sub-hue-0 { border-left-color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
-    .sub-pill-btn.sub-hue-1 { border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd; }
-    .sub-pill-btn.sub-hue-2 { border-left-color: #d97706; background: #fffbeb; border-color: #fde68a; }
-    .sub-pill-btn.sub-hue-3 { border-left-color: #4f46e5; background: #eef2ff; border-color: #c7d2fe; }
+    .sub-pill-btn.sub-hue-0 { border-left-color: #14b8a6; }
+    .sub-pill-btn.sub-hue-1 { border-left-color: #38bdf8; }
+    .sub-pill-btn.sub-hue-2 { border-left-color: #f59e0b; }
+    .sub-pill-btn.sub-hue-3 { border-left-color: #818cf8; }
 
     .sub-pill-btn:hover {
       transform: translateX(3px);
-      box-shadow: var(--shadow-sm);
-      filter: brightness(0.97);
+      background: rgba(20, 184, 166, 0.22);
+      border-color: #5eead4;
     }
 
     .sub-pill-btn .sub-idx {
-      background: var(--white);
-      color: var(--navy-900);
-      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.32);
       font-size: 11px;
       font-weight: 800;
       padding: 2px 8px;
@@ -863,11 +968,11 @@
     .sub-pill-btn .sub-label {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--navy-900);
+      color: #f1f5f9;
     }
 
     /* ==========================================================================
-       CONTENT WORKSPACE WITH STICKY LEFT OUTLINE SIDEBAR
+       CONTENT WORKSPACE & STICKY LEFT OUTLINE
        ========================================================================== */
     .workspace-grid {
       display: grid;
@@ -879,11 +984,12 @@
     aside.left-outline {
       position: sticky;
       top: 116px;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: rgba(6, 43, 51, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(94, 234, 212, 0.26);
       border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
       max-height: calc(100vh - 136px);
       overflow-y: auto;
       display: flex;
@@ -893,27 +999,31 @@
 
     .back-hub-btn {
       width: 100%;
-      background: var(--navy-900);
-      color: var(--white);
-      border: none;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #03151a;
+      border: 1px solid #99f6e4;
       border-radius: 9px;
       padding: 10px 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       font-family: inherit;
-      transition: background 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.3);
     }
 
-    .back-hub-btn:hover { background: var(--blue-600); }
+    .back-hub-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.42);
+    }
 
     .outline-divider {
       height: 1px;
-      background: var(--slate-200);
+      background: rgba(94, 234, 212, 0.18);
       margin: 2px 0;
     }
 
@@ -933,20 +1043,21 @@
       border-radius: 0 7px 7px 0;
       font-size: 13px;
       font-weight: 700;
-      color: var(--navy-900);
+      color: #f1f5f9;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.15s ease;
     }
 
     .outline-sec-btn:hover {
-      background: var(--slate-100);
+      background: rgba(20, 184, 166, 0.12);
+      color: #ffffff;
     }
 
     .outline-sec-btn.active {
-      background: var(--blue-50);
-      border-left-color: var(--blue-600);
-      color: var(--blue-600);
+      background: rgba(20, 184, 166, 0.18);
+      border-left-color: #5eead4;
+      color: #5eead4;
     }
 
     .outline-sub-btn {
@@ -954,32 +1065,32 @@
       text-align: left;
       background: transparent;
       border: none;
-      border-left: 2px solid var(--slate-200);
+      border-left: 2px solid rgba(94, 234, 212, 0.22);
       margin-left: 10px;
       padding: 5px 10px;
       border-radius: 0 6px 6px 0;
       font-size: 12px;
       font-weight: 500;
-      color: var(--slate-600);
+      color: #cbd5e1;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.15s ease;
     }
 
     .outline-sub-btn:hover {
-      color: var(--navy-900);
-      background: var(--slate-50);
+      color: #ffffff;
+      background: rgba(20, 184, 166, 0.1);
     }
 
     .outline-sub-btn.active {
-      color: var(--blue-600);
+      color: #5eead4;
       font-weight: 700;
-      border-left-color: var(--blue-600);
-      background: var(--blue-50);
+      border-left-color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
     }
 
     /* ==========================================================================
-       LESSON CONTENT CARDS & FORMULA BLOCKS
+       CARDS, PANELS, FORMULA BOXES, DARK SVG STAGE & TABLES
        ========================================================================== */
     .lesson-stream {
       display: flex;
@@ -989,12 +1100,15 @@
     }
 
     section.card-block {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: rgba(6, 43, 51, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(94, 234, 212, 0.26);
       border-radius: var(--radius-lg);
       padding: 26px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
       scroll-margin-top: 124px;
+      color: #e2e8f0;
     }
 
     .subsection-anchor {
@@ -1009,7 +1123,7 @@
       flex-wrap: wrap;
       padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 2px solid var(--slate-100);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.2);
     }
 
     .section-kicker {
@@ -1017,59 +1131,89 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--blue-600);
+      color: #5eead4;
       margin-bottom: 3px;
     }
 
     .section-head h2 {
       font-size: 20px;
       font-weight: 800;
-      color: var(--navy-900);
+      color: #ffffff;
     }
 
     .section-head p {
       font-size: 14px;
-      color: var(--slate-600);
+      color: #cbd5e1;
       margin-top: 3px;
     }
 
     .chip-badge {
-      background: var(--blue-50);
-      color: var(--blue-600);
-      border: 1px solid var(--blue-100);
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
 
     .sub-panel {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
+      background: rgba(4, 29, 36, 0.78);
+      border: 1px solid rgba(94, 234, 212, 0.22);
       border-radius: var(--radius-md);
       padding: 16px 18px;
+      color: #e2e8f0;
     }
 
     .sub-panel h3 {
       font-size: 15px;
       font-weight: 700;
-      color: var(--navy-900);
+      color: #ffffff;
       margin-bottom: 8px;
     }
 
+    .sub-panel p,
+    .sub-panel li {
+      color: #cbd5e1;
+    }
+
     .formula-box {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-left: 4px solid var(--blue-600);
-      border-radius: 8px;
-      padding: 11px 14px;
-      margin: 8px 0;
+      background: rgba(3, 21, 26, 0.92);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-left: 4px solid #14b8a6;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 10px 0;
       overflow-x: auto;
+      color: #f8fafc;
+    }
+
+    .formula-box .katex-display {
+      margin: 4px 0;
+      text-align: left;
+    }
+
+    .formula-box .katex {
+      color: #f8fafc;
     }
 
     .formula-label {
@@ -1077,28 +1221,36 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--slate-500);
+      color: #5eead4;
       margin-bottom: 4px;
     }
 
+    /* Dark Teal-Glass Schematic Stage (.svg-stage) */
     .svg-stage {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: linear-gradient(155deg, rgba(3, 21, 26, 0.95) 0%, rgba(10, 60, 71, 0.78) 100%);
+      border: 1px solid rgba(94, 234, 212, 0.36);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin: 10px 0;
       overflow-x: auto;
+      box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.14), var(--shadow-sm);
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
     .svg-caption {
       font-size: 12px;
-      color: var(--slate-500);
+      color: #99f6e4;
       font-weight: 600;
-      margin-top: 8px;
+      margin-top: 10px;
       text-align: center;
     }
 
@@ -1107,23 +1259,30 @@
       border-collapse: collapse;
       font-size: 13.5px;
       margin: 12px 0;
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     table.data-table th {
-      background: var(--navy-900);
-      color: var(--white);
+      background: rgba(10, 60, 71, 0.95);
+      color: #5eead4;
       text-align: left;
       padding: 10px 12px;
       font-weight: 700;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.25);
     }
 
     table.data-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid var(--slate-200);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.14);
       vertical-align: top;
+      color: #e2e8f0;
+      background: rgba(4, 29, 36, 0.72);
     }
 
-    table.data-table tr:nth-child(even) td { background: var(--slate-50); }
+    table.data-table tr:nth-child(even) td {
+      background: rgba(6, 43, 51, 0.84);
+    }
 
     /* Interactive Selectors */
     .selector-bar {
@@ -1134,11 +1293,11 @@
     }
 
     .sel-btn {
-      background: var(--slate-100);
-      border: 1px solid var(--slate-300);
-      color: var(--slate-800);
+      background: rgba(6, 43, 51, 0.82);
+      border: 1px solid rgba(94, 234, 212, 0.26);
+      color: #e2e8f0;
       padding: 8px 13px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -1146,59 +1305,77 @@
       font-family: inherit;
     }
 
-    .sel-btn:hover { background: var(--blue-50); border-color: var(--blue-500); }
-    .sel-btn.active {
-      background: var(--blue-600);
-      color: var(--white);
-      border-color: var(--blue-600);
+    .sel-btn:hover {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: #5eead4;
+      color: #ffffff;
     }
 
-    /* Beam Type Cards */
+    .sel-btn.active {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #03151a;
+      border-color: #99f6e4;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.32);
+    }
+
+    /* Beam Type Catalog Cards */
     .beam-type-card {
-      background: var(--white);
-      border: 2px solid var(--slate-200);
+      background: rgba(4, 29, 36, 0.82);
+      border: 1px solid rgba(94, 234, 212, 0.24);
       border-radius: var(--radius-md);
       padding: 14px;
       cursor: pointer;
       transition: all 0.18s ease;
       text-align: left;
       font-family: inherit;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .beam-type-card:hover {
-      border-color: var(--blue-500);
+      border-color: #5eead4;
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+      background: rgba(10, 60, 71, 0.9);
     }
 
     .beam-type-card.active {
-      border-color: var(--blue-600);
-      background: var(--blue-50);
+      border-color: #5eead4;
+      background: rgba(20, 184, 166, 0.2);
+      box-shadow: 0 6px 20px rgba(20, 184, 166, 0.24);
     }
 
     .beam-type-card h4 {
       font-size: 14.5px;
       font-weight: 800;
-      color: var(--navy-900);
-      margin: 8px 0 4px;
+      color: #ffffff;
+      margin: 4px 0 0;
     }
 
     .beam-type-card .b-pill {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      background: var(--slate-200);
-      color: var(--slate-700);
+      background: rgba(6, 43, 51, 0.9);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      color: #99f6e4;
       padding: 2px 8px;
       border-radius: 999px;
     }
 
     .beam-type-card.active .b-pill {
-      background: var(--blue-600);
-      color: var(--white);
+      background: #14b8a6;
+      border-color: #99f6e4;
+      color: #03151a;
+      font-weight: 800;
     }
 
-    /* Interactive Beam/Load Builder Split */
+    /* Split Builder & Glossary */
     .split-main-side {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
@@ -1207,17 +1384,19 @@
     }
 
     .side-callout {
-      background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--white);
+      background: linear-gradient(160deg, rgba(3, 21, 26, 0.94) 0%, rgba(10, 60, 71, 0.88) 100%);
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      color: #ffffff;
       border-radius: var(--radius-md);
       padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .side-callout h3 {
-      font-size: 14px;
+      font-size: 13.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--amber-100);
+      color: #5eead4;
       margin-bottom: 10px;
     }
 
@@ -1232,22 +1411,22 @@
     .side-callout li {
       padding-left: 14px;
       position: relative;
-      color: var(--slate-100);
+      color: #e2e8f0;
     }
 
     .side-callout li::before {
       content: "•";
       position: absolute;
       left: 0;
-      color: var(--amber-500);
+      color: #5eead4;
       font-weight: 800;
     }
 
     /* Worked Examples */
     .example-box {
-      border: 1px solid var(--slate-300);
+      border: 1px solid rgba(94, 234, 212, 0.25);
       border-radius: var(--radius-md);
-      background: var(--slate-50);
+      background: rgba(4, 29, 36, 0.74);
       padding: 18px;
       margin-top: 12px;
     }
@@ -1262,8 +1441,9 @@
     }
 
     .example-tag {
-      background: var(--emerald-100);
-      color: var(--emerald-600);
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
       font-size: 11.5px;
       font-weight: 800;
       padding: 3px 10px;
@@ -1279,42 +1459,74 @@
     }
 
     .step-item {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
+      background: rgba(3, 21, 26, 0.84);
+      border: 1px solid rgba(94, 234, 212, 0.18);
+      border-radius: 10px;
       padding: 12px 14px;
+    }
+
+    .step-item p {
+      color: #e2e8f0;
     }
 
     .step-title {
       font-size: 13px;
       font-weight: 700;
-      color: var(--blue-600);
+      color: #5eead4;
       margin-bottom: 4px;
     }
 
     .alert-note {
-      background: var(--amber-100);
-      border-left: 4px solid var(--amber-500);
-      color: var(--slate-900);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-left: 4px solid #f59e0b;
+      color: #fef3c7;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13.5px;
       margin: 10px 0;
     }
 
+    .workspace-footer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: rgba(6, 43, 51, 0.82);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: var(--radius-md);
+      color: #99f6e4;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     @media (max-width: 1024px) {
-      .workspace-grid { grid-template-columns: 1fr; }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
       aside.left-outline {
         position: static;
         max-height: none;
       }
-      .split-main-side { grid-template-columns: 1fr; }
+      .split-main-side {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 820px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .section-hub-grid { grid-template-columns: 1fr; }
-      .container { padding: 14px; }
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .section-hub-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 14px;
+      }
     }
   </style>
 </head>
@@ -1343,6 +1555,7 @@
           id="welcomeSearchInput"
           class="welcome-search-input"
           placeholder="Search lessons, FEM, Macaulay..."
+          aria-label="Search lessons, formulas, and topics"
           oninput="filterWelcomeSearch(this.value)"
           onfocus="filterWelcomeSearch(this.value)"
         />
@@ -1359,7 +1572,7 @@
       <div class="welcome-eyebrow">CE 310 • BSCE 3B • Dancel A. Magistrado</div>
       <h1>Structural Theory — <span>Interactive Formula &amp; Analysis Compendium</span></h1>
       <p>
-        Dancel Magistrado's Final Project in Structural Theory. Explore an interactive Formula Builder for beam deflections, slopes, and fixed-end moments alongside structured notes, SVG diagrams, and worked problems covering determinacy, trusses, internal loadings, Double Integration, and the Area-Moment Method.
+        Dancel Magistrado's Final Project in Structural Theory. Explore an interactive Formula Builder for beam deflections, slopes, and fixed-end moments alongside structured notes, dark-stage SVG diagrams, and worked problems covering determinacy, trusses, internal loadings, Double Integration, and the Area-Moment Method.
       </p>
 
       <div class="welcome-cta-row">
@@ -1387,7 +1600,7 @@
         <span>6 Ready Modules</span>
       </div>
 
-      <div style="background:rgba(4,29,36,0.75); border:1px solid rgba(94,234,212,0.25); border-radius:12px; padding:14px; text-align:center;">
+      <div class="svg-stage" style="margin:0; padding:14px;">
         <svg width="100%" height="88" viewBox="0 0 360 88">
           <line x1="32" y1="46" x2="328" y2="46" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4,3"/>
           <path d="M 32 46 Q 180 82 328 46" fill="none" stroke="#5eead4" stroke-width="3"/>
@@ -1440,7 +1653,7 @@
      ========================================================================== -->
 <div id="compendiumApp" class="hidden">
 
-  <!-- PHONE-ONLY ONCE-PER-VISIT SCREEN ORIENTATION / VIEWPORT PROMPT -->
+  <!-- PHONE-ONLY ONCE-PER-VISIT MOBILE VIEWING PROMPT -->
   <div class="mobile-prompt-backdrop" id="mobilePromptModal" role="dialog" aria-modal="true" aria-labelledby="mobilePromptTitle">
     <div class="mobile-prompt-card">
       <div class="mobile-prompt-badge">Mobile Viewing Tip</div>
@@ -1457,7 +1670,7 @@
     <div class="topbar-inner">
       <div class="brand" onclick="showWelcomePage()" title="Return to Welcome Screen">
         <span class="brand-badge">CE 310 • FINAL PROJECT</span>
-        <span class="brand-badge" style="background:#064e3b; color:#a7f3d0; border:1px solid #34d399;">DANCEL A. MAGISTRADO • BSCE 3B</span>
+        <span class="brand-badge" style="background:rgba(20, 184, 166, 0.18); color:#5eead4; border:1px solid rgba(94, 234, 212, 0.45);">DANCEL A. MAGISTRADO • BSCE 3B</span>
         <div class="brand-sub">Hibbeler / Structural Analysis Compendium • Click for Home</div>
       </div>
 
@@ -1474,20 +1687,20 @@
       </div>
 
       <div class="nav-controls" id="viewControls">
-        <button class="btn-pill" onclick="showWelcomePage()">⌂ Home</button>
-        <button class="btn-pill active" id="btnHubMode" onclick="setMode('hub')">Lesson Hub</button>
-        <button class="btn-pill" id="btnFullMode" onclick="setMode('full')">Full Lesson View</button>
+        <button type="button" class="btn-pill" onclick="showWelcomePage()">⌂ Home</button>
+        <button type="button" class="btn-pill active" id="btnHubMode" onclick="setMode('hub')">Lesson Hub</button>
+        <button type="button" class="btn-pill" id="btnFullMode" onclick="setMode('full')">Full Lesson View</button>
       </div>
     </div>
 
     <div class="lesson-bar">
       <div class="lesson-bar-inner" id="lessonTabs">
-        <button class="lesson-tab builder-tab active" data-lesson="BUILDER" onclick="selectLesson('BUILDER')">Interactive Beam, Load &amp; Location Formula Builder</button>
-        <button class="lesson-tab" data-lesson="L2" onclick="selectLesson('L2')">Lesson 2: Determinacy &amp; Stability</button>
-        <button class="lesson-tab" data-lesson="L3" onclick="selectLesson('L3')">Lesson 3: Structural Trusses</button>
-        <button class="lesson-tab" data-lesson="L4" onclick="selectLesson('L4')">Lesson 4: Internal Loadings (N, V, M)</button>
-        <button class="lesson-tab" data-lesson="L5" onclick="selectLesson('L5')">Lesson 5: Double Integration &amp; Moment by Parts</button>
-        <button class="lesson-tab" data-lesson="L6" onclick="selectLesson('L6')">Lesson 6: Area-Moment &amp; Superposition</button>
+        <button type="button" class="lesson-tab builder-tab active" data-lesson="BUILDER" onclick="selectLesson('BUILDER')">Interactive Beam, Load &amp; Location Formula Builder</button>
+        <button type="button" class="lesson-tab" data-lesson="L2" onclick="selectLesson('L2')">Lesson 2: Determinacy &amp; Stability</button>
+        <button type="button" class="lesson-tab" data-lesson="L3" onclick="selectLesson('L3')">Lesson 3: Structural Trusses</button>
+        <button type="button" class="lesson-tab" data-lesson="L4" onclick="selectLesson('L4')">Lesson 4: Internal Loadings (N, V, M)</button>
+        <button type="button" class="lesson-tab" data-lesson="L5" onclick="selectLesson('L5')">Lesson 5: Double Integration &amp; Moment by Parts</button>
+        <button type="button" class="lesson-tab" data-lesson="L6" onclick="selectLesson('L6')">Lesson 6: Area-Moment &amp; Superposition</button>
       </div>
     </div>
   </header>
@@ -1510,17 +1723,17 @@
 
         <div class="sub-panel" style="margin-bottom:18px;">
           <div style="margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:700; color:var(--slate-600); text-transform:uppercase; margin-bottom:6px;">1. Select Beam Support Condition</div>
+            <div style="font-size:12px; font-weight:700; color:#5eead4; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">1. Select Beam Support Condition</div>
             <div class="selector-bar" id="builderBeamSel"></div>
           </div>
 
           <div style="margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:700; color:var(--slate-600); text-transform:uppercase; margin-bottom:6px;">2. Select Load Shape / Type</div>
+            <div style="font-size:12px; font-weight:700; color:#5eead4; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">2. Select Load Shape / Type</div>
             <div class="selector-bar" id="builderLoadSel"></div>
           </div>
 
           <div>
-            <div style="font-size:12px; font-weight:700; color:var(--slate-600); text-transform:uppercase; margin-bottom:6px;">3. Select Load Location / Distribution</div>
+            <div style="font-size:12px; font-weight:700; color:#5eead4; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">3. Select Load Location / Distribution</div>
             <div class="selector-bar" id="builderLocSel"></div>
           </div>
         </div>
@@ -1558,14 +1771,14 @@
       <div class="lesson-stream" id="lessonStream"></div>
     </div>
 
-    <footer style="margin-top:28px; padding:16px 20px; background:var(--white); border:1px solid var(--slate-200); border-radius:var(--radius-md); color:var(--slate-500); font-size:12.5px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <footer class="workspace-footer">
       <span>Code generated with AI assistance; all ideas, website structuring, and information organization were conceived and arranged by Dancel A. Magistrado.</span>
       <span>Dancel Magistrado's Final Project in Structural Theory</span>
     </footer>
   </main>
 
   <!-- ==========================================================================
-       HIDDEN LESSON CONTENT TEMPLATES
+       HIDDEN LESSON CONTENT TEMPLATES (DARK TEAL-GLASS STYLED)
        ========================================================================== -->
   <div id="lessonTemplates" class="hidden">
 
@@ -1601,16 +1814,16 @@
           <div class="grid-2">
             <div class="sub-panel">
               <h3>3 Rules of Structural Stability</h3>
-              <ol style="padding-left:18px; font-size:13.5px; color:var(--slate-700); display:flex; flex-direction:column; gap:8px;">
-                <li><strong>Minimum Reactions:</strong> A coplanar structure requires at least $r \ge 3$ independent support reactions (and a 3D space structure requires $r \ge 6$).</li>
-                <li><strong>Non-Parallel Reactions:</strong> Support reaction lines of action must <em>not</em> all be parallel (otherwise the structure translates freely perpendicular to the reactions).</li>
-                <li><strong>Non-Concurrent Reactions:</strong> Support reaction lines of action must <em>not</em> all intersect at a single common point (otherwise the structure rotates freely about that point).</li>
+              <ol style="padding-left:18px; font-size:13.5px; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
+                <li><strong style="color:#ffffff;">Minimum Reactions:</strong> A coplanar structure requires at least $r \ge 3$ independent support reactions (and a 3D space structure requires $r \ge 6$).</li>
+                <li><strong style="color:#ffffff;">Non-Parallel Reactions:</strong> Support reaction lines of action must <em>not</em> all be parallel (otherwise the structure translates freely perpendicular to the reactions).</li>
+                <li><strong style="color:#ffffff;">Non-Concurrent Reactions:</strong> Support reaction lines of action must <em>not</em> all intersect at a single common point (otherwise the structure rotates freely about that point).</li>
               </ol>
             </div>
 
             <div class="sub-panel">
               <h3>Internal Releases &amp; Equations of Condition ($e_c$)</h3>
-              <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">
                 Construction joints and internal releases introduce additional equilibrium equations ($e_c$):
               </p>
               <table class="data-table">
@@ -1618,7 +1831,7 @@
                   <tr><th>Internal Release</th><th>Condition</th><th>$e_c$ Value</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Internal Hinge / Pin</td><td>$\Sigma M_{	ext{hinge}} = 0$</td><td>$e_c = m - 1$ ($1$ for 2 bars)</td></tr>
+                  <tr><td>Internal Hinge / Pin</td><td>$\Sigma M_{\text{hinge}} = 0$</td><td>$e_c = m - 1$ ($1$ for 2 bars)</td></tr>
                   <tr><td>Internal Roller</td><td>$\Sigma M = 0,\; \Sigma F_{\parallel} = 0$</td><td>$e_c = 2$</td></tr>
                   <tr><td>Internal Slider / Link</td><td>$\Sigma F_{\perp} = 0$</td><td>$e_c = 1$</td></tr>
                 </tbody>
@@ -1628,7 +1841,7 @@
         </div>
 
         <div id="L2-secB-sub2" class="subsection-anchor" style="margin-bottom:22px;">
-          <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Planar vs. Space (3D) Determinacy Formulas</h3>
+          <h3 style="font-size:16px; color:#ffffff; margin-bottom:10px;">Planar vs. Space (3D) Determinacy Formulas</h3>
           <div class="grid-2">
             <div class="sub-panel">
               <h3>Coplanar (2D) Structures</h3>
@@ -1656,29 +1869,29 @@
           </div>
 
           <div class="alert-note">
-            <strong>Classification Interpretation:</strong> If $DI &lt; 0$, the structure is <strong>statically unstable</strong>. If $DI = 0$ (and stability rules hold), it is <strong>statically determinate</strong>. If $DI &gt; 0$, it is <strong>statically indeterminate to the $DI^{	ext{th}}$ degree</strong>.
+            <strong>Classification Interpretation:</strong> If $DI &lt; 0$, the structure is <strong>statically unstable</strong>. If $DI = 0$ (and stability rules hold), it is <strong>statically determinate</strong>. If $DI &gt; 0$, it is <strong>statically indeterminate to the $DI^{\text{th}}$ degree</strong>.
           </div>
         </div>
 
         <div id="L2-secB-sub3" class="subsection-anchor">
-          <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Quick Analysis Techniques ($r = 3n$, Closed Loops, Truss Decomposition)</h3>
+          <h3 style="font-size:16px; color:#ffffff; margin-bottom:10px;">Quick Analysis Techniques ($r = 3n$, Closed Loops, Truss Decomposition)</h3>
           <div class="grid-3">
             <div class="sub-panel">
               <h3>1. Rigid Body Cut ($r = 3n$)</h3>
-              <p style="font-size:13px; color:var(--slate-600);">
+              <p style="font-size:13px; color:#cbd5e1;">
                 When a compound beam or frame is separated at internal hinges into $n$ rigid sub-bodies, there are $3n$ available equilibrium equations. Compare total external + internal unknowns $r$ against $3n$: $DI = r - 3n$.
               </p>
             </div>
             <div class="sub-panel">
               <h3>2. Closed Loop / Tree Method</h3>
-              <p style="font-size:13px; color:var(--slate-600);">
-                For rigid frames without internal hinges, each closed structural loop introduces $3$ redundancies ($3L$), while each hinge inside a loop removes $1$ constraint: $DI = 3L - h + (r_{	ext{ext}} - 3)$.
+              <p style="font-size:13px; color:#cbd5e1;">
+                For rigid frames without internal hinges, each closed structural loop introduces $3$ redundancies ($3L$), while each hinge inside a loop removes $1$ constraint: $DI = 3L - h + (r_{\text{ext}} - 3)$.
               </p>
             </div>
             <div class="sub-panel">
               <h3>3. External vs. Internal Truss DI</h3>
-              <p style="font-size:13px; color:var(--slate-600);">
-                Separate $DI_{	ext{total}} = DI_{	ext{ext}} + DI_{	ext{int}}$, where $DI_{	ext{ext}} = r - 3$ (external reactions) and $DI_{	ext{int}} = b - (2j - 3)$ (redundant diagonal bars).
+              <p style="font-size:13px; color:#cbd5e1;">
+                Separate $DI_{\text{total}} = DI_{\text{ext}} + DI_{\text{int}}$, where $DI_{\text{ext}} = r - 3$ (external reactions) and $DI_{\text{int}} = b - (2j - 3)$ (redundant diagonal bars).
               </p>
             </div>
           </div>
@@ -1702,7 +1915,7 @@
           <div class="grid-3">
             <div class="sub-panel">
               <h3>1. Simple Truss</h3>
-              <p style="font-size:13px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">
                 Constructed by starting with a basic rigid triangle ($3$ bars, $3$ joints) and adding each new joint using $2$ non-collinear bars:
               </p>
               <div class="formula-box">
@@ -1712,10 +1925,10 @@
 
             <div class="sub-panel">
               <h3>2. Compound Truss</h3>
-              <p style="font-size:13px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">
                 Formed by connecting two or more simple trusses together using either:
               </p>
-              <ul style="padding-left:18px; font-size:13px; color:var(--slate-700);">
+              <ul style="padding-left:18px; font-size:13px; color:#cbd5e1;">
                 <li>One common pin and one non-concurrent link bar, or</li>
                 <li>Three non-parallel, non-concurrent connecting bars.</li>
               </ul>
@@ -1723,7 +1936,7 @@
 
             <div class="sub-panel">
               <h3>3. Complex Truss</h3>
-              <p style="font-size:13px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">
                 Satisfies $b + r = 2j$ globally, but cannot be classified as simple or compound because joints lack a 2-unknown starting node (requires Henneberg's method or matrix equilibrium).
               </p>
             </div>
@@ -1745,30 +1958,30 @@
           <div class="grid-2">
             <div class="sub-panel">
               <h3>Case 1: Two Non-Collinear Members at an Unloaded Joint</h3>
-              <p style="font-size:13.5px; color:var(--slate-700); margin-bottom:8px;">
-                If only <strong>two non-collinear members</strong> meet at a truss joint and <strong>no external load or support reaction</strong> acts at that joint, then <strong>both members are zero-force members</strong> ($F_1 = F_2 = 0$).
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">
+                If only <strong style="color:#ffffff;">two non-collinear members</strong> meet at a truss joint and <strong style="color:#ffffff;">no external load or support reaction</strong> acts at that joint, then <strong style="color:#5eead4;">both members are zero-force members</strong> ($F_1 = F_2 = 0$).
               </p>
               <div class="svg-stage">
                 <svg width="260" height="110" viewBox="0 0 260 110">
-                  <line x1="45" y1="85" x2="145" y2="85" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
-                  <line x1="145" y1="85" x2="210" y2="30" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
-                  <circle cx="145" cy="85" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
-                  <text x="155" y="92" font-size="11" font-weight="700" fill="#be123c">No Load → Both = 0</text>
+                  <line x1="45" y1="85" x2="145" y2="85" stroke="#fb7185" stroke-width="3" stroke-dasharray="5,3"/>
+                  <line x1="145" y1="85" x2="210" y2="30" stroke="#fb7185" stroke-width="3" stroke-dasharray="5,3"/>
+                  <circle cx="145" cy="85" r="5" fill="#062b33" stroke="#5eead4" stroke-width="2.2"/>
+                  <text x="155" y="96" font-size="11" font-weight="700" fill="#fda4af">No Load → Both = 0</text>
                 </svg>
               </div>
             </div>
 
             <div class="sub-panel">
               <h3>Case 2: Three Members at an Unloaded Joint (Two Collinear)</h3>
-              <p style="font-size:13.5px; color:var(--slate-700); margin-bottom:8px;">
-                If <strong>three members</strong> meet at a joint with <strong>no external load or reaction</strong>, and <strong>two of those members are collinear</strong>, then the <strong>third non-collinear member is a zero-force member</strong> ($F_3 = 0$), while the two collinear bars carry equal forces ($F_1 = F_2$).
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">
+                If <strong style="color:#ffffff;">three members</strong> meet at a joint with <strong style="color:#ffffff;">no external load or reaction</strong>, and <strong style="color:#ffffff;">two of those members are collinear</strong>, then the <strong style="color:#5eead4;">third non-collinear member is a zero-force member</strong> ($F_3 = 0$), while the two collinear bars carry equal forces ($F_1 = F_2$).
               </p>
               <div class="svg-stage">
                 <svg width="260" height="110" viewBox="0 0 260 110">
-                  <line x1="35" y1="75" x2="225" y2="75" stroke="#0f766e" stroke-width="3"/>
-                  <line x1="130" y1="75" x2="175" y2="25" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,3"/>
-                  <circle cx="130" cy="75" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
-                  <text x="182" y="42" font-size="11" font-weight="700" fill="#be123c">3rd Bar = 0</text>
+                  <line x1="35" y1="75" x2="225" y2="75" stroke="#5eead4" stroke-width="3"/>
+                  <line x1="130" y1="75" x2="175" y2="25" stroke="#fb7185" stroke-width="3" stroke-dasharray="5,3"/>
+                  <circle cx="130" cy="75" r="5" fill="#062b33" stroke="#5eead4" stroke-width="2.2"/>
+                  <text x="180" y="42" font-size="11" font-weight="700" fill="#fda4af">3rd Bar = 0</text>
                 </svg>
               </div>
             </div>
@@ -1793,51 +2006,51 @@
           <div class="grid-2" style="margin-bottom:18px;">
             <div class="svg-stage">
               <svg width="360" height="150" viewBox="0 0 360 150">
-                <rect x="25" y="55" width="110" height="36" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-                <line x1="135" y1="73" x2="170" y2="73" stroke="#0f172a" stroke-width="2.2"/>
-                <polygon points="170,73 162,69 162,77" fill="#0f172a"/>
-                <text x="166" y="65" font-size="12" font-weight="700" fill="#0f172a">+N</text>
+                <rect x="25" y="55" width="110" height="36" fill="rgba(20, 184, 166, 0.2)" stroke="#5eead4" stroke-width="2"/>
+                <line x1="135" y1="73" x2="170" y2="73" stroke="#e2e8f0" stroke-width="2.2"/>
+                <polygon points="170,73 162,69 162,77" fill="#f8fafc"/>
+                <text x="166" y="65" font-size="12" font-weight="700" fill="#f8fafc">+N</text>
 
-                <line x1="145" y1="73" x2="145" y2="112" stroke="#e11d48" stroke-width="2.2"/>
-                <polygon points="145,112 141,104 149,104" fill="#e11d48"/>
-                <text x="152" y="114" font-size="12" font-weight="700" fill="#e11d48">+V</text>
+                <line x1="145" y1="73" x2="145" y2="112" stroke="#fb7185" stroke-width="2.2"/>
+                <polygon points="145,112 141,104 149,104" fill="#fb7185"/>
+                <text x="152" y="114" font-size="12" font-weight="700" fill="#fda4af">+V</text>
 
-                <path d="M 122 102 A 22 22 0 0 0 122 44" fill="none" stroke="#0f766e" stroke-width="2.2"/>
-                <polygon points="122,44 127,51 118,51" fill="#0f766e"/>
-                <text x="102" y="42" font-size="12" font-weight="700" fill="#0f766e">+M</text>
+                <path d="M 122 102 A 22 22 0 0 0 122 44" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+                <polygon points="122,44 127,51 118,51" fill="#5eead4"/>
+                <text x="102" y="42" font-size="12" font-weight="700" fill="#5eead4">+M</text>
 
-                <rect x="225" y="55" width="110" height="36" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-                <line x1="225" y1="73" x2="190" y2="73" stroke="#0f172a" stroke-width="2.2"/>
-                <polygon points="190,73 198,69 198,77" fill="#0f172a"/>
-                <text x="184" y="65" font-size="12" font-weight="700" fill="#0f172a">+N</text>
+                <rect x="225" y="55" width="110" height="36" fill="rgba(20, 184, 166, 0.2)" stroke="#5eead4" stroke-width="2"/>
+                <line x1="225" y1="73" x2="190" y2="73" stroke="#e2e8f0" stroke-width="2.2"/>
+                <polygon points="190,73 198,69 198,77" fill="#f8fafc"/>
+                <text x="184" y="65" font-size="12" font-weight="700" fill="#f8fafc">+N</text>
 
-                <line x1="215" y1="73" x2="215" y2="34" stroke="#e11d48" stroke-width="2.2"/>
-                <polygon points="215,34 211,42 219,42" fill="#e11d48"/>
-                <text x="195" y="38" font-size="12" font-weight="700" fill="#e11d48">+V</text>
+                <line x1="215" y1="73" x2="215" y2="34" stroke="#fb7185" stroke-width="2.2"/>
+                <polygon points="215,34 211,42 219,42" fill="#fb7185"/>
+                <text x="195" y="38" font-size="12" font-weight="700" fill="#fda4af">+V</text>
 
-                <path d="M 238 102 A 22 22 0 0 1 238 44" fill="none" stroke="#0f766e" stroke-width="2.2"/>
-                <polygon points="238,44 233,51 242,51" fill="#0f766e"/>
-                <text x="242" y="42" font-size="12" font-weight="700" fill="#0f766e">+M</text>
+                <path d="M 238 102 A 22 22 0 0 1 238 44" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+                <polygon points="238,44 233,51 242,51" fill="#5eead4"/>
+                <text x="242" y="42" font-size="12" font-weight="700" fill="#5eead4">+M</text>
               </svg>
               <div class="svg-caption">Positive Sign Convention: $+N$ causes tension, $+V$ rotates segment clockwise, $+M$ bends beam concave upward (smiling).</div>
             </div>
 
             <div class="svg-stage">
               <svg width="360" height="150" viewBox="0 0 360 150">
-                <rect x="35" y="55" width="290" height="10" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
-                <polygon points="35,65 27,78 43,78" fill="#1e293b"/>
-                <circle cx="325" cy="71" r="6" fill="#1e293b"/>
-                <rect x="35" y="25" width="100" height="18" fill="rgba(15,118,110,0.12)" stroke="#0f766e" stroke-width="1.5"/>
-                <text x="85" y="20" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">w</text>
-                <line x1="215" y1="18" x2="215" y2="53" stroke="#e11d48" stroke-width="2.5"/>
-                <polygon points="215,55 210,46 220,46" fill="#e11d48"/>
-                <text x="223" y="28" font-size="12" font-weight="700" fill="#e11d48">P</text>
-                <line x1="35" y1="88" x2="95" y2="88" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="65" y="100" font-size="11" font-weight="700" text-anchor="middle">x₁</text>
-                <line x1="35" y1="108" x2="175" y2="108" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="105" y="120" font-size="11" font-weight="700" text-anchor="middle">x₂</text>
-                <line x1="35" y1="128" x2="275" y2="128" stroke="#0f172a" stroke-width="1.3"/>
-                <text x="155" y="140" font-size="11" font-weight="700" text-anchor="middle">x₃</text>
+                <rect x="35" y="55" width="290" height="10" fill="rgba(226, 232, 240, 0.35)" stroke="#cbd5e1" stroke-width="1.5"/>
+                <polygon points="35,65 27,78 43,78" fill="#5eead4"/>
+                <circle cx="325" cy="71" r="6" fill="#5eead4"/>
+                <rect x="35" y="25" width="100" height="18" fill="rgba(20, 184, 166, 0.2)" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="85" y="20" font-size="11" font-weight="700" fill="#5eead4" text-anchor="middle">w</text>
+                <line x1="215" y1="18" x2="215" y2="53" stroke="#fb7185" stroke-width="2.5"/>
+                <polygon points="215,55 210,46 220,46" fill="#fb7185"/>
+                <text x="223" y="28" font-size="12" font-weight="700" fill="#fda4af">P</text>
+                <line x1="35" y1="88" x2="95" y2="88" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="65" y="100" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">x₁</text>
+                <line x1="35" y1="108" x2="175" y2="108" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="105" y="120" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">x₂</text>
+                <line x1="35" y1="128" x2="275" y2="128" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="155" y="140" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">x₃</text>
               </svg>
               <div class="svg-caption">Separate $x$-coordinate regions must extend between discontinuities (concentrated loads, couples, or load starts/ends).</div>
             </div>
@@ -1849,7 +2062,7 @@
               <div class="formula-box">
                 $$\frac{dV}{dx} = w \quad \Longrightarrow \quad \Delta V = \int w\,dx$$
               </div>
-              <p style="font-size:13px; color:var(--slate-600);">Slope of the shear diagram equals the distributed load intensity $w$. A downward point load $P$ causes $V$ to jump downward by $P$.</p>
+              <p style="font-size:13px; color:#cbd5e1;">Slope of the shear diagram equals the distributed load intensity $w$. A downward point load $P$ causes $V$ to jump downward by $P$.</p>
             </div>
 
             <div class="sub-panel">
@@ -1857,7 +2070,7 @@
               <div class="formula-box">
                 $$\frac{dM}{dx} = V \quad \Longrightarrow \quad \Delta M = \int V\,dx$$
               </div>
-              <p style="font-size:13px; color:var(--slate-600);">Slope of the moment diagram equals the shear $V$. Points where $V = 0$ locate local maximum/minimum bending moments. A CCW couple $M'$ jumps $M$ downward.</p>
+              <p style="font-size:13px; color:#cbd5e1;">Slope of the moment diagram equals the shear $V$. Points where $V = 0$ locate local maximum/minimum bending moments. A CCW couple $M'$ jumps $M$ downward.</p>
             </div>
 
             <div class="sub-panel">
@@ -1865,7 +2078,7 @@
               <div class="formula-box">
                 $$M_{\text{resultant}}(x) = \sum M_i(x)$$
               </div>
-              <p style="font-size:13px; color:var(--slate-600);">Complex moment diagrams can be decomposed into simpler geometric shapes for each individual load and summed algebraically.</p>
+              <p style="font-size:13px; color:#cbd5e1;">Complex moment diagrams can be decomposed into simpler geometric shapes for each individual load and summed algebraically.</p>
             </div>
           </div>
         </div>
@@ -1885,7 +2098,7 @@
         </div>
 
         <div id="L5-secA-sub1" class="subsection-anchor" style="margin-bottom:22px;">
-          <h3 style="font-size:16px; color:var(--navy-900); margin-bottom:10px;">Derivation from Flexure &amp; Calculus</h3>
+          <h3 style="font-size:16px; color:#ffffff; margin-bottom:10px;">Derivation from Flexure &amp; Calculus</h3>
           <div class="grid-3">
             <div class="sub-panel">
               <h3>Step 1: Flexure &amp; Exact Curvature</h3>
@@ -1901,7 +2114,7 @@
 
             <div class="sub-panel">
               <h3>Step 2: Small-Slope Approximation</h3>
-              <p style="font-size:13px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">
                 For engineering beams, slope $y'$ is very small, so $(y')^2 \to 0$:
               </p>
               <div class="formula-box">
@@ -1931,14 +2144,14 @@
           <div class="split-main-side">
             <div class="sub-panel">
               <h3>Macaulay's Singularity Function $\langle x - a \rangle^n$</h3>
-              <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:10px;">
-                Macaulay brackets allow a single continuous moment equation to represent discontinuous loads across the entire span. Whenever the expression inside $\langle x - a \rangle$ evaluates to negative ($x &lt; a$), the entire bracketed term turns to <strong>zero</strong> and is ignored.
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:10px;">
+                Macaulay brackets allow a single continuous moment equation to represent discontinuous loads across the entire span. Whenever the expression inside $\langle x - a \rangle$ evaluates to negative ($x &lt; a$), the entire bracketed term turns to <strong style="color:#5eead4;">zero</strong> and is ignored.
               </p>
               <div class="formula-box">
                 $$\langle x - a \rangle^n = \begin{cases} 0 &amp; \text{when } x &lt; a \\ (x - a)^n &amp; \text{when } x \ge a \end{cases}$$
               </div>
-              <p style="font-size:13px; color:var(--slate-600); margin-top:8px;">
-                <strong>Quick Example:</strong> If a point load $P$ acts at $a = 4\text{ m}$, its moment term $-P\langle x - 4 \rangle^1$ equals $0$ at $x = 2\text{ m}$ (since $2 - 4 &lt; 0$), and equals $-P(6 - 4) = -2P$ at $x = 6\text{ m}$. Note also that a concentrated moment $M_0$ at $x = a$ is written as $M_0 \langle x - a \rangle^0$ so it integrates properly into $M_0 \langle x - a \rangle^1$.
+              <p style="font-size:13px; color:#cbd5e1; margin-top:8px;">
+                <strong style="color:#ffffff;">Quick Example:</strong> If a point load $P$ acts at $a = 4\text{ m}$, its moment term $-P\langle x - 4 \rangle^1$ equals $0$ at $x = 2\text{ m}$ (since $2 - 4 &lt; 0$), and equals $-P(6 - 4) = -2P$ at $x = 6\text{ m}$. Note also that a concentrated moment $M_0$ at $x = a$ is written as $M_0 \langle x - a \rangle^0$ so it integrates properly into $M_0 \langle x - a \rangle^1$.
               </p>
             </div>
 
@@ -1959,30 +2172,30 @@
             <div class="example-header">
               <div>
                 <span class="example-tag">Worked Example • Situation 1</span>
-                <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">12-m Overhanging Beam with UDL, Concentrated Moment &amp; Tip Load</h3>
+                <h3 style="font-size:17px; color:#ffffff; margin-top:6px;">12-m Overhanging Beam with UDL, Concentrated Moment &amp; Tip Load</h3>
               </div>
               <span class="chip-badge">$E = 200\text{ GPa},\; I = 500 \times 10^6\text{ mm}^4$</span>
             </div>
 
             <div class="svg-stage">
               <svg width="560" height="135" viewBox="0 0 560 135">
-                <rect x="50" y="65" width="440" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
-                <polygon points="50,75 41,90 59,90" fill="#1e293b"/>
-                <text x="50" y="104" font-size="11" font-weight="700" text-anchor="middle">A (R_A=415 kN)</text>
-                <circle cx="343" cy="81" r="6" fill="#1e293b"/>
-                <text x="343" y="104" font-size="11" font-weight="700" text-anchor="middle">C (R_C=985 kN)</text>
-                <rect x="50" y="36" width="147" height="22" fill="rgba(15,118,110,0.14)" stroke="#0f766e" stroke-width="1.5"/>
-                <text x="123" y="29" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">250 kN/m (4 m)</text>
-                <path d="M 256 54 A 16 16 0 1 1 284 54" fill="none" stroke="#047857" stroke-width="2.4"/>
-                <polygon points="284,54 278,48 286,46" fill="#047857"/>
-                <text x="270" y="29" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">1080 kN·m (CW)</text>
-                <line x1="490" y1="26" x2="490" y2="63" stroke="#e11d48" stroke-width="2.5"/>
-                <polygon points="490,65 485,56 495,56" fill="#e11d48"/>
-                <text x="490" y="20" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">400 kN</text>
-                <text x="123" y="124" font-size="10.5" fill="#475569" text-anchor="middle">4 m</text>
-                <text x="233" y="124" font-size="10.5" fill="#475569" text-anchor="middle">2 m</text>
-                <text x="306" y="124" font-size="10.5" fill="#475569" text-anchor="middle">2 m</text>
-                <text x="416" y="124" font-size="10.5" fill="#475569" text-anchor="middle">4 m</text>
+                <rect x="50" y="65" width="440" height="10" fill="rgba(226, 232, 240, 0.28)" stroke="#e2e8f0" stroke-width="1.8"/>
+                <polygon points="50,75 41,90 59,90" fill="#5eead4"/>
+                <text x="50" y="104" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">A (R_A=415 kN)</text>
+                <circle cx="343" cy="81" r="6" fill="#5eead4"/>
+                <text x="343" y="104" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">C (R_C=985 kN)</text>
+                <rect x="50" y="36" width="147" height="22" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="123" y="29" font-size="11" font-weight="700" fill="#5eead4" text-anchor="middle">250 kN/m (4 m)</text>
+                <path d="M 256 54 A 16 16 0 1 1 284 54" fill="none" stroke="#34d399" stroke-width="2.4"/>
+                <polygon points="284,54 278,48 286,46" fill="#34d399"/>
+                <text x="270" y="29" font-size="11" font-weight="700" fill="#6ee7b7" text-anchor="middle">1080 kN·m (CW)</text>
+                <line x1="490" y1="26" x2="490" y2="63" stroke="#fb7185" stroke-width="2.5"/>
+                <polygon points="490,65 485,56 495,56" fill="#fb7185"/>
+                <text x="490" y="20" font-size="11" font-weight="700" fill="#fda4af" text-anchor="middle">400 kN</text>
+                <text x="123" y="124" font-size="10.5" fill="#94a3b8" text-anchor="middle">4 m</text>
+                <text x="233" y="124" font-size="10.5" fill="#94a3b8" text-anchor="middle">2 m</text>
+                <text x="306" y="124" font-size="10.5" fill="#94a3b8" text-anchor="middle">2 m</text>
+                <text x="416" y="124" font-size="10.5" fill="#94a3b8" text-anchor="middle">4 m</text>
               </svg>
             </div>
 
@@ -2022,10 +2235,10 @@
               <div class="step-item">
                 <div class="step-title">Step 4: Final Answers</div>
                 <p style="font-size:13.5px;">
-                  <strong>1. Slope at Left Support ($x = 0$):</strong> $\theta_A = \frac{C_1}{EI} = \frac{303.33}{100,000} = +0.00303\text{ rad}$ (counterclockwise).<br>
-                  <strong>2. Deflection at Concentrated Moment ($x = 6\text{ m}$):</strong>
+                  <strong style="color:#ffffff;">1. Slope at Left Support ($x = 0$):</strong> $\theta_A = \frac{C_1}{EI} = \frac{303.33}{100,000} = +0.00303\text{ rad}$ (counterclockwise).<br>
+                  <strong style="color:#ffffff;">2. Deflection at Concentrated Moment ($x = 6\text{ m}$):</strong>
                   $$y(6) = \frac{14940 - 13500 + 166.67 + 1820}{100,000} = +0.0343\text{ m} = 34.27\text{ mm (upward)}$$<br>
-                  <strong>3. Maximum Deflection Between Supports:</strong> Occurs at $x = 6.00\text{ m}$ ($6.00\text{ m}$ from the right end), with $\delta_{\max,\text{span}} = 34.27\text{ mm}$.
+                  <strong style="color:#ffffff;">3. Maximum Deflection Between Supports:</strong> Occurs at $x = 6.00\text{ m}$ ($6.00\text{ m}$ from the right end), with $\delta_{\max,\text{span}} = 34.27\text{ mm}$.
                 </p>
               </div>
             </div>
@@ -2046,7 +2259,7 @@
         <div id="L5-secB-sub1" class="subsection-anchor">
           <div class="sub-panel" style="margin-bottom:16px;">
             <h3>Basic Principles &amp; Standard Geometric Shapes</h3>
-            <ol style="padding-left:20px; font-size:13.5px; color:var(--slate-700); margin-bottom:14px; display:flex; flex-direction:column; gap:6px;">
+            <ol style="padding-left:20px; font-size:13.5px; color:#cbd5e1; margin-bottom:14px; display:flex; flex-direction:column; gap:6px;">
               <li>The resultant bending moment at any section caused by any load system is the algebraic sum of the bending moments at that section caused by each load acting separately.</li>
               <li>The moment effect of any single specified loading is always a power curve of the general equation $y = k x^n$.</li>
             </ol>
@@ -2079,32 +2292,32 @@
             <div class="example-header">
               <div>
                 <span class="example-tag">Worked Example • Situation 3</span>
-                <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">Cantilever Beam Fixed at A with Point Load at B and Couple at C</h3>
+                <h3 style="font-size:17px; color:#ffffff; margin-top:6px;">Cantilever Beam Fixed at A with Point Load at B and Couple at C</h3>
               </div>
               <span class="chip-badge">Fixed at Left ($A$), Free at Right ($C$)</span>
             </div>
 
             <div class="svg-stage">
               <svg width="540" height="270" viewBox="0 0 540 270">
-                <rect x="65" y="15" width="12" height="55" fill="#64748b"/>
-                <line x1="77" y1="42" x2="460" y2="42" stroke="#0f172a" stroke-width="5"/>
-                <text x="86" y="34" font-size="11" font-weight="700">A</text>
-                <line x1="268" y1="10" x2="268" y2="39" stroke="#e11d48" stroke-width="2.5"/>
-                <polygon points="268,41 263,32 273,32" fill="#e11d48"/>
-                <text x="275" y="22" font-size="11" font-weight="700" fill="#e11d48">55 kN (B)</text>
-                <path d="M 472 28 A 15 15 0 1 0 472 56" fill="none" stroke="#0f766e" stroke-width="2.4"/>
-                <polygon points="472,28 466,34 474,36" fill="#0f766e"/>
-                <text x="448" y="20" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">95 kN·m (CCW at C)</text>
-                <text x="172" y="58" font-size="10.5" fill="#475569" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
-                <text x="364" y="58" font-size="10.5" fill="#475569" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
+                <rect x="65" y="15" width="12" height="55" fill="rgba(153, 246, 228, 0.35)"/>
+                <line x1="77" y1="42" x2="460" y2="42" stroke="#e2e8f0" stroke-width="5"/>
+                <text x="86" y="34" font-size="11" font-weight="700" fill="#f8fafc">A</text>
+                <line x1="268" y1="10" x2="268" y2="39" stroke="#fb7185" stroke-width="2.5"/>
+                <polygon points="268,41 263,32 273,32" fill="#fb7185"/>
+                <text x="275" y="22" font-size="11" font-weight="700" fill="#fda4af">55 kN (B)</text>
+                <path d="M 472 28 A 15 15 0 1 0 472 56" fill="none" stroke="#5eead4" stroke-width="2.4"/>
+                <polygon points="472,28 466,34 474,36" fill="#5eead4"/>
+                <text x="448" y="20" font-size="11" font-weight="700" fill="#5eead4" text-anchor="middle">95 kN·m (CCW at C)</text>
+                <text x="172" y="58" font-size="10.5" fill="#94a3b8" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
+                <text x="364" y="58" font-size="10.5" fill="#94a3b8" text-anchor="middle">3.0 m (1.5m + 1.5m)</text>
 
-                <line x1="77" y1="135" x2="460" y2="135" stroke="#334155" stroke-width="1.5"/>
-                <rect x="77" y="92" width="383" height="43" fill="rgba(15,118,110,0.16)" stroke="#0f766e" stroke-width="2"/>
-                <text x="268" y="118" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Part 1 (0° Rectangle): +95 kN·m across 6.0 m</text>
+                <line x1="77" y1="135" x2="460" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="77" y="92" width="383" height="43" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2"/>
+                <text x="268" y="118" font-size="11.5" font-weight="700" fill="#5eead4" text-anchor="middle">Part 1 (0° Rectangle): +95 kN·m across 6.0 m</text>
 
-                <line x1="77" y1="175" x2="460" y2="175" stroke="#334155" stroke-width="1.5"/>
-                <polygon points="77,175 268,175 77,248" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2"/>
-                <text x="84" y="258" font-size="11.5" font-weight="700" fill="#be123c">-165 kN·m (1° Triangle, b = 3.0 m)</text>
+                <line x1="77" y1="175" x2="460" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+                <polygon points="77,175 268,175 77,248" fill="rgba(251, 113, 133, 0.22)" stroke="#fb7185" stroke-width="2"/>
+                <text x="84" y="258" font-size="11.5" font-weight="700" fill="#fda4af">-165 kN·m (1° Triangle, b = 3.0 m)</text>
               </svg>
               <div class="svg-caption">Moment Diagram by Parts fixed at A: Part 1 (+95 kN·m rectangle) and Part 2 (-165 kN·m triangle).</div>
             </div>
@@ -2113,9 +2326,9 @@
               <div class="step-item">
                 <div class="step-title">Decomposed Moment Parts (Fixed at Left End A)</div>
                 <p style="font-size:13.5px;">
-                  1. <strong>Effect of $95\text{ kN}\cdot\text{m}$ CCW Couple at Free End $C$:</strong> Produces a constant sagging (positive) bending moment across the entire $6.0\text{ m}$ length: $M_1 = +95\text{ kN}\cdot\text{m}$ ($0^\circ$ rectangle, $\text{Area}_1 = 6.0 \times 95 = +570\text{ kN}\cdot\text{m}^2$, centroid at $3.0\text{ m}$ from $A$).<br>
-                  2. <strong>Effect of $55\text{ kN}$ Downward Load at Midspan $B$ ($3.0\text{ m}$ from $A$):</strong> Produces a negative (hogging) linear triangle from $x = 0$ to $x = 3.0\text{ m}$ with peak at $A$: $M_2 = -55(3.0) = -165\text{ kN}\cdot\text{m}$ ($1^\circ$ triangle, $\text{Area}_2 = \frac{1}{2}(3.0)(-165) = -247.5\text{ kN}\cdot\text{m}^2$, centroid at $\frac{1}{3}(3.0) = 1.0\text{ m}$ from $A$).<br>
-                  3. <strong>Net Support Moment at $A$:</strong> $M_A = +95 - 165 = -70\text{ kN}\cdot\text{m}$ (counterclockwise resisting wall moment).
+                  1. <strong style="color:#ffffff;">Effect of $95\text{ kN}\cdot\text{m}$ CCW Couple at Free End $C$:</strong> Produces a constant sagging (positive) bending moment across the entire $6.0\text{ m}$ length: $M_1 = +95\text{ kN}\cdot\text{m}$ ($0^\circ$ rectangle, $\text{Area}_1 = 6.0 \times 95 = +570\text{ kN}\cdot\text{m}^2$, centroid at $3.0\text{ m}$ from $A$).<br>
+                  2. <strong style="color:#ffffff;">Effect of $55\text{ kN}$ Downward Load at Midspan $B$ ($3.0\text{ m}$ from $A$):</strong> Produces a negative (hogging) linear triangle from $x = 0$ to $x = 3.0\text{ m}$ with peak at $A$: $M_2 = -55(3.0) = -165\text{ kN}\cdot\text{m}$ ($1^\circ$ triangle, $\text{Area}_2 = \frac{1}{2}(3.0)(-165) = -247.5\text{ kN}\cdot\text{m}^2$, centroid at $\frac{1}{3}(3.0) = 1.0\text{ m}$ from $A$).<br>
+                  3. <strong style="color:#ffffff;">Net Support Moment at $A$:</strong> $M_A = +95 - 165 = -70\text{ kN}\cdot\text{m}$ (counterclockwise resisting wall moment).
                 </p>
               </div>
             </div>
@@ -2140,7 +2353,7 @@
           <div class="grid-2" style="margin-bottom:16px;">
             <div class="sub-panel">
               <h3>Theorem 1 — Change in Slope ($\theta_{B/A}$)</h3>
-              <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:8px;">
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">
                 The change in slope between tangents drawn to the elastic curve at any two points $A$ and $B$ equals $1/EI$ times the area of the moment diagram between $A$ and $B$:
               </p>
               <div class="formula-box">
@@ -2150,8 +2363,8 @@
 
             <div class="sub-panel">
               <h3>Theorem 2 — Tangential Deviation ($t_{B/A}$)</h3>
-              <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:8px;">
-                The vertical deviation of point $B$ on the elastic curve relative to the tangent drawn at $A$ equals $1/EI$ times the moment of area of the $M$ diagram between $A$ and $B$ taken <strong>about $B$</strong>:
+              <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:8px;">
+                The vertical deviation of point $B$ on the elastic curve relative to the tangent drawn at $A$ equals $1/EI$ times the moment of area of the $M$ diagram between $A$ and $B$ taken <strong style="color:#5eead4;">about $B$</strong>:
               </p>
               <div class="formula-box">
                 $$t_{B/A} = \frac{1}{EI}\left(\text{Area}_M\right)_{A \to B} \cdot \bar{x}_B \qquad \left(t_{A/B} \neq t_{B/A}\right)$$
@@ -2161,57 +2374,57 @@
 
           <div class="svg-stage" style="padding:18px;">
             <svg width="680" height="275" viewBox="0 0 680 275">
-              <line x1="70" y1="48" x2="610" y2="48" stroke="#0f172a" stroke-width="2.5"/>
-              <text x="616" y="52" font-size="11.5" font-weight="700" fill="#0f172a">Neutral Axis</text>
+              <line x1="70" y1="48" x2="610" y2="48" stroke="#e2e8f0" stroke-width="2.5"/>
+              <text x="616" y="52" font-size="11.5" font-weight="700" fill="#f8fafc">Neutral Axis</text>
 
-              <polygon points="70,48 61,62 79,62" fill="#1e293b"/>
-              <text x="54" y="42" font-size="13" font-weight="800" fill="#0f172a">A</text>
-              <text x="52" y="78" font-size="11.5" font-weight="700" fill="#334155">R_A</text>
+              <polygon points="70,48 61,62 79,62" fill="#5eead4"/>
+              <text x="54" y="42" font-size="13" font-weight="800" fill="#f8fafc">A</text>
+              <text x="52" y="78" font-size="11.5" font-weight="700" fill="#94a3b8">R_A</text>
 
-              <circle cx="610" cy="54" r="6" fill="#1e293b"/>
-              <text x="615" y="38" font-size="13" font-weight="800" fill="#0f172a">B</text>
-              <text x="614" y="78" font-size="11.5" font-weight="700" fill="#334155">R_B</text>
+              <circle cx="610" cy="54" r="6" fill="#5eead4"/>
+              <text x="615" y="38" font-size="13" font-weight="800" fill="#f8fafc">B</text>
+              <text x="614" y="78" font-size="11.5" font-weight="700" fill="#94a3b8">R_B</text>
 
-              <path d="M 70 48 Q 340 165 610 48" fill="none" stroke="#0f766e" stroke-width="3"/>
-              <text x="340" y="122" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">Elastic Curve</text>
+              <path d="M 70 48 Q 340 165 610 48" fill="none" stroke="#5eead4" stroke-width="3"/>
+              <text x="340" y="122" font-size="12" font-weight="700" fill="#5eead4" text-anchor="middle">Elastic Curve</text>
 
-              <circle cx="290" cy="102" r="4.5" fill="#e11d48"/>
-              <text x="282" y="94" font-size="12" font-weight="800" fill="#be123c">C</text>
+              <circle cx="290" cy="102" r="4.5" fill="#fb7185"/>
+              <text x="282" y="94" font-size="12" font-weight="800" fill="#fda4af">C</text>
 
-              <line x1="70" y1="48" x2="610" y2="235" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4"/>
-              <text x="505" y="218" font-size="11" font-weight="700" fill="#047857" transform="rotate(19 505,218)">Tangent through A</text>
+              <line x1="70" y1="48" x2="610" y2="235" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="505" y="218" font-size="11" font-weight="700" fill="#6ee7b7" transform="rotate(19 505,218)">Tangent through A</text>
 
-              <line x1="610" y1="48" x2="70" y2="235" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4"/>
-              <text x="125" y="226" font-size="11" font-weight="700" fill="#b45309" transform="rotate(-19 125,226)">Tangent through B</text>
+              <line x1="610" y1="48" x2="70" y2="235" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="125" y="226" font-size="11" font-weight="700" fill="#fcd34d" transform="rotate(-19 125,226)">Tangent through B</text>
 
-              <path d="M 125 48 A 55 55 0 0 1 122 66" fill="none" stroke="#047857" stroke-width="1.8"/>
-              <text x="132" y="64" font-size="11.5" font-weight="700" fill="#047857">θ_A</text>
+              <path d="M 125 48 A 55 55 0 0 1 122 66" fill="none" stroke="#34d399" stroke-width="1.8"/>
+              <text x="132" y="64" font-size="11.5" font-weight="700" fill="#6ee7b7">θ_A</text>
 
-              <path d="M 555 48 A 55 55 0 0 0 558 66" fill="none" stroke="#b45309" stroke-width="1.8"/>
-              <text x="530" y="64" font-size="11.5" font-weight="700" fill="#b45309">θ_B</text>
+              <path d="M 555 48 A 55 55 0 0 0 558 66" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="530" y="64" font-size="11.5" font-weight="700" fill="#fcd34d">θ_B</text>
 
-              <path d="M 315 150 A 35 35 0 0 0 365 150" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
-              <text x="340" y="168" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="middle">θ_AB</text>
+              <path d="M 315 150 A 35 35 0 0 0 365 150" fill="none" stroke="#c084fc" stroke-width="1.8"/>
+              <text x="340" y="168" font-size="11.5" font-weight="700" fill="#d8b4fe" text-anchor="middle">θ_AB</text>
 
-              <line x1="290" y1="48" x2="290" y2="102" stroke="#e11d48" stroke-width="2"/>
-              <text x="296" y="78" font-size="11.5" font-weight="700" fill="#be123c">δ_C</text>
+              <line x1="290" y1="48" x2="290" y2="102" stroke="#fb7185" stroke-width="2"/>
+              <text x="296" y="78" font-size="11.5" font-weight="700" fill="#fda4af">δ_C</text>
 
-              <line x1="290" y1="102" x2="290" y2="124" stroke="#047857" stroke-width="2"/>
-              <text x="296" y="117" font-size="11.5" font-weight="700" fill="#047857">t_{C/A}</text>
+              <line x1="290" y1="102" x2="290" y2="124" stroke="#34d399" stroke-width="2"/>
+              <text x="296" y="117" font-size="11.5" font-weight="700" fill="#6ee7b7">t_{C/A}</text>
 
-              <line x1="274" y1="102" x2="274" y2="164" stroke="#b45309" stroke-width="1.8"/>
-              <text x="236" y="140" font-size="11.5" font-weight="700" fill="#b45309">t_{C/B}</text>
+              <line x1="274" y1="102" x2="274" y2="164" stroke="#fbbf24" stroke-width="1.8"/>
+              <text x="236" y="140" font-size="11.5" font-weight="700" fill="#fcd34d">t_{C/B}</text>
 
-              <line x1="610" y1="48" x2="610" y2="235" stroke="#047857" stroke-width="2"/>
-              <text x="616" y="150" font-size="12" font-weight="700" fill="#047857">t_{B/A}</text>
+              <line x1="610" y1="48" x2="610" y2="235" stroke="#34d399" stroke-width="2"/>
+              <text x="616" y="150" font-size="12" font-weight="700" fill="#6ee7b7">t_{B/A}</text>
 
-              <line x1="70" y1="48" x2="70" y2="235" stroke="#b45309" stroke-width="2"/>
-              <text x="28" y="150" font-size="12" font-weight="700" fill="#b45309">t_{A/B}</text>
+              <line x1="70" y1="48" x2="70" y2="235" stroke="#fbbf24" stroke-width="2"/>
+              <text x="28" y="150" font-size="12" font-weight="700" fill="#fcd34d">t_{A/B}</text>
 
-              <line x1="70" y1="252" x2="290" y2="252" stroke="#334155" stroke-width="1.4"/>
-              <text x="180" y="266" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">x_C</text>
-              <line x1="290" y1="252" x2="610" y2="252" stroke="#334155" stroke-width="1.4"/>
-              <text x="450" y="266" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">L − x_C</text>
+              <line x1="70" y1="252" x2="290" y2="252" stroke="#94a3b8" stroke-width="1.4"/>
+              <text x="180" y="266" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">x_C</text>
+              <line x1="290" y1="252" x2="610" y2="252" stroke="#94a3b8" stroke-width="1.4"/>
+              <text x="450" y="266" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">L − x_C</text>
             </svg>
             <div class="svg-caption">Complete Elastic Curve, Neutral Axis, Tangent Lines, End Rotations ($\theta_A, \theta_B$), Angle Change ($\theta_{AB}$), and Tangential Deviations ($t_{B/A}, t_{A/B}, t_{C/A}, t_{C/B}, \delta_C$).</div>
           </div>
@@ -2233,7 +2446,7 @@
             <div class="example-header">
               <div>
                 <span class="example-tag">Worked Example • Situation 1</span>
-                <h3 style="font-size:17px; color:var(--navy-900); margin-top:6px;">40-ft Simple Beam with 60-kip Point Load at Quarter Point &amp; 40-k/ft UDL on Right Half</h3>
+                <h3 style="font-size:17px; color:#ffffff; margin-top:6px;">40-ft Simple Beam with 60-kip Point Load at Quarter Point &amp; 40-k/ft UDL on Right Half</h3>
               </div>
               <span class="chip-badge">$E = 1,800\text{ ksi},\; I = 46,000\text{ in}^4$</span>
             </div>
@@ -2253,18 +2466,18 @@
                 <div class="step-title">Step 2: Moment Diagram by Parts (Taking Left Support A as Reference)</div>
                 <p style="font-size:13.5px;">
                   Drawing moment parts from right to left (cantilevered at $A$):<br>
-                  • <strong>Part 1 ($R_B = 615\text{ k}$ upward, $0 \to 40\text{ ft}$):</strong> $+1^\circ$ triangle, $h_1 = +615(40) = +24,600\text{ k}\cdot\text{ft}$, $\text{Area}_1 = \frac{1}{2}(40)(24,600) = +492,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B1} = \frac{2}{3}(40) = 26.667\text{ ft}$ from $B$.<br>
-                  • <strong>Part 2 ($P = 60\text{ k}$ downward, $0 \to 10\text{ ft}$):</strong> $-1^\circ$ triangle, $h_2 = -60(10) = -600\text{ k}\cdot\text{ft}$, $\text{Area}_2 = \frac{1}{2}(10)(-600) = -3,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B2} = 30 + \frac{2}{3}(10) = 36.667\text{ ft}$ from $B$.<br>
-                  • <strong>Part 3 ($w = 40\text{ k/ft}$ downward, $0 \to 20\text{ ft}$ from $A$, i.e., $20 \to 40\text{ ft}$):</strong> $-2^\circ$ spandrel over $20\text{ ft}$ adjacent to $A$, $h_3 = -\frac{40(20)^2}{2} = -8,000\text{ k}\cdot\text{ft}$, $\text{Area}_3 = \frac{1}{3}(20)(-8,000) = -53,333.33\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B3} = 20 + \frac{3}{4}(20) = 35.0\text{ ft}$ from $B$.
+                  • <strong style="color:#ffffff;">Part 1 ($R_B = 615\text{ k}$ upward, $0 \to 40\text{ ft}$):</strong> $+1^\circ$ triangle, $h_1 = +615(40) = +24,600\text{ k}\cdot\text{ft}$, $\text{Area}_1 = \frac{1}{2}(40)(24,600) = +492,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B1} = \frac{2}{3}(40) = 26.667\text{ ft}$ from $B$.<br>
+                  • <strong style="color:#ffffff;">Part 2 ($P = 60\text{ k}$ downward, $0 \to 10\text{ ft}$):</strong> $-1^\circ$ triangle, $h_2 = -60(10) = -600\text{ k}\cdot\text{ft}$, $\text{Area}_2 = \frac{1}{2}(10)(-600) = -3,000\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B2} = 30 + \frac{2}{3}(10) = 36.667\text{ ft}$ from $B$.<br>
+                  • <strong style="color:#ffffff;">Part 3 ($w = 40\text{ k/ft}$ downward, $0 \to 20\text{ ft}$ from $A$, i.e., $20 \to 40\text{ ft}$):</strong> $-2^\circ$ spandrel over $20\text{ ft}$ adjacent to $A$, $h_3 = -\frac{40(20)^2}{2} = -8,000\text{ k}\cdot\text{ft}$, $\text{Area}_3 = \frac{1}{3}(20)(-8,000) = -53,333.33\text{ k}\cdot\text{ft}^2$, $\bar{x}_{B3} = 20 + \frac{3}{4}(20) = 35.0\text{ ft}$ from $B$.
                 </p>
               </div>
 
               <div class="step-item">
                 <div class="step-title">Step 3: Tangential Deviations ($t_{B/A}$ and $t_{C/A}$ at Midspan $C$, $x_C = 20\text{ ft}$)</div>
                 <p style="font-size:13.5px;">
-                  <strong>At Right Support $B$:</strong>
+                  <strong style="color:#ffffff;">At Right Support $B$:</strong>
                   $$EI\,t_{B/A} = (492,000)(26.667) - (3,000)(36.667) - (53,333.33)(35.0) = 11,143,333.33\text{ k}\cdot\text{ft}^3$$
-                  <strong>At Midspan $C$ ($x = 20\text{ ft}$ from $A$):</strong>
+                  <strong style="color:#ffffff;">At Midspan $C$ ($x = 20\text{ ft}$ from $A$):</strong>
                   $$EI\,t_{C/A} = 246,000(10) + 123,000(13.333) - 3,000(16.667) - 53,333.33(15.0) = 3,250,000\text{ k}\cdot\text{ft}^3$$
                 </p>
               </div>
@@ -2272,9 +2485,9 @@
               <div class="step-item">
                 <div class="step-title">Step 4: Final Midspan Deflection ($\delta_C$) &amp; Left Support Slope ($\theta_A$)</div>
                 <p style="font-size:13.5px;">
-                  <strong>1. Midspan Deflection ($\delta_C$):</strong>
+                  <strong style="color:#ffffff;">1. Midspan Deflection ($\delta_C$):</strong>
                   $$\delta_C = \frac{20}{40} t_{B/A} - t_{C/A} = \frac{0.5(11,143,333.33) - 3,250,000}{575,000} = 4.0377\text{ ft} = \mathbf{48.45\text{ in. (downward)}}$$
-                  <strong>2. Rotation at Left Support ($\theta_A$):</strong>
+                  <strong style="color:#ffffff;">2. Rotation at Left Support ($\theta_A$):</strong>
                   $$\theta_A = \frac{t_{B/A}}{L} = \frac{11,143,333.33}{575,000 \times 40} = \mathbf{0.4845\text{ rad}} \; (27.76^\circ\text{ clockwise})$$
                 </p>
               </div>
@@ -2290,13 +2503,13 @@
             <h2>Superposition Method &amp; Formula Reference</h2>
             <p>Either loads or displacements can be added together provided the material is linear elastic and only small displacements of the structure occur.</p>
           </div>
-          <button class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:10px 16px; font-size:13px;">
+          <button type="button" class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:10px 16px; font-size:13px;">
             Open Interactive Beam, Load &amp; Location Formula Builder →
           </button>
         </div>
 
         <div id="L6-secB-sub1" class="subsection-anchor" style="margin-bottom:22px;">
-          <div class="sub-panel" style="display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg, #062b33 0%, #0b4754 100%); color:#fff; border:1px solid rgba(45,212,191,0.4);">
+          <div class="sub-panel" style="display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(10, 60, 71, 0.88) 100%); color:#fff; border:1px solid rgba(94, 234, 212, 0.42);">
             <div style="max-width:740px;">
               <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#5eead4; margin-bottom:4px;">Dedicated Interactive Tool</div>
               <h3 style="color:#ffffff; font-size:17px; margin-bottom:6px;">Interactive Beam, Load &amp; Location Formula Builder</h3>
@@ -2304,7 +2517,7 @@
                 Switch to the standalone Formula Builder tab to interactively combine beam support conditions, load shapes (point, rectangular UDL, triangular UVL), and span locations with live diagrams and variable definitions.
               </p>
             </div>
-            <button class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:11px 18px; font-size:13.5px; white-space:nowrap;">
+            <button type="button" class="btn-pill active" onclick="selectLesson('BUILDER')" style="padding:11px 18px; font-size:13.5px; white-space:nowrap;">
               Launch Formula Builder →
             </button>
           </div>
@@ -2370,22 +2583,42 @@ const WELCOME_SEARCH_INDEX = [
 
 let currentFilteredSearch = [];
 
+/**
+ * Transitions from the welcome landing screen into the compendium workspace
+ * and selects the requested lesson or tool.
+ */
 function enterWorkspace(lessonId) {
-  const welcomeEl = document.getElementById("welcomeLanding");
-  const appEl = document.getElementById("compendiumApp");
-  if (welcomeEl) welcomeEl.classList.add("hidden");
-  if (appEl) appEl.classList.remove("hidden");
-  selectLesson(lessonId || "BUILDER");
+  try {
+    const welcomeEl = document.getElementById("welcomeLanding");
+    const appEl = document.getElementById("compendiumApp");
+    const resultsEl = document.getElementById("welcomeSearchResults");
+    if (resultsEl) resultsEl.classList.add("hidden");
+    if (welcomeEl) welcomeEl.classList.add("hidden");
+    if (appEl) appEl.classList.remove("hidden");
+    selectLesson(lessonId || "BUILDER");
+  } catch (err) {
+    console.error("Failed to enter workspace:", err);
+  }
 }
 
+/**
+ * Returns to the full-screen welcome landing view.
+ */
 function showWelcomePage() {
-  const welcomeEl = document.getElementById("welcomeLanding");
-  const appEl = document.getElementById("compendiumApp");
-  if (appEl) appEl.classList.add("hidden");
-  if (welcomeEl) welcomeEl.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  try {
+    const welcomeEl = document.getElementById("welcomeLanding");
+    const appEl = document.getElementById("compendiumApp");
+    if (appEl) appEl.classList.add("hidden");
+    if (welcomeEl) welcomeEl.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    console.error("Failed to show welcome page:", err);
+  }
 }
 
+/**
+ * Filters topics and lessons in real time from the welcome search bar.
+ */
 function filterWelcomeSearch(query) {
   const resultsEl = document.getElementById("welcomeSearchResults");
   if (!resultsEl) return;
@@ -2395,12 +2628,13 @@ function filterWelcomeSearch(query) {
     currentFilteredSearch = [];
     return;
   }
+
   currentFilteredSearch = WELCOME_SEARCH_INDEX.filter(
     item => item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)
-  ).slice(0, 5);
+  ).slice(0, 6);
 
   if (!currentFilteredSearch.length) {
-    resultsEl.innerHTML = `<div class="welcome-search-item"><small>No exact match</small><span>Click "Explore Lessons 2–6" to browse all modules</span></div>`;
+    resultsEl.innerHTML = `<button type="button" class="welcome-search-item" onclick="enterWorkspace('BUILDER')"><small>No exact match</small><span>Open Formula Builder or browse Lessons 2–6</span></button>`;
   } else {
     resultsEl.innerHTML = currentFilteredSearch.map(item => `
       <button type="button" class="welcome-search-item" onclick="enterWorkspace('${item.lesson}')">
@@ -2412,6 +2646,9 @@ function filterWelcomeSearch(query) {
   resultsEl.classList.remove("hidden");
 }
 
+/**
+ * Opens the first matching search result or launches the Formula Builder.
+ */
 function triggerTopWelcomeSearch() {
   if (currentFilteredSearch.length > 0) {
     enterWorkspace(currentFilteredSearch[0].lesson);
@@ -2554,7 +2791,7 @@ const LESSONS = {
 };
 
 /* ============================================================================
-   COPLANAR SUPPORTS DATA (LESSON 2A)
+   COPLANAR SUPPORTS DATA (LESSON 2A — DARK SVG PALETTE)
    ============================================================================ */
 const SUPPORTS_DATA = [
   {
@@ -2564,13 +2801,13 @@ const SUPPORTS_DATA = [
     eqText: "$F_x = 0,\\; F_y \\neq 0,\\; M = 0$ (for horizontal surface)",
     desc: "One unknown. The reaction is a force that acts perpendicular to the surface at the point of contact. Allows translation parallel to the surface and free rotation.",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="40" y1="105" x2="220" y2="105" stroke="#475569" stroke-width="3"/>
-            <line x1="55" y1="52" x2="195" y2="52" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="125" cy="78" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-            <circle cx="125" cy="78" r="4" fill="#1d4ed8"/>
-            <line x1="125" y1="140" x2="125" y2="108" stroke="#e11d48" stroke-width="3"/>
-            <polygon points="125,105 119,115 131,115" fill="#e11d48"/>
-            <text x="136" y="132" font-size="12" font-weight="700" fill="#be123c">F (⊥ to surface)</text>
+            <line x1="40" y1="105" x2="220" y2="105" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="55" y1="52" x2="195" y2="52" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="125" cy="78" r="22" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2.5"/>
+            <circle cx="125" cy="78" r="4" fill="#5eead4"/>
+            <line x1="125" y1="140" x2="125" y2="108" stroke="#fb7185" stroke-width="3"/>
+            <polygon points="125,105 119,115 131,115" fill="#fb7185"/>
+            <text x="136" y="132" font-size="12" font-weight="700" fill="#fda4af">F (⊥ to surface)</text>
           </svg>`
   },
   {
@@ -2580,15 +2817,15 @@ const SUPPORTS_DATA = [
     eqText: "$F_x \\neq 0,\\; F_y \\neq 0,\\; M = 0$",
     desc: "Two unknowns. The reactions are two orthogonal force components ($F_x$ and $F_y$). Prevents translation in any direction while permitting free rotation.",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="55" y1="105" x2="195" y2="105" stroke="#475569" stroke-width="3"/>
-            <polygon points="125,58 98,105 152,105" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-            <circle cx="125" cy="58" r="6" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
-            <line x1="125" y1="140" x2="125" y2="110" stroke="#e11d48" stroke-width="2.8"/>
-            <polygon points="125,107 120,116 130,116" fill="#e11d48"/>
-            <text x="134" y="134" font-size="12" font-weight="700" fill="#be123c">Fy</text>
-            <line x1="45" y1="58" x2="88" y2="58" stroke="#e11d48" stroke-width="2.8"/>
-            <polygon points="91,58 82,53 82,63" fill="#e11d48"/>
-            <text x="50" y="48" font-size="12" font-weight="700" fill="#be123c">Fx</text>
+            <line x1="55" y1="105" x2="195" y2="105" stroke="#94a3b8" stroke-width="3"/>
+            <polygon points="125,58 98,105 152,105" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2.5"/>
+            <circle cx="125" cy="58" r="6" fill="#062b33" stroke="#5eead4" stroke-width="2.5"/>
+            <line x1="125" y1="140" x2="125" y2="110" stroke="#fb7185" stroke-width="2.8"/>
+            <polygon points="125,107 120,116 130,116" fill="#fb7185"/>
+            <text x="134" y="134" font-size="12" font-weight="700" fill="#fda4af">Fy</text>
+            <line x1="45" y1="58" x2="88" y2="58" stroke="#fb7185" stroke-width="2.8"/>
+            <polygon points="91,58 82,53 82,63" fill="#fb7185"/>
+            <text x="50" y="48" font-size="12" font-weight="700" fill="#fda4af">Fx</text>
           </svg>`
   },
   {
@@ -2598,17 +2835,17 @@ const SUPPORTS_DATA = [
     eqText: "$F_x \\neq 0,\\; F_y \\neq 0,\\; M \\neq 0$",
     desc: "Three unknowns. The reactions are the couple moment ($M$) and the two force components ($F_x, F_y$). Prevents all translation and rotation.",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <rect x="65" y="24" width="16" height="96" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-            <rect x="81" y="64" width="125" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-            <line x1="25" y1="72" x2="60" y2="72" stroke="#e11d48" stroke-width="2.6"/>
-            <polygon points="63,72 54,67 54,77" fill="#e11d48"/>
-            <text x="26" y="62" font-size="12" font-weight="700" fill="#be123c">Fx</text>
-            <line x1="73" y1="142" x2="73" y2="122" stroke="#e11d48" stroke-width="2.6"/>
-            <polygon points="73,120 68,128 78,128" fill="#e11d48"/>
-            <text x="84" y="138" font-size="12" font-weight="700" fill="#be123c">Fy</text>
-            <path d="M 48 98 A 28 28 0 0 1 48 44" fill="none" stroke="#2563eb" stroke-width="2.6"/>
-            <polygon points="48,44 43,52 52,51" fill="#2563eb"/>
-            <text x="26" y="38" font-size="12" font-weight="700" fill="#1d4ed8">M</text>
+            <rect x="65" y="24" width="16" height="96" fill="rgba(153, 246, 228, 0.3)" stroke="#5eead4" stroke-width="1.8"/>
+            <rect x="81" y="64" width="125" height="16" fill="rgba(20, 184, 166, 0.22)" stroke="#e2e8f0" stroke-width="2.2"/>
+            <line x1="25" y1="72" x2="60" y2="72" stroke="#fb7185" stroke-width="2.6"/>
+            <polygon points="63,72 54,67 54,77" fill="#fb7185"/>
+            <text x="26" y="62" font-size="12" font-weight="700" fill="#fda4af">Fx</text>
+            <line x1="73" y1="142" x2="73" y2="122" stroke="#fb7185" stroke-width="2.6"/>
+            <polygon points="73,120 68,128 78,128" fill="#fb7185"/>
+            <text x="84" y="138" font-size="12" font-weight="700" fill="#fda4af">Fy</text>
+            <path d="M 48 98 A 28 28 0 0 1 48 44" fill="none" stroke="#5eead4" stroke-width="2.6"/>
+            <polygon points="48,44 43,52 52,51" fill="#5eead4"/>
+            <text x="26" y="38" font-size="12" font-weight="700" fill="#5eead4">M</text>
           </svg>`
   },
   {
@@ -2618,13 +2855,13 @@ const SUPPORTS_DATA = [
     eqText: "$F_{\\text{axis}} \\neq 0,\\; F_{\\perp} = 0,\\; M = 0$",
     desc: "One unknown. The reaction is a single force that acts strictly in the known direction of the cable (tension only) or weightless link (tension or compression).",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="45" y1="25" x2="105" y2="25" stroke="#475569" stroke-width="3"/>
-            <line x1="75" y1="25" x2="155" y2="95" stroke="#1d4ed8" stroke-width="3"/>
-            <circle cx="75" cy="25" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-            <circle cx="155" cy="95" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="155" y1="95" x2="195" y2="130" stroke="#e11d48" stroke-width="2.8"/>
-            <polygon points="197,132 193,122 187,129" fill="#e11d48"/>
-            <text x="155" y="65" font-size="12" font-weight="700" fill="#be123c">F (along link axis)</text>
+            <line x1="45" y1="25" x2="105" y2="25" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="75" y1="25" x2="155" y2="95" stroke="#5eead4" stroke-width="3"/>
+            <circle cx="75" cy="25" r="4.5" fill="#062b33" stroke="#5eead4" stroke-width="2"/>
+            <circle cx="155" cy="95" r="4.5" fill="#062b33" stroke="#5eead4" stroke-width="2"/>
+            <line x1="155" y1="95" x2="195" y2="130" stroke="#fb7185" stroke-width="2.8"/>
+            <polygon points="197,132 193,122 187,129" fill="#fb7185"/>
+            <text x="152" y="65" font-size="12" font-weight="700" fill="#fda4af">F (along link axis)</text>
           </svg>`
   },
   {
@@ -2634,12 +2871,12 @@ const SUPPORTS_DATA = [
     eqText: "$F_{\\parallel} = 0,\\; F_{\\perp} \\neq 0,\\; M = 0$",
     desc: "One unknown. Just like a roller, the reaction is a force acting perpendicular to the contacting surface at the point of contact.",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="45" y1="105" x2="215" y2="105" stroke="#475569" stroke-width="3"/>
-            <path d="M 95 105 A 30 30 0 0 1 155 105 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-            <circle cx="125" cy="75" r="5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="125" y1="140" x2="125" y2="108" stroke="#e11d48" stroke-width="2.8"/>
-            <polygon points="125,105 120,114 130,114" fill="#e11d48"/>
-            <text x="135" y="132" font-size="12" font-weight="700" fill="#be123c">F (⊥ to surface)</text>
+            <line x1="45" y1="105" x2="215" y2="105" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M 95 105 A 30 30 0 0 1 155 105 Z" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2.5"/>
+            <circle cx="125" cy="75" r="5" fill="#062b33" stroke="#5eead4" stroke-width="2"/>
+            <line x1="125" y1="140" x2="125" y2="108" stroke="#fb7185" stroke-width="2.8"/>
+            <polygon points="125,105 120,114 130,114" fill="#fb7185"/>
+            <text x="135" y="132" font-size="12" font-weight="700" fill="#fda4af">F (⊥ to surface)</text>
           </svg>`
   },
   {
@@ -2649,13 +2886,13 @@ const SUPPORTS_DATA = [
     eqText: "$F_{\\text{rod}} = 0,\\; F_{\\perp} \\neq 0,\\; M = 0$",
     desc: "One unknown. Because the collar slides freely along the smooth rod and the pin permits free rotation, the reaction is a single force perpendicular to the rod.",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="70" y1="22" x2="70" y2="125" stroke="#475569" stroke-width="4"/>
-            <rect x="61" y="56" width="18" height="32" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
-            <line x1="79" y1="72" x2="175" y2="72" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="79" cy="72" r="4" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="25" y1="72" x2="58" y2="72" stroke="#e11d48" stroke-width="2.8"/>
-            <polygon points="60,72 51,67 51,77" fill="#e11d48"/>
-            <text x="20" y="60" font-size="11.5" font-weight="700" fill="#be123c">F ⊥ rod</text>
+            <line x1="70" y1="22" x2="70" y2="125" stroke="#94a3b8" stroke-width="4"/>
+            <rect x="61" y="56" width="18" height="32" rx="3" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2.2"/>
+            <line x1="79" y1="72" x2="175" y2="72" stroke="#e2e8f0" stroke-width="5"/>
+            <circle cx="79" cy="72" r="4" fill="#062b33" stroke="#5eead4" stroke-width="2"/>
+            <line x1="25" y1="72" x2="58" y2="72" stroke="#fb7185" stroke-width="2.8"/>
+            <polygon points="60,72 51,67 51,77" fill="#fb7185"/>
+            <text x="20" y="60" font-size="11.5" font-weight="700" fill="#fda4af">F ⊥ rod</text>
           </svg>`
   },
   {
@@ -2665,15 +2902,15 @@ const SUPPORTS_DATA = [
     eqText: "$F_{\\text{rod}} = 0,\\; F_{\\perp} \\neq 0,\\; M \\neq 0$",
     desc: "Two unknowns. Translation along the smooth rod is free ($F_{\\text{rod}} = 0$), but perpendicular translation and rotation are restrained ($F_{\\perp}$ and $M$).",
     svg: `<svg width="260" height="145" viewBox="0 0 260 145">
-            <line x1="75" y1="20" x2="75" y2="128" stroke="#475569" stroke-width="4"/>
-            <rect x="65" y="54" width="20" height="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
-            <rect x="85" y="65" width="95" height="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
-            <line x1="25" y1="72" x2="62" y2="72" stroke="#e11d48" stroke-width="2.6"/>
-            <polygon points="64,72 55,67 55,77" fill="#e11d48"/>
-            <text x="22" y="60" font-size="11.5" font-weight="700" fill="#be123c">F</text>
-            <path d="M 48 98 A 24 24 0 0 1 48 46" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-            <polygon points="48,46 43,53 52,53" fill="#2563eb"/>
-            <text x="26" y="38" font-size="11.5" font-weight="700" fill="#1d4ed8">M</text>
+            <line x1="75" y1="20" x2="75" y2="128" stroke="#94a3b8" stroke-width="4"/>
+            <rect x="65" y="54" width="20" height="36" fill="rgba(20, 184, 166, 0.22)" stroke="#5eead4" stroke-width="2.4"/>
+            <rect x="85" y="65" width="95" height="14" fill="rgba(20, 184, 166, 0.22)" stroke="#e2e8f0" stroke-width="2.2"/>
+            <line x1="25" y1="72" x2="62" y2="72" stroke="#fb7185" stroke-width="2.6"/>
+            <polygon points="64,72 55,67 55,77" fill="#fb7185"/>
+            <text x="22" y="60" font-size="11.5" font-weight="700" fill="#fda4af">F</text>
+            <path d="M 48 98 A 24 24 0 0 1 48 46" fill="none" stroke="#5eead4" stroke-width="2.4"/>
+            <polygon points="48,46 43,53 52,53" fill="#5eead4"/>
+            <text x="26" y="38" font-size="11.5" font-weight="700" fill="#5eead4">M</text>
           </svg>`
   }
 ];
@@ -2686,9 +2923,9 @@ const BEAM_CATALOG = {
     name: "Simply Supported Beam",
     tag: "Pin + Roller",
     svg: `<svg width="160" height="54" viewBox="0 0 160 54">
-            <line x1="20" y1="28" x2="140" y2="28" stroke="#0f172a" stroke-width="3.5"/>
-            <polygon points="20,28 13,40 27,40" fill="#1d4ed8"/>
-            <circle cx="140" cy="34" r="5" fill="#1d4ed8"/>
+            <line x1="20" y1="28" x2="140" y2="28" stroke="#e2e8f0" stroke-width="3.5"/>
+            <polygon points="20,28 13,40 27,40" fill="#5eead4"/>
+            <circle cx="140" cy="34" r="5" fill="#5eead4"/>
           </svg>`,
     cases: [
       {
@@ -2732,8 +2969,8 @@ const BEAM_CATALOG = {
     name: "Cantilever Beam",
     tag: "Fixed + Free",
     svg: `<svg width="160" height="54" viewBox="0 0 160 54">
-            <rect x="20" y="10" width="10" height="36" fill="#64748b"/>
-            <line x1="30" y1="28" x2="140" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+            <rect x="20" y="10" width="10" height="36" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.4"/>
+            <line x1="30" y1="28" x2="140" y2="28" stroke="#e2e8f0" stroke-width="3.5"/>
           </svg>`,
     cases: [
       {
@@ -2776,9 +3013,9 @@ const BEAM_CATALOG = {
     name: "Restrained / Fixed-End Beam",
     tag: "Fixed + Fixed (FEM)",
     svg: `<svg width="160" height="54" viewBox="0 0 160 54">
-            <rect x="18" y="10" width="9" height="36" fill="#64748b"/>
-            <rect x="133" y="10" width="9" height="36" fill="#64748b"/>
-            <line x1="27" y1="28" x2="133" y2="28" stroke="#0f172a" stroke-width="3.5"/>
+            <rect x="18" y="10" width="9" height="36" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.4"/>
+            <rect x="133" y="10" width="9" height="36" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.4"/>
+            <line x1="27" y1="28" x2="133" y2="28" stroke="#e2e8f0" stroke-width="3.5"/>
           </svg>`,
     cases: [
       {
@@ -2815,9 +3052,9 @@ const BEAM_CATALOG = {
     name: "Propped Cantilever Beam",
     tag: "Fixed + Roller (FEM')",
     svg: `<svg width="160" height="54" viewBox="0 0 160 54">
-            <rect x="18" y="10" width="9" height="36" fill="#64748b"/>
-            <line x1="27" y1="28" x2="138" y2="28" stroke="#0f172a" stroke-width="3.5"/>
-            <circle cx="138" cy="34" r="5" fill="#1d4ed8"/>
+            <rect x="18" y="10" width="9" height="36" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.4"/>
+            <line x1="27" y1="28" x2="138" y2="28" stroke="#e2e8f0" stroke-width="3.5"/>
+            <circle cx="138" cy="34" r="5" fill="#5eead4"/>
           </svg>`,
     cases: [
       {
@@ -2852,7 +3089,9 @@ const BEAM_CATALOG = {
   }
 };
 
-/* Interactive Builder Scenarios (Beam + Load + Location) */
+/* ============================================================================
+   INTERACTIVE BUILDER SCENARIOS (BEAM + LOAD + LOCATION)
+   ============================================================================ */
 const BUILDER_DATA = {
   simple: {
     label: "Simply Supported Beam",
@@ -3134,18 +3373,28 @@ let state = {
   builderLoc: "mid"
 };
 
+/**
+ * Renders KaTeX mathematical expressions inside a DOM container safely.
+ */
 function renderMathIn(el) {
-  if (window.renderMathInElement && el) {
-    window.renderMathInElement(el, {
-      delimiters: [
-        { left: "$$", right: "$$", display: true },
-        { left: "$", right: "$", display: false }
-      ],
-      throwOnError: false
-    });
+  try {
+    if (window.renderMathInElement && el) {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  } catch (err) {
+    console.warn("KaTeX rendering warning:", err);
   }
 }
 
+/**
+ * Switches active lesson or standalone Formula Builder tool.
+ */
 function selectLesson(lessonId) {
   state.lesson = lessonId;
   state.expandedSectionId = null;
@@ -3155,6 +3404,9 @@ function selectLesson(lessonId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/**
+ * Switches between Lesson Hub and Full Lesson View for Lessons 2-6.
+ */
 function setMode(mode) {
   if (state.lesson === "BUILDER") return;
   state.mode = mode;
@@ -3162,6 +3414,9 @@ function setMode(mode) {
   renderAll();
 }
 
+/**
+ * Synchronizes active states across desktop tabs, mobile dropdown, and view pills.
+ */
 function updateTopNavUI() {
   document.querySelectorAll(".lesson-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lesson === state.lesson);
@@ -3180,13 +3435,16 @@ function updateTopNavUI() {
   if (btnFull) btnFull.classList.toggle("active", state.mode === "full");
 }
 
+/**
+ * Renders the top lesson banner for the active lesson or tool.
+ */
 function renderBanner() {
   const bannerEl = document.getElementById("lessonBanner");
   if (!bannerEl) return;
   const L = LESSONS[state.lesson] || LESSONS.BUILDER;
   const eyebrowText = state.lesson === "BUILDER"
     ? "CE 310 • INTERACTIVE STRUCTURAL ANALYSIS TOOL"
-    : `${L.code.toUpperCase()} • STRUCTURAL ANALYSIS &amp; DEFLECTION COMPENDIUM`;
+    : `${L.code.toUpperCase()} • STRUCTURAL ANALYSIS & DEFLECTION COMPENDIUM`;
 
   bannerEl.innerHTML = `
     <div>
@@ -3196,7 +3454,7 @@ function renderBanner() {
     </div>
     ${state.lesson !== "BUILDER" && state.mode === "full"
       ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
-           <button class="btn-pill active" onclick="setMode('hub')">← Back to ${L.code} Hub</button>
+           <button type="button" class="btn-pill active" onclick="setMode('hub')">← Back to ${L.code} Hub</button>
          </div>`
       : ""
     }
@@ -3219,7 +3477,7 @@ function renderHub() {
     const subDrawerHtml = subCount > 1 ? `
       <div class="subsection-drawer ${isExpanded ? "open" : ""}" id="drawer-${sec.id}">
         ${sec.subsections.map((sub, idx) => `
-          <button class="sub-pill-btn sub-hue-${(secIdx + idx) % 4}" onclick="event.stopPropagation(); enterLessonContent('${sub.id}')">
+          <button type="button" class="sub-pill-btn sub-hue-${(secIdx + idx) % 4}" onclick="event.stopPropagation(); enterLessonContent('${sub.id}')">
             <span class="sub-idx">Part ${idx + 1}</span>
             <span class="sub-label">${sub.title}</span>
           </button>
@@ -3229,7 +3487,7 @@ function renderHub() {
 
     return `
       <div class="hub-card-wrapper">
-        <button class="hub-card ${cardThemeClass} ${isExpanded ? "expanded" : ""}" onclick="handleHubCardClick('${sec.id}')">
+        <button type="button" class="hub-card ${cardThemeClass} ${isExpanded ? "expanded" : ""}" onclick="handleHubCardClick('${sec.id}')">
           <h3>${sec.title}</h3>
           <p>${sec.desc}</p>
         </button>
@@ -3281,14 +3539,14 @@ function renderLeftOutline() {
 
   const groupsHtml = L.sections.map(sec => {
     const subsHtml = sec.subsections.map(sub => `
-      <button class="outline-sub-btn" data-target="${sub.id}" onclick="scrollToAnchor('${sub.id}')">
+      <button type="button" class="outline-sub-btn" data-target="${sub.id}" onclick="scrollToAnchor('${sub.id}')">
         <span>${sub.title}</span>
       </button>
     `).join("");
 
     return `
       <div class="outline-group">
-        <button class="outline-sec-btn" data-target="${sec.id}" onclick="scrollToAnchor('${sec.id}')">
+        <button type="button" class="outline-sec-btn" data-target="${sec.id}" onclick="scrollToAnchor('${sec.id}')">
           <span>${sec.title}</span>
         </button>
         ${subsHtml}
@@ -3297,11 +3555,11 @@ function renderLeftOutline() {
   }).join("");
 
   outlineEl.innerHTML = `
-    <button class="back-hub-btn" onclick="setMode('hub')">
+    <button type="button" class="back-hub-btn" onclick="setMode('hub')">
       ← ${L.code} Hub
     </button>
     <div class="outline-divider"></div>
-    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-500); padding:0 4px;">
+    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#5eead4; padding:0 4px;">
       On This Lesson
     </div>
     ${groupsHtml}
@@ -3367,7 +3625,7 @@ function renderSupportSelector() {
   const container = document.getElementById("supportSelector");
   if (!container) return;
   container.innerHTML = SUPPORTS_DATA.map(s => `
-    <button class="sel-btn ${s.id === state.activeSupportId ? "active" : ""}" onclick="selectSupport('${s.id}')">
+    <button type="button" class="sel-btn ${s.id === state.activeSupportId ? "active" : ""}" onclick="selectSupport('${s.id}')">
       ${s.name}
     </button>
   `).join("");
@@ -3398,7 +3656,7 @@ function renderSupportDetail() {
         <div class="formula-label">Reaction Equilibrium State</div>
         ${sup.eqText}
       </div>
-      <p style="font-size:13.5px; color:var(--slate-700); margin-top:10px;">${sup.desc}</p>
+      <p style="font-size:13.5px; color:#cbd5e1; margin-top:10px;">${sup.desc}</p>
     </div>
   `;
   renderMathIn(container);
@@ -3409,9 +3667,9 @@ function renderCatalogGrid() {
   const grid = document.getElementById("catalogBeamGrid");
   if (!grid) return;
   grid.innerHTML = Object.entries(BEAM_CATALOG).map(([key, item]) => `
-    <button class="beam-type-card ${key === state.catalogBeam ? "active" : ""}" onclick="selectCatalogBeam('${key}')">
+    <button type="button" class="beam-type-card ${key === state.catalogBeam ? "active" : ""}" onclick="selectCatalogBeam('${key}')">
       <span class="b-pill">${item.tag}</span>
-      <div>${item.svg}</div>
+      <div style="width:100%; display:flex; justify-content:center;">${item.svg}</div>
       <h4>${item.name}</h4>
     </button>
   `).join("");
@@ -3450,7 +3708,7 @@ function renderBuilderControls() {
   if (!beamSel || !loadSel || !locSel) return;
 
   beamSel.innerHTML = Object.entries(BUILDER_DATA).map(([bKey, bVal]) => `
-    <button class="sel-btn ${bKey === state.builderBeam ? "active" : ""}" onclick="setBuilderBeam('${bKey}')">
+    <button type="button" class="sel-btn ${bKey === state.builderBeam ? "active" : ""}" onclick="setBuilderBeam('${bKey}')">
       ${bVal.label}
     </button>
   `).join("");
@@ -3461,7 +3719,7 @@ function renderBuilderControls() {
   }
 
   loadSel.innerHTML = Object.entries(loadsObj).map(([lKey, lVal]) => `
-    <button class="sel-btn ${lKey === state.builderLoad ? "active" : ""}" onclick="setBuilderLoad('${lKey}')">
+    <button type="button" class="sel-btn ${lKey === state.builderLoad ? "active" : ""}" onclick="setBuilderLoad('${lKey}')">
       ${lVal.label}
     </button>
   `).join("");
@@ -3472,7 +3730,7 @@ function renderBuilderControls() {
   }
 
   locSel.innerHTML = Object.entries(locsObj).map(([locKey, locVal]) => `
-    <button class="sel-btn ${locKey === state.builderLoc ? "active" : ""}" onclick="setBuilderLoc('${locKey}')">
+    <button type="button" class="sel-btn ${locKey === state.builderLoc ? "active" : ""}" onclick="setBuilderLoc('${locKey}')">
       ${locVal.label}
     </button>
   `).join("");
@@ -3496,19 +3754,22 @@ function setBuilderLoc(locKey) {
   renderBuilderOutput();
 }
 
+/**
+ * Generates high-contrast SVG schematic for the selected beam, load, and location.
+ */
 function getBuilderSvg(type) {
   const baseBeams = {
-    simple: `<line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>
-             <polygon points="50,68 41,83 59,83" fill="#1d4ed8"/>
-             <circle cx="370" cy="75" r="6" fill="#1d4ed8"/>`,
-    cant:   `<rect x="40" y="34" width="12" height="66" fill="#64748b"/>
-             <line x1="52" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>`,
-    rest:   `<rect x="38" y="34" width="12" height="66" fill="#64748b"/>
-             <rect x="370" y="34" width="12" height="66" fill="#64748b"/>
-             <line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>`,
-    prop:   `<rect x="38" y="34" width="12" height="66" fill="#64748b"/>
-             <line x1="50" y1="68" x2="370" y2="68" stroke="#0f172a" stroke-width="5"/>
-             <circle cx="370" cy="75" r="6" fill="#1d4ed8"/>`
+    simple: `<line x1="50" y1="68" x2="370" y2="68" stroke="#e2e8f0" stroke-width="5"/>
+             <polygon points="50,68 41,83 59,83" fill="#5eead4"/>
+             <circle cx="370" cy="75" r="6" fill="#5eead4"/>`,
+    cant:   `<rect x="40" y="34" width="12" height="66" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.6"/>
+             <line x1="52" y1="68" x2="370" y2="68" stroke="#e2e8f0" stroke-width="5"/>`,
+    rest:   `<rect x="38" y="34" width="12" height="66" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.6"/>
+             <rect x="370" y="34" width="12" height="66" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.6"/>
+             <line x1="50" y1="68" x2="370" y2="68" stroke="#e2e8f0" stroke-width="5"/>`,
+    prop:   `<rect x="38" y="34" width="12" height="66" fill="rgba(153, 246, 228, 0.35)" stroke="#5eead4" stroke-width="1.6"/>
+             <line x1="50" y1="68" x2="370" y2="68" stroke="#e2e8f0" stroke-width="5"/>
+             <circle cx="370" cy="75" r="6" fill="#5eead4"/>`
   };
 
   let beamSvg = baseBeams.simple;
@@ -3518,43 +3779,43 @@ function getBuilderSvg(type) {
 
   let loadSvg = "";
   if (type.endsWith("point_mid")) {
-    loadSvg = `<line x1="210" y1="24" x2="210" y2="64" stroke="#e11d48" stroke-width="3"/>
-               <polygon points="210,66 204,56 216,56" fill="#e11d48"/>
-               <text x="210" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P (at L/2)</text>
-               <text x="130" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
-               <text x="290" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>`;
+    loadSvg = `<line x1="210" y1="24" x2="210" y2="64" stroke="#fb7185" stroke-width="3"/>
+               <polygon points="210,66 204,56 216,56" fill="#fb7185"/>
+               <text x="210" y="18" font-size="12" font-weight="700" fill="#fda4af" text-anchor="middle">P (at L/2)</text>
+               <text x="130" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/2</text>
+               <text x="290" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/2</text>`;
   } else if (type.endsWith("point_any")) {
-    loadSvg = `<line x1="165" y1="24" x2="165" y2="64" stroke="#e11d48" stroke-width="3"/>
-               <polygon points="165,66 159,56 171,56" fill="#e11d48"/>
-               <text x="165" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P</text>
-               <text x="108" y="98" font-size="11" fill="#475569" text-anchor="middle">a</text>
-               <text x="268" y="98" font-size="11" fill="#475569" text-anchor="middle">b = L − a</text>`;
+    loadSvg = `<line x1="165" y1="24" x2="165" y2="64" stroke="#fb7185" stroke-width="3"/>
+               <polygon points="165,66 159,56 171,56" fill="#fb7185"/>
+               <text x="165" y="18" font-size="12" font-weight="700" fill="#fda4af" text-anchor="middle">P</text>
+               <text x="108" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">a</text>
+               <text x="268" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">b = L − a</text>`;
   } else if (type.endsWith("point_tip")) {
-    loadSvg = `<line x1="368" y1="24" x2="368" y2="64" stroke="#e11d48" stroke-width="3"/>
-               <polygon points="368,66 362,56 374,56" fill="#e11d48"/>
-               <text x="364" y="18" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">P (Tip)</text>
-               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+    loadSvg = `<line x1="368" y1="24" x2="368" y2="64" stroke="#fb7185" stroke-width="3"/>
+               <polygon points="368,66 362,56 374,56" fill="#fb7185"/>
+               <text x="364" y="18" font-size="12" font-weight="700" fill="#fda4af" text-anchor="middle">P (Tip)</text>
+               <text x="210" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L</text>`;
   } else if (type.endsWith("udl_full")) {
-    loadSvg = `<rect x="50" y="38" width="320" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
-               <text x="210" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Uniform Load w</text>
-               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+    loadSvg = `<rect x="50" y="38" width="320" height="22" fill="rgba(20, 184, 166, 0.24)" stroke="#5eead4" stroke-width="1.8"/>
+               <text x="210" y="31" font-size="12" font-weight="700" fill="#5eead4" text-anchor="middle">Uniform Load w</text>
+               <text x="210" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L</text>`;
   } else if (type.endsWith("udl_center")) {
-    loadSvg = `<rect x="130" y="38" width="160" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
-               <text x="210" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">w (Centered L/2)</text>
-               <text x="90" y="98" font-size="11" fill="#475569" text-anchor="middle">L/4</text>
-               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
-               <text x="330" y="98" font-size="11" fill="#475569" text-anchor="middle">L/4</text>`;
+    loadSvg = `<rect x="130" y="38" width="160" height="22" fill="rgba(20, 184, 166, 0.24)" stroke="#5eead4" stroke-width="1.8"/>
+               <text x="210" y="31" font-size="12" font-weight="700" fill="#5eead4" text-anchor="middle">w (Centered L/2)</text>
+               <text x="90" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/4</text>
+               <text x="210" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/2</text>
+               <text x="330" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/4</text>`;
   } else if (type.endsWith("udl_half")) {
-    loadSvg = `<rect x="50" y="38" width="160" height="22" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.8"/>
-               <text x="130" y="31" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">w (Left L/2)</text>
-               <text x="130" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>
-               <text x="290" y="98" font-size="11" fill="#475569" text-anchor="middle">L/2</text>`;
+    loadSvg = `<rect x="50" y="38" width="160" height="22" fill="rgba(20, 184, 166, 0.24)" stroke="#5eead4" stroke-width="1.8"/>
+               <text x="130" y="31" font-size="12" font-weight="700" fill="#5eead4" text-anchor="middle">w (Left L/2)</text>
+               <text x="130" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/2</text>
+               <text x="290" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L/2</text>`;
   } else if (type.endsWith("uvl_full")) {
     const isCant = type.startsWith("cant");
     const pts = isCant ? "52,62 52,32 370,62" : "50,62 370,62 370,32";
-    loadSvg = `<polygon points="${pts}" fill="rgba(16,185,129,0.18)" stroke="#047857" stroke-width="1.8"/>
-               <text x="210" y="28" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">Triangular Load (Peak = w)</text>
-               <text x="210" y="98" font-size="11" fill="#475569" text-anchor="middle">L</text>`;
+    loadSvg = `<polygon points="${pts}" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="1.8"/>
+               <text x="210" y="28" font-size="12" font-weight="700" fill="#6ee7b7" text-anchor="middle">Triangular Load (Peak = w)</text>
+               <text x="210" y="98" font-size="11" fill="#cbd5e1" text-anchor="middle">L</text>`;
   }
 
   return `<svg width="420" height="112" viewBox="0 0 420 112">${beamSvg}${loadSvg}</svg>`;
@@ -3583,10 +3844,13 @@ function renderBuilderOutput() {
   glossaryOut.innerHTML = `
     <h3>Variable Definitions</h3>
     <ul>
-      ${scenario.vars.map(v => `<li><strong>${v.split("=")[0].trim()}</strong> = ${v.split("=")[1].trim()}</li>`).join("")}
+      ${scenario.vars.map(v => {
+        const parts = v.split("=");
+        return `<li><strong>${parts[0].trim()}</strong> = ${parts.slice(1).join("=").trim()}</li>`;
+      }).join("")}
     </ul>
-    <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(148,163,184,0.25); font-size:12.5px; color:#cbd5e1;">
-      <strong>Superposition Tip:</strong> Combine multiple loads on the same span by summing their individual deflection ($\delta$), slope ($\theta$), or fixed-end moment ($FEM$) terms algebraically.
+    <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(94,234,212,0.22); font-size:12.5px; color:#cbd5e1;">
+      <strong>Superposition Tip:</strong> Combine multiple loads on the same span by summing their individual deflection ($\\delta$), slope ($\\theta$), or fixed-end moment ($FEM$) terms algebraically.
     </div>
   `;
 
@@ -3635,7 +3899,7 @@ function dismissMobilePrompt() {
 }
 
 /* ============================================================================
-   MASTER RENDER LOOP
+   MASTER RENDER LOOP & INITIALIZATION
    ============================================================================ */
 function renderAll() {
   renderBanner();
